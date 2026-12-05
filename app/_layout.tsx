@@ -134,7 +134,6 @@ export default function RootLayout() {
               <Stack.Screen name="topup" options={{ presentation: "card" }} />
               <Stack.Screen name="inventory" options={{ presentation: "card" }} />
               <Stack.Screen name="avatar-decorations" options={{ presentation: "card" }} />
-              <Stack.Screen name="developer" options={{ presentation: "card" }} />
               <Stack.Screen name="nobar/index" options={{ presentation: "card" }} />
               <Stack.Screen name="nobar/[id]" options={{ presentation: "card" }} />
               <Stack.Screen name="lelang" options={{ presentation: "card" }} />

@@ -942,7 +942,7 @@ export default function SettingsScreen() {
             {/* Versi aplikasi + Tombol Cek Pembaruan */}
             <Pressable
               onPress={handleCheckUpdate}
-              style={({ pressed }) => [styles.rowItemClickable, styles.rowBorder, pressed && styles.btnPressed]}
+              style={({ pressed }) => [styles.rowItemClickable, pressed && styles.btnPressed]}
             >
               <View style={styles.rowTextCol}>
                 <Text style={styles.rowLabel}>Versi Aplikasi</Text>
@@ -955,22 +955,6 @@ export default function SettingsScreen() {
                   <Text style={styles.actionCheckUpdateText}>Cek Update</Text>
                 )}
                 <AppIcon name="refresh" size={15} color="#38BDF8" />
-              </View>
-            </Pressable>
-
-            {/* Developer */}
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push("/developer" as never)}
-              style={({ pressed }) => [styles.rowItem, pressed && { opacity: 0.7 }]}
-            >
-              <View style={styles.rowTextCol}>
-                <Text style={styles.rowLabel}>Developer</Text>
-                <Text style={styles.rowSubLabel}>Tim Pengembang</Text>
-              </View>
-              <View style={styles.rowRightWrap}>
-                <Text style={styles.rowRightText}>Team ANIMEPLAY</Text>
-                <AppIcon name="chevron-right" size={16} color="#64748B" />
               </View>
             </Pressable>
           </View>
