@@ -914,29 +914,8 @@ export default function PublicUserProfileScreen() {
             </View>
           )}
 
-          {/* Secondary: Peliharaan & Afinitas (Persis Screenshot 2) */}
+          {/* Secondary: Afinitas */}
           <View style={styles.featureRow}>
-            <Pressable
-              onPress={() => {
-                hapticLight();
-                router.push({
-                  pathname: "/nuepet",
-                  params: {
-                    targetUserId: targetUser.id,
-                    targetName: targetUser.displayName || targetUser.username || "Pengguna",
-                    targetAvatar: targetUser.avatarUrl || "",
-                    isVisitor: isOwnProfile ? "0" : "1",
-                  },
-                } as any);
-              }}
-              style={({ pressed }) => [styles.featureCardBtn, pressed && styles.btnPressed]}
-            >
-              <View style={styles.featureLabelRow}>
-                <Text style={styles.featureIcon}>🐾</Text>
-                <Text style={styles.featureBtnText}>Peliharaan</Text>
-              </View>
-            </Pressable>
-
             <Pressable
               onPress={() => {
                 hapticLight();

@@ -1462,24 +1462,8 @@ export default function ProfileScreen() {
             </Pressable>
           )}
 
-          {/* Secondary: Peliharaan & Afinitas */}
+          {/* Secondary: Afinitas */}
           <View style={styles.featureRow}>
-            {/* Peliharaan */}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Fitur Peliharaan NuePet Zoo"
-              onPress={() => {
-                hapticLight();
-                router.push("/nuepet" as any);
-              }}
-              style={({ pressed }) => [styles.featureCardBtn, pressed && styles.btnPressed]}
-            >
-              <View style={styles.featureLabelRow}>
-                <Text style={styles.featureIcon}>🐾</Text>
-                <Text style={styles.featureBtnText}>Peliharaan</Text>
-              </View>
-            </Pressable>
-
             {/* Afinitas */}
             <Pressable
               accessibilityRole="button"

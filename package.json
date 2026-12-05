@@ -13,10 +13,9 @@
   "scripts": {
     "dev": "bun ./node_modules/concurrently/dist/bin/concurrently.js -k -n \"SERVER,METRO\" -c \"magenta,cyan\" \"bun run dev:server\" \"bun run dev:metro\"",
     "dev:project": "bun ./node_modules/concurrently/dist/bin/concurrently.js -k -n \"SERVER,METRO\" -c \"magenta,cyan\" \"bun run dev:server\" \"bun run dev:metro\"",
-    "dev:all": "bun ./node_modules/concurrently/dist/bin/concurrently.js -k -n \"SERVER,METRO,NUEPET\" -c \"magenta,cyan,green\" \"bun run dev:server\" \"bun run dev:metro\" \"bun run dev:nuepet\"",
+    "dev:all": "bun ./node_modules/concurrently/dist/bin/concurrently.js -k -n \"SERVER,METRO\" -c \"magenta,cyan\" \"bun run dev:server\" \"bun run dev:metro\"",
     "dev:server": "cross-env NODE_ENV=development bun --watch server/_core/index.ts",
     "dev:metro": "bun x expo start --web --port 8081",
-    "dev:nuepet": "bun run --cwd nuepetzoo dev",
     "build": "esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
