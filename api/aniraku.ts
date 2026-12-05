@@ -3,6 +3,8 @@
 // calls this same-origin route instead. Native Android still calls the API directly.
 // Narrow allow-list so this cannot be used as an open proxy.
 
+import { Readable } from "node:stream";
+
 const BACKEND = (process.env.EXPO_PUBLIC_API_BASE_URL || "https://api.aniraku.tech").trim().replace(/\/$/, "");
 
 const ALLOWED =
@@ -43,7 +45,11 @@ export default async function handler(req: any, res: any) {
       body = typeof req.body === "string" ? req.body : JSON.stringify(req.body ?? {});
     }
 
-    const upstream = await fetch(target, { method, headers, body });
+    // Batalkan request ke upstream kalau pemutar menutup koneksi (seek/ganti episode).
+    const abort = new AbortController();
+    res.on("close", () => abort.abort());
+
+    const upstream = await fetch(target, { method, headers, body, signal: abort.signal });
 
     // Sync butuh login Aniraku (beda dengan Supabase Animeplay): balas status kosong yang valid.
     if (upstreamPath === "/api/v1/sync" && upstream.status === 401) {
@@ -61,10 +67,22 @@ export default async function handler(req: any, res: any) {
     const acceptRanges = upstream.headers.get("accept-ranges");
     if (acceptRanges) res.setHeader("Accept-Ranges", acceptRanges);
 
+    const isTextual = /mpegurl|text\/|json|dash\+xml|xml/i.test(contentType);
+
+    // Video / segmen: STREAM langsung (jangan ditampung di memori, batas respons biasa Vercel ~4,5 MB).
+    if (!isTextual && upstream.body && method !== "HEAD") {
+      const length = upstream.headers.get("content-length");
+      if (length) res.setHeader("Content-Length", length);
+      res.status(upstream.status);
+      const stream = Readable.fromWeb(upstream.body as any);
+      stream.on("error", () => res.destroy());
+      stream.pipe(res);
+      return;
+    }
+
     let buffer = Buffer.from(await upstream.arrayBuffer());
 
     // Tulis ulang URL absolut backend agar playlist/JSON ikut lewat proxy (hindari CORS).
-    const isTextual = /mpegurl|text\/|json|dash\+xml|xml/i.test(contentType);
     if (isTextual && buffer.includes(BACKEND)) {
       const host = req.headers["x-forwarded-host"] || req.headers.host;
       const proto = req.headers["x-forwarded-proto"] || "https";
