@@ -1,3 +1,4 @@
+import "@/lib/web-alert-polyfill";
 import { useState, useEffect } from "react";
 import { Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
