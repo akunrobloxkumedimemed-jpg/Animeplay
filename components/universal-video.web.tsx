@@ -95,7 +95,7 @@ export const UniversalVideo = forwardRef<VideoRef, UniversalVideoProps>((props, 
         props.source?.type === "hls" ||
         uri.includes("master"));
 
-    if (isHls && Hls.isSupported()) {
+    const startHls = () => {
       const hls = new Hls({
         enableWorker: true,
         lowLatencyMode: false,
@@ -161,7 +161,9 @@ export const UniversalVideo = forwardRef<VideoRef, UniversalVideoProps>((props, 
           },
         });
       });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    };
+
+    const startNative = () => {
       video.src = uri;
       if (!props.paused) {
         const playPromise = video.play();
@@ -172,21 +174,42 @@ export const UniversalVideo = forwardRef<VideoRef, UniversalVideoProps>((props, 
           });
         }
       }
+    };
+
+    // Beberapa server memberi URL HLS tanpa ".m3u8"/"master" dan tanpa type "hls".
+    // Kalau langsung dikasih ke <video>, Chrome gagal dengan
+    // DEMUXER_ERROR_COULD_NOT_OPEN. Jadi intip dulu byte awalnya: playlist HLS selalu
+    // diawali "#EXTM3U".
+    const sniffIsPlaylist = async (signal: AbortSignal) => {
+      try {
+        const res = await fetch(uri, { headers: { Range: "bytes=0-1023" }, signal });
+        const reader = res.body?.getReader();
+        if (!reader) return false;
+        const { value } = await reader.read();
+        void reader.cancel().catch(() => {});
+        const head = new TextDecoder().decode((value ?? new Uint8Array()).slice(0, 64));
+        return head.replace(/^\uFEFF/, "").trimStart().startsWith("#EXTM3U");
+      } catch {
+        return false;
+      }
+    };
+
+    const sniffAbort = new AbortController();
+    if (isHls && Hls.isSupported()) {
+      startHls();
+    } else if (!isHls && !isMp4Target && Hls.isSupported()) {
+      void sniffIsPlaylist(sniffAbort.signal).then((isPlaylist) => {
+        if (isCleanedUp) return;
+        if (isPlaylist) startHls();
+        else startNative();
+      });
     } else {
-      video.src = uri;
-      if (!props.paused) {
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            video.muted = true;
-            void video.play().catch(() => {});
-          });
-        }
-      }
+      startNative();
     }
 
     return () => {
       isCleanedUp = true;
+      sniffAbort.abort();
       activeUriRef.current = undefined;
       if (hlsRef.current) {
         hlsRef.current.destroy();
