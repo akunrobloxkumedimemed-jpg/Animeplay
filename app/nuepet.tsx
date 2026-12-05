@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
+  ActivityIndicator,
   Linking,
   Platform,
   Pressable,
@@ -56,15 +57,26 @@ export default function NuePetZooScreen() {
 
   // Saldo Crystal Animeplay untuk Gacha & Upgrade di NuePet (hanya berlaku untuk pemilik)
   const [userCrystals, setUserCrystals] = useState<number>(0);
+  // Game pet baru dibuka setelah saldo asli dimuat, supaya tidak mulai dengan 0 crystal
+  const [balanceReady, setBalanceReady] = useState<boolean>(false);
 
   useEffect(() => {
-    if (isVisiting) return;
+    if (isVisiting) {
+      setBalanceReady(true);
+      return;
+    }
+    if (!auth.user?.id) return;
     let mounted = true;
-    getCrystalBalance(auth.user?.id)
+    getCrystalBalance(auth.user.id)
       .then((bal) => {
-        if (mounted) setUserCrystals(bal);
+        if (mounted) {
+          setUserCrystals(bal);
+          setBalanceReady(true);
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (mounted) setBalanceReady(true);
+      });
     return () => {
       mounted = false;
     };
@@ -180,6 +192,7 @@ export default function NuePetZooScreen() {
     isVip,
     initialTab,
     reloadKey,
+    balanceReady,
   ]);
 
   const handleBack = () => {
@@ -250,7 +263,11 @@ export default function NuePetZooScreen() {
       </View>
 
       {/* ─── OFFLINE / ERROR STATE (Hanya tampil jika server tidak merespons) ─── */}
-      {hasError ? (
+      {!balanceReady && !hasError ? (
+        <View style={styles.errorContainer}>
+          <ActivityIndicator size="large" color="#94A3B8" />
+        </View>
+      ) : hasError ? (
         <View style={styles.errorContainer}>
           <AppIcon name="alert-circle" size={48} color="#EF4444" />
           <Text style={styles.errorTitle}>Koneksi Terputus</Text>
