@@ -17,7 +17,7 @@ export type SubtitlePreferences = {
 
 const DEFAULTS: SubtitlePreferences = {
   enabled: true,
-  preferredLanguage: "en",
+  preferredLanguage: "id",
   fontSize: 14,
   bgOpacity: 0.55,
   outlineThickness: 2,

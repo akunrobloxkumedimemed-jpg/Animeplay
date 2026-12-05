@@ -635,7 +635,7 @@ export default function WatchScreen() {
     setSubtitlePrefs((prev) => {
       const merged: SubtitlePreferences = {
         enabled: prev?.enabled ?? true,
-        preferredLanguage: prev?.preferredLanguage ?? "en",
+        preferredLanguage: prev?.preferredLanguage ?? "id",
         fontSize: prev?.fontSize ?? 14,
         bgOpacity: prev?.bgOpacity ?? 0.55,
         outlineThickness: prev?.outlineThickness ?? 2,

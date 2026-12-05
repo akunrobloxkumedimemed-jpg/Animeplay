@@ -190,7 +190,12 @@ const LANGUAGE_ALIASES: Record<string, string> = {
   hindi: "hi",
   portuguese: "pt",
   indonesian: "id",
+  indo: "id",
+  ind: "id",
+  bahasa: "id",
   japanese: "ja",
+  jp: "ja",
+  jpn: "ja",
   spanishlatin: "es",
 };
 
