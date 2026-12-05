@@ -144,11 +144,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
         .maybeSingle();
 
       if (!profileErr && profileData) {
-        const [overrideRole, overrideBan, overrideBanReason] = await Promise.all([
-          AsyncStorage.getItem(`@animeplay_user_role_${user.id}`).catch(() => null),
-          AsyncStorage.getItem(`@animeplay_user_ban_${user.id}`).catch(() => null),
-          AsyncStorage.getItem(`@animeplay_user_ban_reason_${user.id}`).catch(() => null),
-        ]);
+        // Override lokal lama (role/ban) sudah tidak dipakai: sumber kebenaran adalah database.
+        // Hapus sisa override agar role yang diubah admin langsung tampil di app.
+        void AsyncStorage.multiRemove([
+          `@animeplay_user_role_${user.id}`,
+          `@animeplay_user_ban_${user.id}`,
+          `@animeplay_user_ban_reason_${user.id}`,
+        ]).catch(() => {});
 
         const serverBannerAt = (profileData as any)?.banner_updated_at;
         const serverNameAt = (profileData as any)?.name_updated_at;
@@ -167,10 +169,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
         const fullProfile = {
           ...profileData,
-          role: overrideRole || (profileData as any)?.role || "Member",
-          is_banned: overrideBan !== null ? overrideBan === "true" : Boolean((profileData as any)?.is_banned),
+          role: (profileData as any)?.role || "Member",
+          is_banned: Boolean((profileData as any)?.is_banned),
           banned_at: (profileData as any)?.banned_at || null,
-          ban_reason: overrideBanReason || (profileData as any)?.ban_reason || null,
+          ban_reason: (profileData as any)?.ban_reason || null,
           banner_updated_at: serverBannerAt !== undefined ? serverBannerAt : (localBannerAt || null),
           name_updated_at: serverNameAt !== undefined ? serverNameAt : (localNameAt || null),
           avatar_updated_at: serverAvatarAt !== undefined ? serverAvatarAt : (localAvatarAt || null),

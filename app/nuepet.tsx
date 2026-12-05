@@ -82,36 +82,8 @@ export default function NuePetZooScreen() {
     };
   }, [auth.user?.id, isVisiting]);
 
-  // Handle postMessage dari NuePet Zoo webview/iframe jika ada konsumsi atau penukaran saldo crystal (hanya untuk pemilik)
-  useEffect(() => {
-    if (Platform.OS !== "web" || typeof window === "undefined" || isVisiting) return;
-
-    const handleWebMessage = async (event: MessageEvent) => {
-      try {
-        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
-        if (data && data.type === "UPDATE_CRYSTALS" && typeof data.crystals === "number") {
-          setUserCrystals(data.crystals);
-        } else if (data && data.type === "ADD_CRYSTALS") {
-          const amount = Number(data.amount) || 0;
-          if (amount > 0) {
-            await addCrystalBalance(auth.user?.id, amount);
-            const newBal = await getCrystalBalance(auth.user?.id);
-            setUserCrystals(newBal);
-          }
-        } else if (data && data.type === "DEDUCT_CRYSTALS") {
-          const amount = Number(data.amount) || 0;
-          if (amount > 0) {
-            await deductCrystalBalance(auth.user?.id, amount);
-            const newBal = await getCrystalBalance(auth.user?.id);
-            setUserCrystals(newBal);
-          }
-        }
-      } catch {}
-    };
-
-    window.addEventListener("message", handleWebMessage);
-    return () => window.removeEventListener("message", handleWebMessage);
-  }, [auth.user?.id, isVisiting]);
+  // Pesan dari NuePet Zoo (UPDATE/ADD/DEDUCT_CRYSTALS) ditangani oleh onMessage pada DuniaView di bawah,
+  // di web maupun native. Listener window terpisah dihapus karena membuat saldo terhitung dua kali.
 
   // Identitas profil pengguna
   const userLevel = Number(auth.profile?.level) || 1;
