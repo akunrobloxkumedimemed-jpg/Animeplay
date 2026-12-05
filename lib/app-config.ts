@@ -44,6 +44,11 @@ function previewAnirakuProxy() {
     const protocol = typeof window !== "undefined" && window.location?.protocol === "https:" ? "https:" : "http:";
     return `${protocol}//${hostname}:3000/api/aniraku`;
   }
+  // Build web yang di-deploy (mis. Vercel): pakai forwarder same-origin di /api/aniraku
+  // karena api.aniraku.tech memblokir CORS browser dari domain asing.
+  if (typeof window !== "undefined" && window.location?.origin) {
+    return `${window.location.origin}/api/aniraku`;
+  }
   return null;
 }
 
