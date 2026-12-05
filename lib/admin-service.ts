@@ -13,6 +13,7 @@ import {
   setCrystalBalance,
   addCrystalBalance,
   deductCrystalBalance,
+  getCrystalBalanceStorageKey,
   getTopUpTransactionsStorageKey,
   getUserTransactions,
   getPaymentMethodConfigs,
@@ -236,45 +237,47 @@ export async function adminApproveTransaction(params: {
   }
   await AsyncStorage.setItem(key, JSON.stringify(userTxs));
 
-  // 3. Update Supabase
+  // 3. Update Supabase via RPC resmi
   try {
-    let rpcDone = false;
+    let rpcSuccess = false;
+    let rpcErrorMessage = "";
+    
     try {
       const { data: rpcRes, error: rpcErr } = await supabase.rpc("admin_approve_topup_transaction", {
         p_transaction_id: tx.id,
         p_admin_id: params.admin.id || "admin-super-01",
         p_admin_email: params.admin.email || "admin@animeplay.com",
       });
+
       if (!rpcErr && rpcRes && (rpcRes as any).success) {
-        rpcDone = true;
+        rpcSuccess = true;
+      } else if (rpcErr) {
+        rpcErrorMessage = rpcErr.message;
+      } else if (rpcRes && !(rpcRes as any).success) {
+        rpcErrorMessage = (rpcRes as any).error || "Gagal verifikasi database";
       }
-    } catch {}
-
-    if (!rpcDone) {
-      await supabase
-        .from("topup_transactions")
-        .update({
-          status: "berhasil",
-          crystals_granted: true,
-          verified_at: tx.verifiedAt,
-          status_note: tx.statusNote,
-        })
-        .eq("id", tx.id);
-
-      // Catat ke balance_adjustments di Supabase jika userId valid
-      if (tx.userId && tx.userId !== "guest") {
-        await supabase.from("balance_adjustments").insert({
-          user_id: tx.userId,
-          admin_id: params.admin.id && params.admin.id.length === 36 ? params.admin.id : "73f6e447-2f8c-4f12-ad94-a737a78e279b",
-          admin_email: params.admin.email,
-          amount: tx.crystalAmount,
-          balance_before: newBalance - tx.crystalAmount,
-          balance_after: newBalance,
-          reason: `Persetujuan Top Up Transaksi ${tx.id}`,
-        });
-      }
+    } catch (e: any) {
+      rpcErrorMessage = e?.message || "Kesalahan jaringan Supabase RPC";
     }
-  } catch {}
+
+    if (!rpcSuccess) {
+      // Coba fallback dengan hanya p_transaction_id jika overload belum di-drop
+      try {
+        const { data: rpcRes2, error: rpcErr2 } = await supabase.rpc("admin_approve_topup_transaction", {
+          p_transaction_id: tx.id,
+        });
+        if (!rpcErr2 && rpcRes2 && (rpcRes2 as any).success) {
+          rpcSuccess = true;
+        }
+      } catch {}
+    }
+
+    if (!rpcSuccess && rpcErrorMessage) {
+      console.warn("[AdminService] Peringatan sinkronisasi RPC:", rpcErrorMessage);
+    }
+  } catch (err) {
+    console.warn("[AdminService] Gagal update persetujuan Supabase:", err);
+  }
 
   // 4. Catat Audit Log
   await logAdminAction({
@@ -555,13 +558,13 @@ export async function getPaymentGatewaysConfig(): Promise<PaymentGatewaysConfig>
         qrisUrl: parsed.qris_url ?? parsed.qrisUrl ?? process.env.EXPO_PUBLIC_QRIS_URL ?? "",
         qrisActive: parsed.qris_active ?? parsed.qrisActive ?? true,
         shopeepayNumber: parsed.shopeepay_number ?? parsed.shopeepayNumber ?? process.env.EXPO_PUBLIC_SHOPEEPAY_NUMBER ?? "",
-        shopeepayName: parsed.shopeepay_name ?? parsed.shopeepayName ?? "ANIMEPLAY Admin",
+        shopeepayName: parsed.shopeepay_name ?? parsed.shopeepayName ?? "Animeplay Admin",
         shopeepayActive: parsed.shopeepay_active ?? parsed.shopeepayActive ?? true,
         gopayNumber: parsed.gopay_number ?? parsed.gopayNumber ?? process.env.EXPO_PUBLIC_GOPAY_NUMBER ?? "",
-        gopayName: parsed.gopay_name ?? parsed.gopayName ?? "ANIMEPLAY Admin",
+        gopayName: parsed.gopay_name ?? parsed.gopayName ?? "Animeplay Admin",
         gopayActive: parsed.gopay_active ?? parsed.gopayActive ?? true,
         danaNumber: parsed.dana_number ?? parsed.danaNumber ?? process.env.EXPO_PUBLIC_DANA_NUMBER ?? "",
-        danaName: parsed.dana_name ?? parsed.danaName ?? "ANIMEPLAY Admin",
+        danaName: parsed.dana_name ?? parsed.danaName ?? "Animeplay Admin",
         danaActive: parsed.dana_active ?? parsed.danaActive ?? true,
       };
       await AsyncStorage.setItem(STORAGE_GATEWAY_CONFIG, JSON.stringify(config));
@@ -581,13 +584,13 @@ export async function getPaymentGatewaysConfig(): Promise<PaymentGatewaysConfig>
     qrisUrl: process.env.EXPO_PUBLIC_QRIS_URL || "",
     qrisActive: true,
     shopeepayNumber: process.env.EXPO_PUBLIC_SHOPEEPAY_NUMBER || "",
-    shopeepayName: "ANIMEPLAY Admin",
+    shopeepayName: "Animeplay Admin",
     shopeepayActive: true,
     gopayNumber: process.env.EXPO_PUBLIC_GOPAY_NUMBER || "",
-    gopayName: "ANIMEPLAY Admin",
+    gopayName: "Animeplay Admin",
     gopayActive: true,
     danaNumber: process.env.EXPO_PUBLIC_DANA_NUMBER || "",
-    danaName: "ANIMEPLAY Admin",
+    danaName: "Animeplay Admin",
     danaActive: true,
   };
 }
@@ -818,31 +821,108 @@ export interface AdminUserListItem {
   sanctionNote?: string;
 }
 
-export async function getAdminUsersList(search?: string): Promise<AdminUserListItem[]> {
+const USERS_CACHE_KEY = "@animeplay_admin_users_cache_v3";
+
+export async function getAdminUsersList(
+  search?: string,
+  options?: { forceRefresh?: boolean }
+): Promise<AdminUserListItem[]> {
+  // 1. SWR Cache: Kembalikan data cache instan (0ms) jika tidak forceRefresh
+  if (!options?.forceRefresh) {
+    try {
+      const cached = await AsyncStorage.getItem(USERS_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          // Lakukan background refresh tanpa memblokir pemanggil
+          void refreshAdminUsersListInBackground();
+          if (search && search.trim().length > 0) {
+            const q = search.toLowerCase();
+            return parsed.filter(
+              (u) =>
+                u.username.toLowerCase().includes(q) ||
+                u.displayName.toLowerCase().includes(q) ||
+                u.email.toLowerCase().includes(q) ||
+                u.memberNumber.toLowerCase().includes(q) ||
+                u.role.toLowerCase().includes(q)
+            );
+          }
+          return parsed;
+        }
+      }
+    } catch {}
+  }
+
+  return fetchFreshAdminUsersList(search);
+}
+
+export async function fetchFreshAdminUsersList(search?: string): Promise<AdminUserListItem[]> {
   try {
-    const { data: profiles, error } = await supabase
-      .from("profiles")
-      .select("*")
-      .order("created_at", { ascending: true });
+    // 1. Ambil profiles, RPC user_balances, dan direct user_balances secara paralel
+    const [profilesRes, rpcBalancesRes, directBalancesRes] = await Promise.all([
+      supabase.from("profiles").select("*").order("created_at", { ascending: true }),
+      (async () => {
+        try {
+          return await supabase.rpc("admin_get_all_user_balances");
+        } catch {
+          return { data: null, error: true as any };
+        }
+      })(),
+      (async () => {
+        try {
+          return await supabase.from("user_balances").select("user_id, crystal_balance");
+        } catch {
+          return { data: null, error: true as any };
+        }
+      })(),
+    ]);
+
+    const profiles = profilesRes.data;
+    const error = profilesRes.error;
+    const balanceMap = new Map<string, number>();
+
+    // Masukkan data saldo dari RPC (prioritas tertinggi)
+    if (rpcBalancesRes.data && Array.isArray(rpcBalancesRes.data)) {
+      rpcBalancesRes.data.forEach((b: any) => {
+        if (b.user_id) balanceMap.set(b.user_id, Number(b.crystal_balance) || 0);
+      });
+    }
+
+    // Masukkan data saldo dari direct select jika belum ada di map
+    if (directBalancesRes.data && Array.isArray(directBalancesRes.data)) {
+      directBalancesRes.data.forEach((b: any) => {
+        if (b.user_id && !balanceMap.has(b.user_id)) {
+          balanceMap.set(b.user_id, Number(b.crystal_balance) || 0);
+        }
+      });
+    }
 
     let list: AdminUserListItem[] = [];
 
     if (!error && Array.isArray(profiles) && profiles.length > 0) {
-      for (const p of profiles) {
-        const bal = await getCrystalBalance(p.id);
-        const overrideRole = await AsyncStorage.getItem(`@animeplay_user_role_${p.id}`);
-        const overrideBan = await AsyncStorage.getItem(`@animeplay_user_ban_${p.id}`);
-        const overrideBanReason = await AsyncStorage.getItem(`@animeplay_user_ban_reason_${p.id}`);
-        const resetName = await AsyncStorage.getItem(`@animeplay_user_cd_reset_${p.id}_name`);
-        const resetAvatar = await AsyncStorage.getItem(`@animeplay_user_cd_reset_${p.id}_avatar`);
-        const resetBanner = await AsyncStorage.getItem(`@animeplay_user_cd_reset_${p.id}_banner`);
+      // Ambil override storage sekaligus (batch multiGet) agar tidak ada serial loop
+      const overrideKeys = profiles.flatMap((p) => [
+        `@animeplay_user_role_${p.id}`,
+        `@animeplay_user_ban_${p.id}`,
+        `@animeplay_user_ban_reason_${p.id}`,
+        `@animeplay_user_cd_reset_${p.id}_name`,
+        `@animeplay_user_cd_reset_${p.id}_avatar`,
+        `@animeplay_user_cd_reset_${p.id}_banner`,
+      ]);
 
-        const isBanned = overrideBan !== null ? overrideBan === "true" : Boolean(p.is_banned);
-        const role = overrideRole || p.role || "Member";
-        const banReason = overrideBanReason !== null ? overrideBanReason : (p.ban_reason || null);
-        const nameUpdatedAt = resetName ? null : (p.name_updated_at || null);
-        const avatarUpdatedAt = resetAvatar ? null : (p.avatar_updated_at || null);
-        const bannerUpdatedAt = resetBanner ? null : (p.banner_updated_at || null);
+      // Override lokal sudah tidak dipakai: hapus sisa override lama agar dashboard
+      // selalu menampilkan data asli dari database.
+      await AsyncStorage.multiRemove(overrideKeys).catch(() => {});
+      await AsyncStorage.removeItem("@animeplay_admin_users_cache_v2").catch(() => {});
+
+      for (const p of profiles) {
+        const bal = balanceMap.get(p.id) ?? 0;
+        const isBanned = Boolean(p.is_banned);
+        const role = p.role || "Member";
+        const banReason = p.ban_reason || null;
+        const nameUpdatedAt = p.name_updated_at || null;
+        const avatarUpdatedAt = p.avatar_updated_at || null;
+        const bannerUpdatedAt = p.banner_updated_at || null;
 
         list.push({
           id: p.id,
@@ -869,24 +949,9 @@ export async function getAdminUsersList(search?: string): Promise<AdminUserListI
           bannerUpdatedAt,
         });
       }
-    } else {
-      // Fallback sample user list for testing UI
-      list = [
-        {
-          id: "guest",
-          email: "guest@animeplay.com",
-          username: "Tamu ANIMEPLAY",
-          displayName: "Guest User",
-          memberNumber: "#0001",
-          createdAt: new Date().toISOString(),
-          crystalBalance: await getCrystalBalance("guest"),
-          level: 3,
-          exp: 150,
-          status: "active",
-          isBanned: false,
-          role: "Member",
-        },
-      ];
+
+      // Simpan ke cache agar load berikutnya 0ms
+      await AsyncStorage.setItem(USERS_CACHE_KEY, JSON.stringify(list)).catch(() => {});
     }
 
     if (search && search.trim().length > 0) {
@@ -907,6 +972,12 @@ export async function getAdminUsersList(search?: string): Promise<AdminUserListI
   }
 }
 
+async function refreshAdminUsersListInBackground(): Promise<void> {
+  try {
+    await fetchFreshAdminUsersList();
+  } catch {}
+}
+
 /**
  * Koreksi saldo manual oleh admin (+ atau -) dengan pencatatan audit log
  */
@@ -924,14 +995,54 @@ export async function adminAdjustUserBalance(params: {
     return { success: false, error: "Alasan penyesuaian saldo wajib diisi.", before: 0, after: 0 };
   }
 
-  const before = await getCrystalBalance(params.userId);
-  const after = before + params.amount;
+  let before = 0;
+  let after = 0;
+  let rpcDone = false;
+  let rpcMessage = "";
 
-  if (after < 0) {
-    return { success: false, error: "Saldo tidak boleh bernilai negatif.", before, after };
+  // 1. Eksekusi via RPC Security Definer admin_adjust_user_balance (atomik & update langsung di Supabase user_balances)
+  try {
+    const { data: rpcRes, error: rpcErr } = await supabase.rpc("admin_adjust_user_balance", {
+      p_user_id: params.userId,
+      p_amount: Math.floor(params.amount),
+      p_reason: params.reason.trim(),
+      p_admin_id: params.admin.id && params.admin.id.length === 36 ? params.admin.id : "73f6e447-2f8c-4f12-ad94-a737a78e279b",
+      p_admin_email: params.admin.email || "admin@animeplay.com",
+    });
+
+    if (!rpcErr && rpcRes && rpcRes.success) {
+      before = Number(rpcRes.balance_before) || 0;
+      after = Number(rpcRes.balance_after) || 0;
+      rpcDone = true;
+    } else {
+      rpcMessage = rpcErr?.message || (rpcRes as any)?.error || "RPC admin_adjust_user_balance gagal.";
+    }
+  } catch (e: any) {
+    rpcMessage = e?.message || "RPC admin_adjust_user_balance gagal.";
   }
 
-  await setCrystalBalance(params.userId, after);
+  // 2. Tanpa fallback lokal: jika database gagal, laporkan error asli
+  if (!rpcDone) {
+    return { success: false, error: `Saldo TIDAK berubah di database: ${rpcMessage}`, before: 0, after: 0 };
+  }
+
+  // 3. Update storage lokal & cache agar konsisten
+  const key = getCrystalBalanceStorageKey(params.userId);
+  await AsyncStorage.setItem(key, String(after)).catch(() => {});
+
+  try {
+    const raw = await AsyncStorage.getItem(USERS_CACHE_KEY);
+    if (raw) {
+      const list = JSON.parse(raw);
+      if (Array.isArray(list)) {
+        const idx = list.findIndex((u) => u.id === params.userId);
+        if (idx !== -1) {
+          list[idx].crystalBalance = after;
+          await AsyncStorage.setItem(USERS_CACHE_KEY, JSON.stringify(list));
+        }
+      }
+    }
+  } catch {}
 
   await logAdminAction({
     admin: params.admin,
@@ -963,25 +1074,9 @@ export async function adminResetUserCooldown(params: {
   }
 
   try {
-    // 1. Simpan local override & bersihkan cache cooldown
-    if (params.type === "all") {
-      await Promise.all([
-        AsyncStorage.setItem(`@animeplay_user_cd_reset_${params.userId}_name`, "reset").catch(() => {}),
-        AsyncStorage.setItem(`@animeplay_user_cd_reset_${params.userId}_avatar`, "reset").catch(() => {}),
-        AsyncStorage.setItem(`@animeplay_user_cd_reset_${params.userId}_banner`, "reset").catch(() => {}),
-        AsyncStorage.removeItem(`aniraku.cooldown.${params.userId}.name`).catch(() => {}),
-        AsyncStorage.removeItem(`aniraku.cooldown.${params.userId}.avatar`).catch(() => {}),
-        AsyncStorage.removeItem(`aniraku.cooldown.${params.userId}.banner`).catch(() => {}),
-      ]);
-    } else {
-      await Promise.all([
-        AsyncStorage.setItem(`@animeplay_user_cd_reset_${params.userId}_${params.type}`, "reset").catch(() => {}),
-        AsyncStorage.removeItem(`aniraku.cooldown.${params.userId}.${params.type}`).catch(() => {}),
-      ]);
-    }
-
-    // 2. Coba via RPC Security Definer (bebas pembatasan RLS)
+    // 1. Coba via RPC Security Definer (bebas pembatasan RLS)
     let dbUpdated = false;
+    let lastError = "";
     try {
       const { data: rpcData, error: rpcErr } = await supabase.rpc("admin_reset_user_cooldown", {
         p_user_id: params.userId,
@@ -989,8 +1084,12 @@ export async function adminResetUserCooldown(params: {
       });
       if (!rpcErr && rpcData && rpcData.success) {
         dbUpdated = true;
+      } else {
+        lastError = rpcErr?.message || "RPC admin_reset_user_cooldown gagal.";
       }
-    } catch {}
+    } catch (e: any) {
+      lastError = e?.message || "RPC admin_reset_user_cooldown gagal.";
+    }
 
     // 3. Fallback direct update
     if (!dbUpdated) {
@@ -1015,7 +1114,13 @@ export async function adminResetUserCooldown(params: {
 
       if (!error && Array.isArray(data) && data.length > 0) {
         dbUpdated = true;
+      } else {
+        lastError = error?.message || lastError || "Tidak ada baris profil yang terupdate.";
       }
+    }
+
+    if (!dbUpdated) {
+      return { success: false, error: `Cooldown TIDAK direset di database: ${lastError}` };
     }
 
     await logAdminAction({
@@ -1048,11 +1153,9 @@ export async function adminUpdateUserRole(params: {
   }
 
   try {
-    // 1. Simpan ke local override agar UI & auth langsung aktif seketika
-    await AsyncStorage.setItem(`@animeplay_user_role_${params.userId}`, params.newRole);
-
-    // 2. Coba via RPC Security Definer (bebas pembatasan RLS)
+    // 1. Coba via RPC Security Definer (bebas pembatasan RLS)
     let dbUpdated = false;
+    let lastError = "";
     try {
       const { data: rpcData, error: rpcErr } = await supabase.rpc("admin_update_user_role", {
         p_user_id: params.userId,
@@ -1060,8 +1163,12 @@ export async function adminUpdateUserRole(params: {
       });
       if (!rpcErr && rpcData && (rpcData.success || rpcData.id)) {
         dbUpdated = true;
+      } else {
+        lastError = rpcErr?.message || (rpcData as any)?.error || "RPC admin_update_user_role gagal.";
       }
-    } catch {}
+    } catch (e: any) {
+      lastError = e?.message || "RPC admin_update_user_role gagal.";
+    }
 
     // 3. Fallback direct update jika RPC belum terpasang
     if (!dbUpdated) {
@@ -1073,7 +1180,13 @@ export async function adminUpdateUserRole(params: {
 
       if (!error && Array.isArray(data) && data.length > 0) {
         dbUpdated = true;
+      } else {
+        lastError = error?.message || lastError || "Tidak ada baris profil yang terupdate.";
       }
+    }
+
+    if (!dbUpdated) {
+      return { success: false, error: `Role TIDAK berubah di database: ${lastError}` };
     }
 
     await logAdminAction({
@@ -1191,16 +1304,9 @@ export async function adminSetUserBanStatus(params: {
   }
 
   try {
-    // 1. Simpan ke local override
-    await AsyncStorage.setItem(`@animeplay_user_ban_${params.userId}`, String(params.isBanned));
-    if (params.isBanned) {
-      await AsyncStorage.setItem(`@animeplay_user_ban_reason_${params.userId}`, params.reason.trim());
-    } else {
-      await AsyncStorage.removeItem(`@animeplay_user_ban_reason_${params.userId}`);
-    }
-
-    // 2. Coba RPC Security Definer
+    // 1. Coba RPC Security Definer
     let dbUpdated = false;
+    let lastError = "";
     try {
       const { data: rpcData, error: rpcErr } = await supabase.rpc("admin_set_user_ban_status", {
         p_user_id: params.userId,
@@ -1210,8 +1316,12 @@ export async function adminSetUserBanStatus(params: {
       });
       if (!rpcErr && rpcData && (rpcData.success || rpcData.id)) {
         dbUpdated = true;
+      } else {
+        lastError = rpcErr?.message || (rpcData as any)?.error || "RPC admin_set_user_ban_status gagal.";
       }
-    } catch {}
+    } catch (e: any) {
+      lastError = e?.message || "RPC admin_set_user_ban_status gagal.";
+    }
 
     // 3. Fallback direct update
     if (!dbUpdated) {
@@ -1231,7 +1341,13 @@ export async function adminSetUserBanStatus(params: {
 
       if (!error && Array.isArray(data) && data.length > 0) {
         dbUpdated = true;
+      } else {
+        lastError = error?.message || lastError || "Tidak ada baris profil yang terupdate.";
       }
+    }
+
+    if (!dbUpdated) {
+      return { success: false, error: `Status blokir TIDAK berubah di database: ${lastError}` };
     }
 
     await logAdminAction({
@@ -1253,7 +1369,7 @@ export async function adminSetUserBanStatus(params: {
         title: params.isBanned ? "Akun Anda Diblokir ⚠️" : "Akun Anda Telah Dipulihkan ✅",
         message: params.isBanned
           ? `Akun Anda telah dinonaktifkan oleh administrator. Alasan: ${params.reason.trim()}`
-          : "Blokir akun Anda telah dibuka oleh administrator. Selamat kembali ke ANIMEPLAY!",
+          : "Blokir akun Anda telah dibuka oleh administrator. Selamat kembali ke Animeplay!",
         type: params.isBanned ? "account_banned" : "account_unbanned",
         read: false,
       });
@@ -1288,14 +1404,27 @@ export async function getUserFullHistory(params: {
   try {
     // 1. Crystal Transactions & Top Up
     if (params.category === "all" || params.category === "crystal") {
-      const { data: topups } = await supabase
-        .from("topup_transactions")
-        .select("*")
-        .eq("user_id", params.userId)
-        .order("created_at", { ascending: false })
-        .limit(50);
+      let topups: any[] = [];
+      try {
+        const { data: rpcData } = await supabase.rpc("admin_get_all_transactions");
+        if (Array.isArray(rpcData)) {
+          topups = rpcData.filter((t: any) => t.user_id === params.userId);
+        }
+      } catch {}
 
-      if (topups) {
+      if (topups.length === 0) {
+        const { data } = await supabase
+          .from("topup_transactions")
+          .select("*")
+          .eq("user_id", params.userId)
+          .order("created_at", { ascending: false })
+          .limit(50);
+        if (data && Array.isArray(data)) {
+          topups = data;
+        }
+      }
+
+      if (topups.length > 0) {
         for (const t of topups) {
           items.push({
             id: `TX-${t.id}`,
@@ -1528,7 +1657,7 @@ export async function getUserFriendsList(userId: string, search?: string): Promi
           id: meta?.friendshipId || id,
           friendId: id,
           username: "Pengguna",
-          displayName: "Pengguna ANIMEPLAY",
+          displayName: "Pengguna Animeplay",
           avatarUrl: null,
           status: meta?.status || "accepted",
           createdAt: meta?.createdAt || new Date().toISOString(),
@@ -1547,7 +1676,7 @@ export async function getUserFriendsList(userId: string, search?: string): Promi
         id: meta?.friendshipId || p.id,
         friendId: p.id,
         username: p.username || "pengguna",
-        displayName: p.display_name || p.username || "Pengguna ANIMEPLAY",
+        displayName: p.display_name || p.username || "Pengguna Animeplay",
         avatarUrl: p.avatar_url || null,
         status: meta?.status || "accepted",
         createdAt: meta?.createdAt || new Date().toISOString(),
@@ -1669,14 +1798,14 @@ export async function adminAddFriendship(params: {
         {
           user_id: params.userId,
           title: "Pertemanan Baru Terhubung 🎉",
-          message: "Akun Anda telah dihubungkan dengan teman baru oleh administrator ANIMEPLAY.",
+          message: "Akun Anda telah dihubungkan dengan teman baru oleh administrator Animeplay.",
           type: "friend_request_accepted",
           read: false,
         },
         {
           user_id: params.targetUserId,
           title: "Pertemanan Baru Terhubung 🎉",
-          message: "Akun Anda telah dihubungkan dengan teman baru oleh administrator ANIMEPLAY.",
+          message: "Akun Anda telah dihubungkan dengan teman baru oleh administrator Animeplay.",
           type: "friend_request_accepted",
           read: false,
         },
@@ -1988,7 +2117,7 @@ export async function updateAdminBorder(
       console.warn("admin_upsert_avatar_border rpc error:", rpcEx);
     }
 
-    // 2. Fallback direct upsert jika RPC gagal
+    // 2. Fallback upsert langsung jika RPC gagal
     if (!rpcSuccess) {
       const res = await supabase
         .from("avatar_borders_config")
@@ -2171,7 +2300,7 @@ export async function fetchGitHubReleaseInfo(inputUrl: string): Promise<GitHubRe
   }
 
   try {
-    let owner = "akunrobloxkumedimemed-jpg";
+    let owner = "animeplaygrup-png";
     let repo = "AnimeplayApp";
     let tag = "";
 
@@ -2223,7 +2352,7 @@ export async function fetchGitHubReleaseInfo(inputUrl: string): Promise<GitHubRe
     const data = await res.json();
     const tagName = String(data.tag_name || "").trim();
     const version = tagName.replace(/^v/i, "") || "1.0.0";
-    const changelog = data.body || data.name || `Pembaruan ANIMEPLAY v${version}`;
+    const changelog = data.body || data.name || `Pembaruan Animeplay v${version}`;
 
     let apkDownloadUrl = data.html_url || clean;
     let assetName = "";
@@ -2279,8 +2408,8 @@ export async function getAdminAppReleaseConfig(): Promise<AppReleaseConfig> {
       const parsed = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
       const config: AppReleaseConfig = {
         version: parsed.version ?? "0.0.1",
-        apkUrl: parsed.apk_url ?? parsed.apkUrl ?? "https://github.com/akunrobloxkumedimemed-jpg/AnimeplayApp.git",
-        changelog: parsed.changelog ?? "Pembaruan sistem ANIMEPLAY.",
+        apkUrl: parsed.apk_url ?? parsed.apkUrl ?? "https://github.com/nuenimegrup-png/NuenimeApp.git",
+        changelog: parsed.changelog ?? "Pembaruan sistem Animeplay.",
         forceUpdate: parsed.force_update ?? parsed.forceUpdate ?? false,
         minVersion: parsed.min_version ?? parsed.minVersion ?? "0.0.1",
       };
@@ -2296,8 +2425,8 @@ export async function getAdminAppReleaseConfig(): Promise<AppReleaseConfig> {
 
   return {
     version: "0.0.1",
-    apkUrl: "https://github.com/akunrobloxkumedimemed-jpg/AnimeplayApp.git",
-    changelog: "Pembaruan perdana ANIMEPLAY dengan fitur Avatar Borders & Dylan Crystal Store.",
+    apkUrl: "https://github.com/nuenimegrup-png/NuenimeApp.git",
+    changelog: "Pembaruan perdana Animeplay dengan fitur Avatar Borders & Dylan Crystal Store.",
     forceUpdate: false,
     minVersion: "0.0.1",
   };
@@ -2335,7 +2464,7 @@ export async function saveAdminAppReleaseConfig(
 }
 
 export async function getAdminMaintenanceConfig(): Promise<MaintenanceModeConfig> {
-  const defaultIcon = "https://i.ibb.co.com/rKCB8QhB/maintenance-animeplay.png";
+  const defaultIcon = "https://i.ibb.co.com/rKCB8QhB/maintenance-nuenime.png";
   try {
     const { data, error } = await supabase
       .from("system_configs")
@@ -2347,11 +2476,11 @@ export async function getAdminMaintenanceConfig(): Promise<MaintenanceModeConfig
       const parsed = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
       const config: MaintenanceModeConfig = {
         isActive: parsed.is_active ?? parsed.isActive ?? false,
-        message: parsed.message ?? "ANIMEPLAY sedang dalam pemeliharaan sistem berkala. Mohon kembali beberapa saat lagi.",
+        message: parsed.message ?? "Animeplay sedang dalam pemeliharaan sistem berkala. Mohon kembali beberapa saat lagi.",
         endsAt: parsed.ends_at ?? parsed.endsAt ?? null,
         primaryButtonText: parsed.primary_button_text ?? parsed.primaryButtonText ?? "Cek Status Server",
         secondaryButtonText: parsed.secondary_button_text ?? parsed.secondaryButtonText ?? "Komunitas Discord",
-        secondaryButtonUrl: parsed.secondary_button_url ?? parsed.secondaryButtonUrl ?? "https://discord.gg/animeplay",
+        secondaryButtonUrl: parsed.secondary_button_url ?? parsed.secondaryButtonUrl ?? "https://discord.gg/nuenime",
         iconUrl: parsed.icon_url ?? parsed.iconUrl ?? defaultIcon,
       };
       await AsyncStorage.setItem(STORAGE_MAINTENANCE, JSON.stringify(config));
@@ -2366,10 +2495,10 @@ export async function getAdminMaintenanceConfig(): Promise<MaintenanceModeConfig
 
   return {
     isActive: false,
-    message: "ANIMEPLAY sedang dalam pemeliharaan sistem berkala. Mohon kembali beberapa saat lagi.",
+    message: "Animeplay sedang dalam pemeliharaan sistem berkala. Mohon kembali beberapa saat lagi.",
     primaryButtonText: "Cek Status Server",
     secondaryButtonText: "Komunitas Discord",
-    secondaryButtonUrl: "https://discord.gg/animeplay",
+    secondaryButtonUrl: "https://discord.gg/nuenime",
     iconUrl: defaultIcon,
   };
 }
@@ -2389,8 +2518,8 @@ export async function saveAdminMaintenanceConfig(
         ends_at: config.endsAt ?? null,
         primary_button_text: config.primaryButtonText ?? "Cek Status Server",
         secondary_button_text: config.secondaryButtonText ?? "Komunitas Discord",
-        secondary_button_url: config.secondaryButtonUrl ?? "https://discord.gg/animeplay",
-        icon_url: config.iconUrl ?? "https://i.ibb.co.com/rKCB8QhB/maintenance-animeplay.png",
+        secondary_button_url: config.secondaryButtonUrl ?? "https://discord.gg/nuenime",
+        icon_url: config.iconUrl ?? "https://i.ibb.co.com/rKCB8QhB/maintenance-nuenime.png",
       },
       updated_at: new Date().toISOString(),
     });
@@ -2409,7 +2538,7 @@ export async function saveAdminMaintenanceConfig(
   // 🔔 Kirim Push Notification ke seluruh pengguna (sampai walaupun APK sedang mati total!)
   if (config.isActive) {
     void sendPushToAllUsers({
-      title: "Pemeliharaan Sistem ANIMEPLAY 🛠️",
+      title: "Pemeliharaan Sistem Animeplay 🛠️",
       body: config.message || "Server sedang dalam pemeliharaan berkala untuk peningkatan performa.",
       channelId: "animeplay_maintenance",
       data: {
@@ -2421,7 +2550,7 @@ export async function saveAdminMaintenanceConfig(
     // 🔔 Notifikasi pemeliharaan selesai!
     void sendPushToAllUsers({
       title: "Pemeliharaan Selesai! 🎉",
-      body: "Server ANIMEPLAY telah kembali online dan siap digunakan. Selamat menonton kembali!",
+      body: "Server Animeplay telah kembali online dan siap digunakan. Selamat menonton kembali!",
       channelId: "animeplay_maintenance",
       data: {
         type: "maintenance",
@@ -2458,7 +2587,7 @@ export const DEFAULT_ANNOUNCEMENT_CONFIG: AppAnnouncementConfig = {
 Jangan sampai ketinggalan info terbaru!
 Tekan tombol di bawah untuk bergabung. 👇`,
   buttonText: "JOIN DISCORD",
-  buttonUrl: "https://discord.gg/animeplay",
+  buttonUrl: "https://discord.gg/nuenime",
   secondaryButtonText: "DETAIL INFO",
   secondaryButtonUrl: "",
   versionTag: "Versi terbaru: 1.4.9",
@@ -2554,8 +2683,8 @@ export interface DashboardKPIData {
   totalCrystalsSpent: number;
 }
 
-export async function getDashboardKPIData(): Promise<DashboardKPIData> {
-  const txs = await getAllTransactionsForAdmin();
+export async function getDashboardKPIData(preloadedTxs?: TopUpTransaction[]): Promise<DashboardKPIData> {
+  const txs = preloadedTxs ?? (await getAllTransactionsForAdmin());
 
   const now = new Date();
   const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -2585,7 +2714,21 @@ export async function getDashboardKPIData(): Promise<DashboardKPIData> {
     }
   });
 
-  const users = await getAdminUsersList();
+  // Query jumlah user terdaftar secara instan menggunakan HEAD count Supabase (30ms, tanpa serial loop)
+  let totalUsers = 1;
+  try {
+    const { count, error } = await supabase
+      .from("profiles")
+      .select("*", { count: "exact", head: true });
+    if (!error && typeof count === "number") {
+      totalUsers = Math.max(1, count);
+    } else {
+      const { data } = await supabase.from("profiles").select("id").limit(100);
+      totalUsers = Math.max(1, data?.length ?? 1);
+    }
+  } catch {
+    totalUsers = 1;
+  }
 
   return {
     revenueToday: revToday,
@@ -2594,8 +2737,8 @@ export async function getDashboardKPIData(): Promise<DashboardKPIData> {
     totalCompletedTxs: completed,
     totalPendingTxs: pending,
     totalRejectedTxs: rejected,
-    dau: Math.max(1, users.length),
-    totalRegisteredUsers: users.length,
+    dau: totalUsers,
+    totalRegisteredUsers: totalUsers,
     totalCrystalsPurchased: crystalsPurchased,
     totalCrystalsSpent: Math.floor(crystalsPurchased * 0.45), // Estimasi gacha spending
   };
@@ -2980,7 +3123,7 @@ const DEFAULT_SUPPORT_TICKETS: SupportTicket[] = [
   {
     id: "TCK-8091",
     userId: "guest",
-    username: "Tamu ANIMEPLAY",
+    username: "Tamu Animeplay",
     userEmail: "guest@animeplay.com",
     category: "payment",
     subject: "Konfirmasi Transfer QRIS Belum Masuk",
@@ -3023,7 +3166,7 @@ export async function getSupportTicketMessages(ticketId: string): Promise<Suppor
       senderId: "user",
       senderName: "User",
       isAdmin: false,
-      message: "Halo CS ANIMEPLAY, mohon bantuannya terkait kendala di atas. Terima kasih!",
+      message: "Halo CS Animeplay, mohon bantuannya terkait kendala di atas. Terima kasih!",
       createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
     },
   ];
