@@ -440,41 +440,52 @@ export async function getPublicUserProfile(identifier: string): Promise<FriendUs
   if (!identifier) return null;
 
   try {
-    let req = supabase
-      .from("profiles")
-      .select("id, username, display_name, avatar_url, banner_url, equipped_border, level, exp, member_number, role, is_vip, bio, created_at, is_private");
+    const BASE_COLUMNS =
+      "id, username, display_name, avatar_url, banner_url, equipped_border, level, exp, member_number, role, is_vip, bio, created_at";
 
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(identifier);
-    if (isUuid) {
-      req = req.eq("id", identifier);
-    } else {
-      const cleanNum = identifier.replace(/[^0-9]/g, "");
-      if (cleanNum) {
-        req = req.or(`username.eq.${identifier},member_number.eq.${cleanNum}`);
-      } else {
-        req = req.eq("username", identifier);
-      }
-    }
 
-    const { data, error } = await req.maybeSingle();
+    const runQuery = async (columns: string) => {
+      let req = supabase.from("profiles").select(columns);
+      if (isUuid) {
+        req = req.eq("id", identifier);
+      } else {
+        const cleanNum = identifier.replace(/[^0-9]/g, "");
+        if (cleanNum) {
+          req = req.or(`username.eq.${identifier},member_number.eq.${cleanNum}`);
+        } else {
+          req = req.eq("username", identifier);
+        }
+      }
+      return req.maybeSingle();
+    };
+
+    // Coba dengan kolom is_private dulu; kalau kolomnya belum ada di database,
+    // ulangi tanpa kolom itu supaya profil tetap bisa dibuka.
+    let { data, error } = await runQuery(`${BASE_COLUMNS}, is_private`);
+    if (error) {
+      console.warn("[friends-service] getPublicUserProfile retry without is_private:", error.message);
+      ({ data, error } = await runQuery(BASE_COLUMNS));
+    }
     if (error || !data) return null;
+    const row: any = data;
 
     return {
-      id: data.id,
-      username: data.username || "pengguna",
-      displayName: data.display_name || data.username || "Pengguna ANIMEPLAY",
-      avatarUrl: data.avatar_url || null,
-      bannerUrl: data.banner_url || null,
-      equippedBorder: data.equipped_border || null,
-      level: Number(data.level) || 1,
-      exp: Number(data.exp) || 0,
-      memberNumber: formatMemberNumber(data.member_number),
-      role: data.role || "Member",
-      isVip: Boolean(data.is_vip),
-      bio: data.bio || null,
+      id: row.id,
+      username: row.username || "pengguna",
+      displayName: row.display_name || row.username || "Pengguna ANIMEPLAY",
+      avatarUrl: row.avatar_url || null,
+      bannerUrl: row.banner_url || null,
+      equippedBorder: row.equipped_border || null,
+      level: Number(row.level) || 1,
+      exp: Number(row.exp) || 0,
+      memberNumber: formatMemberNumber(row.member_number),
+      role: row.role || "Member",
+      isVip: Boolean(row.is_vip),
+      bio: row.bio || null,
       status: "none",
-      createdAt: data.created_at || null,
-      isPrivate: Boolean(data.is_private),
+      createdAt: row.created_at || null,
+      isPrivate: Boolean(row.is_private),
     };
   } catch {
     return null;
