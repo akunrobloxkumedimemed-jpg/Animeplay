@@ -195,7 +195,7 @@ export async function getStream(input: { animeId: number; episode: number; provi
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...input, quality: input.quality || "auto", refresh: Boolean(input.refresh) }),
-  });
+  }, 45_000);
   return normalizeStreamResponse(payload);
 }
 

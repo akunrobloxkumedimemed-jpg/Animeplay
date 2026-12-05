@@ -112,7 +112,9 @@ const TAP_ACTION_COOLDOWN_MS = 150; // min gap between any action (seek/toggle) 
 const EDGE_ZONE = 0.35; // x < 35% = brightness · x > 65% = volume · middle = 2x zone
 const SEEK_ZONE = 0.4; // x < 40% = rewind · x > 60% = forward · middle = play/pause
 const STREAM_CACHE_TTL_MS = 30_000;
-const STARTUP_WATCHDOG_MS = 8_000;
+// Web lewat proxy serverless Vercel (cold start + hop tambahan), jadi butuh waktu lebih longgar
+// supaya server yang agak lambat tidak langsung dianggap gagal dan diblokir.
+const STARTUP_WATCHDOG_MS = Platform.OS === "web" ? 20_000 : 8_000;
 const SKIP_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const ANISKIP_TIMEOUT_MS = 8_000;
 const UP_NEXT_AUTOPLAY_SECONDS = 5;
