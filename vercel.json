@@ -2,5 +2,9 @@
   "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "npx expo export --platform web",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "functions": { "api/aniraku.ts": { "maxDuration": 30 } },
+  "rewrites": [
+    { "source": "/api/aniraku/:path*", "destination": "/api/aniraku?path=:path*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

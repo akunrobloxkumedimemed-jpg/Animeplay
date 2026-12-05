@@ -13,7 +13,11 @@ const UA =
 
 export default async function handler(req: any, res: any) {
   const incoming = new URL(req.url || "/", "http://localhost");
-  const upstreamPath = incoming.pathname.replace(/^\/api\/aniraku/, "") || "/";
+  // vercel.json mengirim sisa path lewat query ?path=api/v1/servers (rewrite /api/aniraku/:path*).
+  const fromQuery = incoming.searchParams.get("path");
+  incoming.searchParams.delete("path");
+  const rawPath = fromQuery !== null ? decodeURIComponent(fromQuery) : incoming.pathname.replace(/^\/api\/aniraku/, "");
+  const upstreamPath = "/" + rawPath.replace(/^\/+/, "");
 
   if (!ALLOWED.test(upstreamPath)) {
     res.status(404).json({ error: "Unsupported Aniraku route." });
