@@ -50,6 +50,13 @@ import {
 import { useExp } from "@/providers/exp-toast-provider";
 import { supabase } from "@/lib/supabase";
 
+// Perkecil gambar lewat CDN gambar (wsrv.nl) supaya grid tidak menarik file 1920px.
+// Hanya dipakai untuk thumbnail grid; gambar hasil gacha tunggal tetap pakai URL asli.
+function thumbUrl(uri: string | null | undefined, width = 480): string | null | undefined {
+  if (!uri || !/^https?:\/\//i.test(uri) || uri.includes("wsrv.nl")) return uri;
+  return `https://wsrv.nl/?url=${encodeURIComponent(uri)}&w=${width}&q=70&output=webp`;
+}
+
 // ─── KOMPONEN GAMBAR GACHA TEROPTIMASI (GLIDE C++ NATIVE CACHE & DOWNSAMPLING) ───
 const GachaOptimizedImage = React.memo(function GachaOptimizedImage({
   uri,
@@ -106,7 +113,7 @@ const WallpaperGridCard = React.memo(
       >
         {/* Wallpaper Image (Downsampled & Disk-Cached by Native Glide) */}
         <GachaOptimizedImage
-          uri={item.image}
+          uri={thumbUrl(item.image, 480)}
           style={styles.wallpaperThumbnail}
           contentFit="cover"
           transition={120}
@@ -1100,7 +1107,7 @@ export default function GachaScreen() {
                         ]}
                       >
                         <GachaOptimizedImage
-                          uri={item.image}
+                          uri={thumbUrl(item.image, 480)}
                           style={styles.multiResultThumb}
                           contentFit="cover"
                           priority="normal"
