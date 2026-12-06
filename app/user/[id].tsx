@@ -1492,7 +1492,9 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: "#0B0E14",
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(255, 255, 255, 0.14)",
+    backgroundColor: GLASS_BG, ...glassWeb,
     zIndex: 20,
   },
   headerBackBtn: {
