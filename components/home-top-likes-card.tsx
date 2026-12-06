@@ -1,3 +1,4 @@
+import { CardColorFx } from "@/components/card-color-fx";
 import { GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useRef } from "react";
 import {
@@ -249,6 +250,7 @@ export const HomeTopLikesCard = React.memo(function HomeTopLikesCard() {
 
   return (
     <View style={styles.cardContainer}>
+      <CardColorFx color="#EF4444" color2="#F472B6" />
       {/* Header Row */}
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
@@ -305,7 +307,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     ...glassSurface,
     borderWidth: 1.5,
-    borderColor: "rgba(239, 68, 68, 0.35)", // Aksen merah khas fitur Like
+    borderColor: "rgba(239, 68, 68, 0.65)", // Aksen merah khas fitur Like
     padding: 14,
     gap: 8,
     minHeight: 245,

@@ -1,3 +1,4 @@
+import { CardColorFx } from "@/components/card-color-fx";
 import { GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
@@ -206,6 +207,7 @@ export const HomeTopAffinityCard = React.memo(function HomeTopAffinityCard({
           },
         ]}
       >
+        <CardColorFx color={activeTier.color} color2={activeTier.glowColor} />
         {/* Subtle Background Glow Tint */}
         <View
           style={[

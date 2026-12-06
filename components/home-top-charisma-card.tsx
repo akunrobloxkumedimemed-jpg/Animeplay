@@ -1,3 +1,4 @@
+import { CardColorFx } from "@/components/card-color-fx";
 import { GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useRef } from "react";
 import {
@@ -251,6 +252,7 @@ export const HomeTopCharismaCard = React.memo(function HomeTopCharismaCard() {
 
   return (
     <View style={styles.cardContainer}>
+      <CardColorFx color="#F59E0B" color2="#FB7185" />
       {/* Header Row */}
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
@@ -308,7 +310,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     ...glassSurface,
     borderWidth: 1.5,
-    borderColor: "rgba(245, 158, 11, 0.35)", // Amber Gold khas Charisma
+    borderColor: "rgba(245, 158, 11, 0.65)", // Amber Gold khas Charisma
     padding: 14,
     gap: 8,
     minHeight: 245,

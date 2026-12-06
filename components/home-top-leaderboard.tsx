@@ -1,3 +1,4 @@
+import { CardColorFx } from "@/components/card-color-fx";
 import { GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useRef } from "react";
 import {
@@ -240,6 +241,7 @@ export const HomeTopLeaderboard = React.memo(function HomeTopLeaderboard() {
 
   return (
     <View style={styles.cardContainer}>
+      <CardColorFx color="#38BDF8" color2="#A855F7" />
       {/* Header Row */}
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
@@ -301,7 +303,7 @@ const styles = StyleSheet.create({
     ...glassSurface,
     borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.08)",
+    borderColor: "rgba(56, 189, 248, 0.65)", // Cyan Sky khas Leaderboard
     padding: 14,
     gap: 8,
     minHeight: 245,
@@ -326,7 +328,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: "Nunito-ExtraBold",
-    color: "#FFFFFF",
+    color: "#38BDF8",
     fontSize: 13,
     letterSpacing: 0.4,
   },
