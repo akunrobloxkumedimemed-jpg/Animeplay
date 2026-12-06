@@ -160,10 +160,10 @@ const AnimeDetailSkeleton = memo(function AnimeDetailSkeleton() {
             colors={[
               "rgba(14,19,40,0.35)",
               "rgba(14,19,40,0.0)",
-              "rgba(14,19,40,0.85)",
-              "rgba(14,19,40,1.0)",
+              "rgba(14,19,40,0.6)",
+              Platform.OS === "web" ? "rgba(14,19,40,0.0)" : "rgba(14,19,40,1.0)",
             ]}
-            locations={[0, 0.3, 0.72, 1]}
+            locations={[0, 0.25, 0.62, 1]}
             style={StyleSheet.absoluteFill}
           />
         </View>
@@ -801,10 +801,10 @@ export default function AnimeDetailScreen() {
             colors={[
               "rgba(14,19,40,0.35)",
               "rgba(14,19,40,0.0)",
-              "rgba(14,19,40,0.85)",
-              "rgba(14,19,40,1.0)",
+              "rgba(14,19,40,0.6)",
+              Platform.OS === "web" ? "rgba(14,19,40,0.0)" : "rgba(14,19,40,1.0)",
             ]}
-            locations={[0, 0.3, 0.72, 1]}
+            locations={[0, 0.25, 0.62, 1]}
             style={StyleSheet.absoluteFill}
           />
         </View>
@@ -1470,8 +1470,9 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: 320,
+    height: 420,
     overflow: "hidden",
+    ...(Platform.OS === "web" ? ({ maskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)" } as any) : {}),
   },
   backdropOverlay: {
     // Kept for reference — replaced by LinearGradient in JSX

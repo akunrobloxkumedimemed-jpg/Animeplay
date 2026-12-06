@@ -1193,9 +1193,9 @@ export default function ProfileScreen() {
             colors={[
               "rgba(11, 14, 20, 0.3)",
               "transparent",
-              "rgba(11, 14, 20, 0.45)",
-              "rgba(11, 14, 20, 0.85)",
-              "#0B0E14",
+              Platform.OS === "web" ? "rgba(13, 17, 36, 0.35)" : "rgba(13, 17, 36, 0.45)",
+              Platform.OS === "web" ? "rgba(13, 17, 36, 0.0)" : "rgba(13, 17, 36, 0.85)",
+              Platform.OS === "web" ? "rgba(13, 17, 36, 0.0)" : "#0D1124",
             ]}
             locations={[0, 0.25, 0.65, 0.88, 1]}
             style={StyleSheet.absoluteFillObject}
@@ -2853,8 +2853,9 @@ const styles = StyleSheet.create({
     width: "100%",
     height: 180,
     position: "relative",
-    backgroundColor: "#0B0E14",
+    backgroundColor: "transparent",
     overflow: "hidden",
+    ...(Platform.OS === "web" ? ({ maskImage: "linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%)" } as any) : {}),
   },
   bannerCityPlaque: {
     position: "absolute",
