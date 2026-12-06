@@ -313,6 +313,77 @@ const LeaderboardAmbientBackground = React.memo(function LeaderboardAmbientBackg
   );
 });
 
+// ── Banner podium: gradasi emas-biru-ungu + garis aksen + kilau menyapu ──────
+const PodiumBanner = React.memo(function PodiumBanner({ children }: { children: React.ReactNode }) {
+  const sweep = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.delay(1800),
+        Animated.timing(sweep, {
+          toValue: 1,
+          duration: 1800,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: Platform.OS !== "web",
+        }),
+        Animated.timing(sweep, { toValue: 0, duration: 0, useNativeDriver: Platform.OS !== "web" }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [sweep]);
+
+  return (
+    <View style={styles.podiumRow}>
+      {/* Gradasi isi banner */}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <LinearGradient
+          colors={["rgba(245,158,11,0.20)", "rgba(56,189,248,0.07)", "rgba(168,85,247,0.12)"]}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
+
+      {/* Garis aksen emas di tepi atas */}
+      <View pointerEvents="none" style={styles.podiumAccentLine}>
+        <LinearGradient
+          colors={["transparent", "rgba(251,191,36,0.9)", "transparent"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
+
+      {/* Kilau cahaya yang menyapu pelan */}
+      <Animated.View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: -20,
+          bottom: -20,
+          width: 90,
+          opacity: sweep.interpolate({ inputRange: [0, 0.15, 0.85, 1], outputRange: [0, 1, 1, 0] }),
+          transform: [
+            { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-140, 460] }) },
+            { rotate: "18deg" },
+          ],
+        }}
+      >
+        <LinearGradient
+          colors={["transparent", "rgba(255,255,255,0.12)", "transparent"]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
+
+      {children}
+    </View>
+  );
+});
+
 // ── Podium Top-3 Card ────────────────────────────────────────────────────────
 interface PodiumCardProps {
   entry: LeaderboardEntry;
@@ -1316,7 +1387,7 @@ export default function LeaderboardScreen() {
             <>
               {/* Podium Top-3 */}
               {podiumOrder.length > 0 && (
-                <View style={styles.podiumRow}>
+                <PodiumBanner>
                   {podiumOrder.map((entry, idx) =>
                     entry ? (
                       <PodiumCard
@@ -1333,7 +1404,7 @@ export default function LeaderboardScreen() {
                       <View key={`empty-${idx}`} style={styles.podiumEmpty} />
                     )
                   )}
-                </View>
+                </PodiumBanner>
               )}
 
               {rest.length > 0 && (
@@ -1664,16 +1735,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingBottom: 14,
     paddingTop: 10,
-    backgroundColor: "rgba(18, 24, 38, 0.7)",
+    backgroundColor: "rgba(14, 20, 34, 0.55)",
     marginHorizontal: 8,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
+    borderColor: "rgba(251,191,36,0.28)",
     marginBottom: 16,
     overflow: "hidden",
-    ...(Platform.OS === "web"
-      ? ({ backdropFilter: "blur(20px)" } as any)
-      : {}),
+  },
+  podiumAccentLine: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 2,
   },
   podiumEmpty: {
     flex: 1,
