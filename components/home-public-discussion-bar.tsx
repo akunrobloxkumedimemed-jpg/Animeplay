@@ -5,6 +5,7 @@ import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AppIcon } from "@/components/app-icon";
 import { hapticLight } from "@/lib/haptics";
+import { GlassLayers, glassSurface } from "@/components/glass";
 import {
   getLatestGlobalMessage,
   subscribeGlobalMessages,
@@ -86,6 +87,7 @@ export const HomePublicDiscussionBar = React.memo(function HomePublicDiscussionB
           Platform.OS === "web" && ({ cursor: "pointer" } as any),
         ]}
       >
+        <GlassLayers inset={14} />
         {/* Sisi Kiri: Ikon Chat Bubble & Label "Public Diskusi" */}
         <View style={styles.leftCol}>
           <AppIcon name="chat" size={17} color="#38BDF8" />
@@ -123,10 +125,8 @@ const styles = StyleSheet.create({
   },
   container: {
     height: 44,
-    borderRadius: 14,
-    backgroundColor: "#151821",
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
+    borderRadius: 22,
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 12,

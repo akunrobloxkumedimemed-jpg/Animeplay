@@ -34,6 +34,8 @@ import { useExp } from "@/providers/exp-toast-provider";
 import { EXP_RULES } from "@/lib/user-level";
 import { HomeLeaderboardSlider } from "@/components/home-leaderboard-slider";
 import { HomeProfileHeader } from "@/components/home-profile-header";
+import { GlassLayers, glassSurface } from "@/components/glass";
+import { LinearGradient } from "expo-linear-gradient";
 import { HomePublicDiscussionBar } from "@/components/home-public-discussion-bar";
 
 export const SERIES_GENRES = [
@@ -477,6 +479,14 @@ export default function HomeScreen() {
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
       <InAppEpisodeAlertMonitor />
 
+      <LinearGradient
+        pointerEvents="none"
+        colors={["rgba(99,102,241,0.28)", "rgba(56,189,248,0.10)", "rgba(11,14,23,0)"]}
+        start={{ x: 0.2, y: 0 }}
+        end={{ x: 0.8, y: 1 }}
+        style={styles.ambientGlow}
+      />
+
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         refreshControl={
@@ -503,6 +513,7 @@ export default function HomeScreen() {
             }}
             style={({ pressed }) => [styles.homeSearchBar, pressed && styles.btnPressed]}
           >
+            <GlassLayers inset={14} />
             <AppIcon name="magnify" size={18} color="#8E9099" />
             <Text style={styles.homeSearchText}>Cari anime di sini</Text>
           </Pressable>
@@ -515,6 +526,7 @@ export default function HomeScreen() {
             }}
             style={({ pressed }) => [styles.homeCrystalBtn, pressed && styles.btnPressed]}
           >
+            <GlassLayers inset={10} />
             <Image
               source={require("@/assets/images/topup/topup-crystal.png")}
               style={styles.headerCrystalImg}
@@ -764,6 +776,7 @@ const styles = StyleSheet.create({
     borderColor: "#0B0E17",
   },
 
+  ambientGlow: { position: "absolute", top: 0, left: 0, right: 0, height: 420 },
   homeSearchRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   homeSearchBar: {
     flex: 1,
@@ -773,9 +786,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 14,
     borderRadius: 22,
-    backgroundColor: "rgba(255,255,255,0.07)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)",
+    ...glassSurface,
   },
   homeSearchText: { fontFamily: "Nunito-SemiBold", fontSize: 14, color: "#8E9099" },
   homeCrystalBtn: {
@@ -784,9 +795,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.07)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.14)",
+    ...glassSurface,
   },
 
   // ─── NUEGAME BAR ───
@@ -1294,10 +1303,10 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: 6,
-    backgroundColor: "rgba(255, 255, 255, 0.06)",
+    borderRadius: 14,
+    backgroundColor: "rgba(255,255,255,0.08)",
     borderWidth: 1,
-    borderColor: "rgba(192, 192, 192, 0.25)",
+    borderColor: "rgba(255,255,255,0.18)",
   },
   seeAllGenreText: {
     fontFamily: "Nunito-Bold",

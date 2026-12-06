@@ -11,6 +11,7 @@ import { avatarUrl, isDefaultAvatar } from "@/lib/aniraku-avatars";
 import { getEquippedBorderId, subscribeEquippedBorder } from "@/lib/avatar-borders";
 import { hapticLight } from "@/lib/haptics";
 import { createShadow } from "@/lib/shadow-style";
+import { GlassLayers, glassSurface } from "@/components/glass";
 import { getLevelProgressInfo } from "@/lib/user-level";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 
@@ -87,20 +88,7 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
   return (
     <>
       <View style={styles.card}>
-        <LinearGradient
-          pointerEvents="none"
-          colors={["rgba(255,255,255,0.18)", "rgba(255,255,255,0.03)", "rgba(120,140,255,0.08)"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={StyleSheet.absoluteFill}
-        />
-        <LinearGradient
-          pointerEvents="none"
-          colors={["rgba(255,255,255,0)", "rgba(255,255,255,0.7)", "rgba(255,255,255,0)"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.specular}
-        />
+        <GlassLayers inset={20} />
         <View style={styles.topRow}>
           <Pressable
             accessibilityRole="button"
@@ -208,15 +196,8 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 11,
     gap: 9,
-    overflow: "hidden",
-    backgroundColor: "rgba(32,34,44,0.55)",
-    borderWidth: StyleSheet.hairlineWidth * 2,
-    borderColor: "rgba(255,255,255,0.22)",
-    ...(Platform.OS === "web"
-      ? ({ backdropFilter: "blur(24px) saturate(160%)", WebkitBackdropFilter: "blur(24px) saturate(160%)" } as any)
-      : {}),
+    ...glassSurface,
   },
-  specular: { position: "absolute", top: 0, left: 20, right: 20, height: 1 },
   pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
   topRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   meta: { flex: 1, gap: 6, minWidth: 0 },
