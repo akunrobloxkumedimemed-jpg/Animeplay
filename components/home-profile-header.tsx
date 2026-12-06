@@ -11,7 +11,6 @@ import { avatarUrl, isDefaultAvatar } from "@/lib/aniraku-avatars";
 import { getEquippedBorderId, subscribeEquippedBorder } from "@/lib/avatar-borders";
 import { hapticLight } from "@/lib/haptics";
 import { createShadow } from "@/lib/shadow-style";
-import { GlassLayers, glassSurface } from "@/components/glass";
 import { getLevelProgressInfo } from "@/lib/user-level";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 
@@ -78,7 +77,6 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
   const exp = Math.max(0, Number(auth.profile?.exp || 0));
   const info = getLevelProgressInfo(exp);
   const level = auth.profile?.level ?? info.level;
-  const ratio = Math.min(1, Math.max(0, info.xpIntoCurrentLevel / (info.xpForThisLevel || 1)));
 
   const openProfile = () => {
     hapticLight();
@@ -88,7 +86,6 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
   return (
     <>
       <View style={styles.card}>
-        <GlassLayers inset={20} />
         <View style={styles.topRow}>
           <Pressable
             accessibilityRole="button"
@@ -160,21 +157,6 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
             {unreadCount > 0 ? <View style={styles.bellDot} /> : null}
           </Pressable>
         </View>
-
-        <View style={styles.expRow}>
-          <Text style={styles.expLabel}>EXP</Text>
-          <View style={styles.expTrack}>
-            <LinearGradient
-              colors={["#6B7A12", "#E4F08A"]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={[styles.expFill, { width: `${ratio * 100}%` }]}
-            />
-          </View>
-          <Text style={styles.expValue}>
-            {info.xpIntoCurrentLevel} / {info.xpForThisLevel}
-          </Text>
-        </View>
       </View>
 
       <LevelProgressModal
@@ -191,12 +173,8 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 22,
-    paddingHorizontal: 14,
-    paddingTop: 12,
-    paddingBottom: 11,
-    gap: 9,
-    ...glassSurface,
+    paddingHorizontal: 4,
+    paddingVertical: 4,
   },
   pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
   topRow: { flexDirection: "row", alignItems: "center", gap: 10 },
@@ -271,15 +249,4 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: "#2A2C36",
   },
-  expRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  expLabel: { fontFamily: "Nunito-Black", fontSize: 12, color: "#8E9099", letterSpacing: 0.4 },
-  expTrack: {
-    flex: 1,
-    height: 7,
-    borderRadius: 4,
-    overflow: "hidden",
-    backgroundColor: "rgba(0,0,0,0.35)",
-  },
-  expFill: { height: "100%", borderRadius: 4 },
-  expValue: { fontFamily: "Nunito-Black", fontSize: 12, color: "#E5E7EB" },
 });

@@ -536,11 +536,6 @@ export default function HomeScreen() {
         </View>
 
         {/* ══════════════════════════════════════════════════════════════
-            2. FEATURED CAROUSEL BANNER (LIQUID GLASS)
-            ══════════════════════════════════════════════════════════════ */}
-        <HomeHeroBanner trendingList={trendingList} />
-
-        {/* ══════════════════════════════════════════════════════════════
             4.5 PUBLIC DISKUSI (AKSES LANGSUNG KE CHAT GLOBAL)
             ══════════════════════════════════════════════════════════════ */}
         <HomePublicDiscussionBar />
