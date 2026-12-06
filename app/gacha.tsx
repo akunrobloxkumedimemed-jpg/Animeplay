@@ -60,29 +60,37 @@ function thumbUrl(uri: string | null | undefined, width = 480): string | null | 
 // ─── KOMPONEN GAMBAR GACHA TEROPTIMASI (GLIDE C++ NATIVE CACHE & DOWNSAMPLING) ───
 const GachaOptimizedImage = React.memo(function GachaOptimizedImage({
   uri,
+  fallbackUri,
   style,
   contentFit = "cover",
   transition = 120,
   priority = "normal",
 }: {
   uri?: string | null;
+  fallbackUri?: string | null;
   style?: any;
   contentFit?: any;
   transition?: number;
   priority?: "low" | "normal" | "high";
 }) {
-  if (!uri) {
+  const [failed, setFailed] = React.useState(false);
+  const activeUri = failed ? fallbackUri : uri;
+  if (!activeUri) {
     return <View style={[style, { backgroundColor: "#161D2B" }]} />;
   }
   return (
     <Image
-      source={{ uri }}
+      source={{ uri: activeUri }}
       style={style}
       contentFit={contentFit}
       transition={transition}
       cachePolicy="memory-disk"
       priority={priority}
-      recyclingKey={uri}
+      recyclingKey={activeUri}
+      onError={() => {
+        // Kalau thumbnail wsrv.nl gagal, coba pakai URL asli
+        if (!failed && fallbackUri && fallbackUri !== uri) setFailed(true);
+      }}
     />
   );
 });
@@ -114,6 +122,7 @@ const WallpaperGridCard = React.memo(
         {/* Wallpaper Image (Downsampled & Disk-Cached by Native Glide) */}
         <GachaOptimizedImage
           uri={thumbUrl(item.image, 480)}
+          fallbackUri={item.image}
           style={styles.wallpaperThumbnail}
           contentFit="cover"
           transition={120}

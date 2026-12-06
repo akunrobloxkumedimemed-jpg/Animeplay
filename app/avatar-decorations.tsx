@@ -1087,7 +1087,8 @@ export default function AvatarDecorationsScreen() {
         maxToRenderPerBatch={6}
         windowSize={5}
         removeClippedSubviews={Platform.OS === "android"}
-        ListHeaderComponent={renderHeader}
+        ListHeaderComponent={renderHeader()}
+        keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <AppIcon name="palette-swatch-outline" size={48} color="#475569" />
