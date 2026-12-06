@@ -33,6 +33,7 @@ import { createTextShadow, createShadow } from "@/lib/shadow-style";
 import { useExp } from "@/providers/exp-toast-provider";
 import { EXP_RULES } from "@/lib/user-level";
 import { HomeLeaderboardSlider } from "@/components/home-leaderboard-slider";
+import { HomeProfileHeader } from "@/components/home-profile-header";
 import { HomePublicDiscussionBar } from "@/components/home-public-discussion-bar";
 
 export const SERIES_GENRES = [
@@ -525,22 +526,6 @@ export default function HomeScreen() {
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Notifikasi dan Hadiah"
-              onPress={() => {
-                hapticLight();
-                setNotifSheetVisible(true);
-              }}
-              style={({ pressed }) => [styles.headerIconBtn, pressed && styles.btnPressed]}
-              hitSlop={10}
-            >
-              <View style={{ position: "relative" }}>
-                <AppIcon name="bell" size={22} color="#FFFFFF" />
-                {unreadNotifCount > 0 ? <View style={styles.notifBadgeDot} /> : null}
-              </View>
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="button"
               accessibilityLabel="Top Up Crystal"
               onPress={() => {
                 hapticLight();
@@ -557,6 +542,12 @@ export default function HomeScreen() {
             </Pressable>
           </View>
         </View>
+
+        {/* Kartu profil: avatar, nama, level, role, EXP, lonceng notifikasi */}
+        <HomeProfileHeader
+          unreadCount={unreadNotifCount}
+          onPressBell={() => setNotifSheetVisible(true)}
+        />
 
         {/* ══════════════════════════════════════════════════════════════
             2. FEATURED CAROUSEL BANNER (LIQUID GLASS)
