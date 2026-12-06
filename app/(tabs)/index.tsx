@@ -34,7 +34,7 @@ import { useExp } from "@/providers/exp-toast-provider";
 import { EXP_RULES } from "@/lib/user-level";
 import { HomeLeaderboardSlider } from "@/components/home-leaderboard-slider";
 import { HomeProfileHeader } from "@/components/home-profile-header";
-import { GlassLayers, glassSurface, GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GlassLayers, glassPill, glassSurface, GLASS_BG, glassWeb } from "@/components/glass";
 import { LinearGradient } from "expo-linear-gradient";
 import { HomePublicDiscussionBar } from "@/components/home-public-discussion-bar";
 
@@ -479,13 +479,7 @@ export default function HomeScreen() {
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
       <InAppEpisodeAlertMonitor />
 
-      <LinearGradient
-        pointerEvents="none"
-        colors={["rgba(99,102,241,0.28)", "rgba(56,189,248,0.10)", "rgba(11,14,23,0)"]}
-        start={{ x: 0.2, y: 0 }}
-        end={{ x: 0.8, y: 1 }}
-        style={styles.ambientGlow}
-      />
+      <AmbientGlow />
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -693,7 +687,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0B0E17", // Sleek dark grey background matching reference
+    backgroundColor: "#0B0E17",
   },
   scrollContent: {
     paddingHorizontal: 16,
@@ -755,7 +749,6 @@ const styles = StyleSheet.create({
     borderColor: "#0B0E17",
   },
 
-  ambientGlow: { position: "absolute", top: 0, left: 0, right: 0, height: 420 },
   discussionRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   homeSearchRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   homeSearchBar: {
@@ -1284,9 +1277,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.18)",
+    ...glassPill,
   },
   seeAllGenreText: {
     fontFamily: "Nunito-Bold",

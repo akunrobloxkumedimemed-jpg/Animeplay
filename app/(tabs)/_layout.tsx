@@ -9,6 +9,7 @@ import { AppIcon } from "@/components/app-icon";
 import { hapticLight } from "@/lib/haptics";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 import { avatarUrl, defaultAvatar } from "@/lib/aniraku-avatars";
+import { GlassLayers } from "@/components/glass";
 
 const TAB_CONFIG: Record<string, { label: string; icon: string }> = {
   index: { label: "Beranda", icon: "home" },
@@ -90,6 +91,7 @@ function CustomLiquidGlassTabBar({ state, descriptors, navigation }: BottomTabBa
           }
         }}
       >
+        <GlassLayers inset={26} />
         {/* Animated Sliding Frosted Glass Pill for the 4 Dock Tabs */}
         {pillWidth > 0 && !isProfileActive ? (
           <Animated.View
@@ -185,6 +187,7 @@ function CustomLiquidGlassTabBar({ state, descriptors, navigation }: BottomTabBa
         accessibilityLabel="Profil Akun"
         hitSlop={6}
       >
+        <GlassLayers inset={18} />
         <View style={styles.standaloneAvatarWrapper}>
           {avatarSrc ? (
             <Image
@@ -247,9 +250,10 @@ const styles = StyleSheet.create({
     maxWidth: 340,
     height: 62,
     borderRadius: 31,
-    backgroundColor: "rgba(15, 20, 29, 0.88)",
+    overflow: "hidden",
+    backgroundColor: "rgba(32, 36, 52, 0.45)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
+    borderColor: "rgba(255, 255, 255, 0.22)",
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 6,
@@ -266,9 +270,9 @@ const styles = StyleSheet.create({
     top: 7,
     bottom: 7,
     borderRadius: 24,
-    backgroundColor: "rgba(255, 255, 255, 0.11)",
+    backgroundColor: "rgba(255, 255, 255, 0.16)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.16)",
+    borderColor: "rgba(255, 255, 255, 0.28)",
     zIndex: 1,
     ...(Platform.OS === "web"
       ? ({
@@ -302,9 +306,10 @@ const styles = StyleSheet.create({
     width: 62,
     height: 62,
     borderRadius: 31,
-    backgroundColor: "rgba(15, 20, 29, 0.88)",
+    overflow: "hidden",
+    backgroundColor: "rgba(32, 36, 52, 0.45)",
     borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.16)",
+    borderColor: "rgba(255, 255, 255, 0.24)",
     alignItems: "center",
     justifyContent: "center",
     ...createShadow({ color: "#000", offset: { width: 0, height: 8 }, opacity: 0.45, radius: 20, elevation: 12 }),

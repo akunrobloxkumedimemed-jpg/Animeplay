@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import type { Anime } from "@/lib/types";
 import { AnimeCard } from "@/components/anime-card";
+import { glassPill } from "@/components/glass";
 
 export const AnimeRail = memo(function AnimeRail({
   label,
@@ -76,9 +77,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.18)",
+    ...glassPill,
   },
   browseText: {
     color: "#C0C0C0",
