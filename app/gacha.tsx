@@ -181,7 +181,7 @@ const WallpaperGridCard = React.memo(
         />
 
         {item.video ? (
-          <View style={{ position: "absolute", top: 8, right: 8, flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: "rgba(236,72,153,0.9)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 }}>
+          <View style={{ position: "absolute", bottom: 10, left: 9, flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: "rgba(236,72,153,0.9)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 }}>
             <AppIcon name="play" size={9} color="#FFFFFF" />
             <Text style={{ color: "#FFFFFF", fontSize: 9, fontWeight: "800" }}>LIVE</Text>
           </View>
@@ -1734,8 +1734,7 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   wallpaperThumbnail: {
-    width: "100%",
-    height: "100%",
+    ...StyleSheet.absoluteFillObject,
   },
   wallpaperTopGradient: {
     position: "absolute",
