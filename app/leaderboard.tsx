@@ -2168,7 +2168,8 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   bottomSheetCard: {
-    backgroundColor: "#111622",
+    ...glassWeb,
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 12,

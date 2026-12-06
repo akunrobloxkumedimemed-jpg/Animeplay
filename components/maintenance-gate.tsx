@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { glassWeb } from "@/components/glass";
 import {
   View,
   Text,
@@ -206,9 +207,10 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   card: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 420,
-    backgroundColor: "#111722",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 24,
     borderWidth: 1,
     borderColor: "#1E2738",

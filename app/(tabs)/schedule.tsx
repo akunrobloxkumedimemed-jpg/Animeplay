@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery } from "@tanstack/react-query";
@@ -470,14 +470,14 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dayTabPill: {
+    ...glassPill,
     paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
   },
   dayTabPillActive: {
+    ...glassPill,
     backgroundColor: "rgba(255, 255, 255, 0.18)",
     borderColor: "#E2E8F0",
   },
@@ -501,9 +501,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   selectedDayPill: {
-    backgroundColor: "rgba(255, 255, 255, 0.09)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.18)",
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 6,
@@ -546,9 +545,8 @@ const styles = StyleSheet.create({
     color: "#38BDF8",
   },
   countBadgePill: {
-    backgroundColor: "rgba(255, 255, 255, 0.06)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 7,
@@ -607,11 +605,10 @@ const styles = StyleSheet.create({
 
   // Right Column: Sleek Solid Dark Card (Bebas CPU blur lag)
   glassCard: {
+    ...glassSurface,
     flex: 1,
-    backgroundColor: "#131824",
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     padding: 10,
     flexDirection: "row",
     alignItems: "center",
@@ -675,14 +672,13 @@ const styles = StyleSheet.create({
     color: "#CBD5E1",
   },
   bellBtn: {
+    ...glassPill,
     width: 32,
     height: 32,
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
   },
   bellBtnActive: {
     backgroundColor: "rgba(56, 189, 248, 0.15)",
@@ -691,12 +687,11 @@ const styles = StyleSheet.create({
 
   // ─── FLOATING NEXT DAY BUTTON ───
   floatingNextBtn: {
+    ...glassPill,
     position: "absolute",
     bottom: 84,
     right: 18,
-    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.22)",
     borderRadius: 22,
     paddingHorizontal: 16,
     paddingVertical: 10,

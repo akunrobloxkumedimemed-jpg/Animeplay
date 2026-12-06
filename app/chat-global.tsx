@@ -1386,6 +1386,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.97 }],
   },
   header: {
+    ...glassWeb,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -1393,7 +1394,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: "#1A202C",
-    backgroundColor: "#0F1115",
+    backgroundColor: "rgba(18, 22, 36, 0.55)",
   },
   headerBackBtn: {
     width: 36,
@@ -1419,15 +1420,16 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   warningBanner: {
+    ...glassWeb,
+    backgroundColor: "rgba(245, 158, 11, 0.14)",
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#2B220B",
     borderWidth: 1,
-    borderColor: "#4A3B18",
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 10,
+    borderColor: "rgba(245, 158, 11, 0.38)",
   },
   warningBannerText: {
     fontSize: 12.5,
@@ -1455,6 +1457,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   roomPillActive: {
+    ...glassPill,
     borderColor: "#0284C7",
     backgroundColor: "rgba(2, 132, 199, 0.15)",
   },
@@ -1559,7 +1562,7 @@ const styles = StyleSheet.create({
     borderColor: "rgba(34, 45, 61, 0.5)",
   },
   messageCardPressed: {
-    backgroundColor: "#1C212D",
+    backgroundColor: "rgba(255, 255, 255, 0.10)",
   },
   stickerMessageWrap: {
     paddingVertical: 4,
@@ -1696,10 +1699,11 @@ const styles = StyleSheet.create({
 
   // ─── REPLYING BAR ───
   replyingBar: {
+    ...glassWeb,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#131A26",
+    backgroundColor: "rgba(18, 22, 36, 0.55)",
     borderTopWidth: 1,
     borderTopColor: "#1E2738",
     paddingHorizontal: 16,
@@ -1726,7 +1730,8 @@ const styles = StyleSheet.create({
 
   // ─── INPUT BAR (PERSIS SCREENSHOT) ───
   inputContainer: {
-    backgroundColor: "#0F1115",
+    ...glassWeb,
+    backgroundColor: "rgba(18, 22, 36, 0.55)",
     borderTopWidth: 1,
     borderTopColor: "#1A202C",
     paddingHorizontal: 16,
@@ -1765,10 +1770,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   textInput: {
+    ...glassPill,
     flex: 1,
-    backgroundColor: "#161B24",
     borderWidth: 1,
-    borderColor: "#222D3D",
     borderRadius: 22,
     paddingHorizontal: 16,
     paddingVertical: Platform.OS === "ios" ? 10 : 8,
@@ -1798,7 +1802,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   sendBtnDisabled: {
-    backgroundColor: "#1E293B",
+    backgroundColor: "rgba(255, 255, 255, 0.10)",
     opacity: 0.6,
   },
   sendBtnCooldown: {
@@ -1815,10 +1819,11 @@ const styles = StyleSheet.create({
 
   // ─── BOTTOM NAVIGATION (GLOBAL | CLAN | TEMAN) (PERSIS SCREENSHOT) ───
   bottomNavContainer: {
+    ...glassWeb,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-around",
-    backgroundColor: "#0F1115",
+    backgroundColor: "rgba(18, 22, 36, 0.55)",
     borderTopWidth: 1,
     borderTopColor: "#1A202C",
     paddingTop: 8,

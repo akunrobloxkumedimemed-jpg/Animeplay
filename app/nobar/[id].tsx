@@ -2346,9 +2346,10 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   episodeModalCard: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 320,
-    backgroundColor: "#131722",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 12,
     padding: 18,
     borderWidth: 1,
@@ -2411,9 +2412,10 @@ const styles = StyleSheet.create({
     color: "#0B0E17",
   },
   confirmModalCard: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 340,
-    backgroundColor: "rgba(19, 23, 34, 0.95)",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 14,
     padding: 22,
     borderWidth: 1,

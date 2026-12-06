@@ -5119,9 +5119,10 @@ const styles = StyleSheet.create({
     padding: 18,
   },
   modalCardLarge: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 390,
-    backgroundColor: "#0B0F19",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(56, 189, 248, 0.25)",

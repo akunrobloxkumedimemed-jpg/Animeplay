@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { glassWeb } from "@/components/glass";
 import { createShadow } from "@/lib/shadow-style";
 import { AppState, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeModal as Modal } from "@/components/safe-modal";
@@ -199,9 +200,10 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.82)",
   },
   card: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 360,
-    backgroundColor: "#0B0E14",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 24,
     borderWidth: 1.5,
     borderColor: "rgba(56, 189, 248, 0.28)",

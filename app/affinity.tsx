@@ -2597,10 +2597,11 @@ const styles = StyleSheet.create({
     color: "#FB7185",
   },
   confirmEndCard: {
+    ...glassWeb,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(244, 63, 94, 0.3)",
-    backgroundColor: "#171118",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     padding: 14,
   },
   confirmEndDesc: {

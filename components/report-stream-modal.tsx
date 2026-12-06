@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { glassWeb } from "@/components/glass";
 import { createShadow } from "@/lib/shadow-style";
 import {
   ActivityIndicator,
@@ -292,10 +293,11 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   card: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 420,
     maxHeight: "86%",
-    backgroundColor: "rgba(22, 27, 36, 0.97)",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.12)",

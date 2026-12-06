@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { glassSurface } from "@/components/glass";
+import { glassSurface, glassWeb } from "@/components/glass";
 import { createShadow } from "@/lib/shadow-style";
 import {
   ActivityIndicator,
@@ -1395,9 +1395,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   equipDialogContainer: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 340,
-    backgroundColor: "#0D1522",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 16,
     borderWidth: 1.5,
     borderColor: "rgba(56, 189, 248, 0.45)",

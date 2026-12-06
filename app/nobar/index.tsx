@@ -1278,7 +1278,8 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   modalSheet: {
-    backgroundColor: "#131722",
+    ...glassWeb,
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     maxHeight: "85%",
@@ -1540,7 +1541,8 @@ const styles = StyleSheet.create({
   },
   // Password Prompt Card
   passwordCard: {
-    backgroundColor: "#131722",
+    ...glassWeb,
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     marginHorizontal: 24,
     marginBottom: "auto",
     marginTop: "auto",

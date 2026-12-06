@@ -1,4 +1,4 @@
-import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -1545,6 +1545,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.3,
   },
   balancePill: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
@@ -1567,12 +1568,13 @@ const styles = StyleSheet.create({
 
   // ─── INDIKATOR TAHAPAN PROGRESS BAR ───
   stepIndicatorRow: {
+    ...glassWeb,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: "rgba(11, 14, 23, 0.75)",
+    backgroundColor: "rgba(18, 22, 36, 0.55)",
     borderBottomWidth: 1,
     borderBottomColor: "rgba(255, 255, 255, 0.08)",
   },
@@ -1776,13 +1778,12 @@ const styles = StyleSheet.create({
     color: "#38BDF8",
   },
   pricePill: {
+    ...glassPill,
     marginTop: 6,
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 8,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.14)",
   },
   priceText: {
     fontFamily: "Nunito-Black",

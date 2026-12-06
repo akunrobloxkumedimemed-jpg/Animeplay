@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { glassWeb } from "@/components/glass";
 import { createShadow } from "@/lib/shadow-style";
 import {
   View,
@@ -251,9 +252,10 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   cardContainer: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 400,
-    backgroundColor: "#111A2E",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 22,
     borderWidth: 1.5,
     borderColor: "#1E293B",

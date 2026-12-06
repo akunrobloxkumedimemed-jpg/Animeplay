@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef } from "react";
+import { glassWeb } from "@/components/glass";
 import { createShadow } from "@/lib/shadow-style";
 import {
   Animated,
@@ -177,7 +178,8 @@ const styles = StyleSheet.create({
     elevation: 999,
   },
   container: {
-    backgroundColor: "#111622",
+    ...glassWeb,
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,

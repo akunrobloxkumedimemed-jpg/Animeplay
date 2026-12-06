@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
-import { glassPill } from "@/components/glass";
+import { glassPill, glassWeb } from "@/components/glass";
 import {
   ActivityIndicator,
   Alert,
@@ -435,7 +435,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.78)",
   },
   sheet: {
-    backgroundColor: "#111422",
+    ...glassWeb,
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingBottom: 34,

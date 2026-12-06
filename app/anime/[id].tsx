@@ -1,4 +1,4 @@
-import { AmbientGlow, GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import { useEffect, useMemo, useState, useCallback, memo } from "react";
 import { useWindowDimensions } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
@@ -158,10 +158,10 @@ const AnimeDetailSkeleton = memo(function AnimeDetailSkeleton() {
           <Skeleton style={{ width: "100%", height: 260 }} />
           <LinearGradient
             colors={[
-              "rgba(11,14,23,0.35)",
-              "rgba(11,14,23,0.0)",
-              "rgba(11,14,23,0.85)",
-              "rgba(11,14,23,1.0)",
+              "rgba(14,19,40,0.35)",
+              "rgba(14,19,40,0.0)",
+              "rgba(14,19,40,0.85)",
+              "rgba(14,19,40,1.0)",
             ]}
             locations={[0, 0.3, 0.72, 1]}
             style={StyleSheet.absoluteFill}
@@ -799,10 +799,10 @@ export default function AnimeDetailScreen() {
           {/* Gradient fade: top darkened → fully transparent in middle → solid bg at bottom */}
           <LinearGradient
             colors={[
-              "rgba(11,14,23,0.35)",
-              "rgba(11,14,23,0.0)",
-              "rgba(11,14,23,0.85)",
-              "rgba(11,14,23,1.0)",
+              "rgba(14,19,40,0.35)",
+              "rgba(14,19,40,0.0)",
+              "rgba(14,19,40,0.85)",
+              "rgba(14,19,40,1.0)",
             ]}
             locations={[0, 0.3, 0.72, 1]}
             style={StyleSheet.absoluteFill}
@@ -1436,12 +1436,13 @@ const styles = StyleSheet.create({
 
   // ─── 1. TOP APP BAR ───
   topNav: {
+    ...glassWeb,
     height: 54,
     paddingHorizontal: 16,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#0B0E17",
+    backgroundColor: "rgba(18, 22, 36, 0.55)",
     borderBottomWidth: 1,
     borderBottomColor: "rgba(255, 255, 255, 0.05)",
     zIndex: 10,
@@ -1454,12 +1455,11 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   iconBtn: {
+    ...glassPill,
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: "rgba(255, 255, 255, 0.06)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1536,15 +1536,14 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   statusPill: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
   },
   statusDot: {
     width: 6,
@@ -1595,9 +1594,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   capsuleBadge: {
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.18)",
     paddingHorizontal: 9,
     paddingVertical: 3,
     borderRadius: 7,
@@ -1635,14 +1633,13 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   capsuleBtnPrimary: {
+    ...glassPill,
     flex: 1.8,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    backgroundColor: "rgba(255, 255, 255, 0.12)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.22)",
     height: 44,
     borderRadius: 22,
     paddingHorizontal: 16,
@@ -1653,13 +1650,12 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   capsuleBtnSecondary: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.16)",
     height: 44,
     borderRadius: 22,
     paddingHorizontal: 16,
@@ -1677,12 +1673,11 @@ const styles = StyleSheet.create({
     color: "#F5C518",
   },
   capsuleBtnIconOnly: {
+    ...glassPill,
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.16)",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -1713,11 +1708,10 @@ const styles = StyleSheet.create({
 
   // ─── 7. SECTION CARDS ───
   sectionCard: {
-    backgroundColor: "rgba(255, 255, 255, 0.03)",
+    ...glassSurface,
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.07)",
     gap: 14,
   },
   cardHeaderRow: {
@@ -1744,12 +1738,11 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   countBadge: {
+    ...glassPill,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 10,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.15)",
   },
   countBadgeText: {
     fontFamily: "Nunito-Bold",
@@ -1821,12 +1814,11 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   genreChip: {
+    ...glassPill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
   },
   genreChipText: {
     fontFamily: "Nunito-Bold",
@@ -1955,13 +1947,12 @@ const styles = StyleSheet.create({
 
   // ─── 9. EPISODE SECTION ───
   searchBarContainer: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "rgba(255, 255, 255, 0.04)",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     paddingHorizontal: 12,
     height: 42,
   },
@@ -2007,15 +1998,14 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   pagerBtn: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
-    backgroundColor: "rgba(255, 255, 255, 0.06)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
   },
   pagerBtnDisabled: {
     opacity: 0.35,
@@ -2037,14 +2027,13 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   episodeItemRow: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "rgba(255, 255, 255, 0.03)",
     borderRadius: 14,
     padding: 10,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.06)",
     gap: 10,
   },
   episodeItemRowWide: {
@@ -2145,7 +2134,7 @@ const styles = StyleSheet.create({
     color: "#F5C518",
   },
   readyPill: {
-    backgroundColor: "rgba(255, 255, 255, 0.06)",
+    ...glassPill,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -2184,15 +2173,14 @@ const styles = StyleSheet.create({
   },
 
   ratingPillBtn: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: 10,
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
   },
   ratingPillBtnActive: {
     backgroundColor: "rgba(245, 197, 24, 0.12)",

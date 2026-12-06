@@ -1,4 +1,4 @@
-import { AmbientGlow, glassSurface } from "@/components/glass";
+import { AmbientGlow, glassSurface, glassWeb } from "@/components/glass";
 import { memo, useCallback, useEffect, useState } from "react";
 import { createShadow, createTextShadow } from "@/lib/shadow-style";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -847,17 +847,19 @@ const styles = StyleSheet.create({
 
   // ─── MODAL STYLES ───
   modalBackdrop: {
+    ...glassWeb,
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.8)",
+    backgroundColor: "rgba(4, 6, 16, 0.55)",
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
   },
   modalContainer: {
+    ...glassWeb,
     width: "100%",
     maxWidth: 480,
     borderRadius: 16,
-    backgroundColor: "#121622",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.15)",
     padding: 18,
