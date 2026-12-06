@@ -61,7 +61,7 @@ export function AmbientGlow() {
     <>
       <LinearGradient
         pointerEvents="none"
-        colors={["#161B3A", "#101530", "#0D1124", "#0B0E17"]}
+        colors={["#1A2046", "#141A3E", "#111736", "#0F1430"]}
         locations={[0, 0.35, 0.7, 1]}
         start={{ x: 0.2, y: 0 }}
         end={{ x: 0.8, y: 1 }}

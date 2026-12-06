@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { GLASS_BG, glassPill, glassWeb } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
@@ -671,7 +671,6 @@ export default function SearchScreen() {
 const styles = StyleSheet.create({
   fill: {
     flex: 1,
-    backgroundColor: "#0B0E17",
   },
   header: {
     minHeight: 64,
@@ -681,9 +680,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "#0B0E17",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255, 255, 255, 0.06)",
+    borderBottomColor: "rgba(255, 255, 255, 0.14)",
   },
   backBtn: {
     width: 42,
@@ -691,9 +690,9 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
+    borderColor: "rgba(255, 255, 255, 0.2)",
   },
   searchInputWrap: {
     flex: 1,
@@ -703,9 +702,9 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 14,
     borderRadius: 22,
-    backgroundColor: "rgba(255, 255, 255, 0.055)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
+    borderColor: "rgba(255, 255, 255, 0.2)",
     overflow: "hidden",
   },
   input: {

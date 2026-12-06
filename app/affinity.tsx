@@ -1762,8 +1762,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 14,
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255, 255, 255, 0.06)",
-    backgroundColor: "rgba(10, 13, 20, 0.95)",
+    borderBottomColor: "rgba(255, 255, 255, 0.14)",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   topBarLeft: {
     flexDirection: "row",
@@ -2201,8 +2201,8 @@ const styles = StyleSheet.create({
   },
   tierFooterAction: {
     borderTopWidth: 1,
-    borderTopColor: "rgba(255, 255, 255, 0.06)",
-    backgroundColor: "#0D1018",
+    borderTopColor: "rgba(255, 255, 255, 0.12)",
+    backgroundColor: "rgba(255, 255, 255, 0.04)",
     padding: 12,
   },
   primaryWhiteBtn: {
