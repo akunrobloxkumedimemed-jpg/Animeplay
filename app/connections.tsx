@@ -1,4 +1,4 @@
-import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -678,7 +678,6 @@ export default function ConnectionsScreen() {
       {/* ─── 6. MODAL / SCREEN: CARI TEMAN (MATCHES SCREENSHOT 3) ─── */}
       <Modal visible={showAddFriendModal} transparent animationType="slide" onRequestClose={() => setShowAddFriendModal(false)}>
         <SafeAreaView edges={["top", "bottom"]} style={styles.searchModalContainer}>
-          <AmbientGlow />
           {/* Header Cari Teman */}
           <View style={styles.searchModalHeader}>
             <Pressable
@@ -1235,7 +1234,7 @@ const styles = StyleSheet.create({
     ...glassWeb,
     width: "100%",
     maxWidth: 360,
-    backgroundColor: "rgba(40, 46, 78, 0.55)",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderRadius: 16,
     padding: 22,
     borderWidth: 1,
@@ -1290,8 +1289,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.24)",
-    overflow: "hidden",
+    borderColor: "rgba(255, 255, 255, 0.12)",
   },
   searchModalInput: {
     fontFamily: "Nunito-Regular",
@@ -1300,10 +1298,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   cariBtn: {
-    ...glassPill,
-    backgroundColor: "rgba(120, 140, 255, 0.22)",
-    borderColor: "rgba(255, 255, 255, 0.34)",
-    borderWidth: 1,
+    backgroundColor: "#2B354C",
     borderRadius: 24,
     paddingHorizontal: 20,
     paddingVertical: 11,
@@ -1405,7 +1400,7 @@ const styles = StyleSheet.create({
   },
   bottomSheetCard: {
     ...glassWeb,
-    backgroundColor: "rgba(40, 46, 78, 0.55)",
+    backgroundColor: "rgba(22, 26, 42, 0.78)",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 12,

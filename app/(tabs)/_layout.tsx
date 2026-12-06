@@ -9,7 +9,7 @@ import { AppIcon } from "@/components/app-icon";
 import { hapticLight } from "@/lib/haptics";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 import { avatarUrl, defaultAvatar } from "@/lib/aniraku-avatars";
-import { GlassLayers, glassPill, glassWeb } from "@/components/glass";
+import { GlassLayers } from "@/components/glass";
 
 const TAB_CONFIG: Record<string, { label: string; icon: string }> = {
   index: { label: "Beranda", icon: "home" },
@@ -251,27 +251,34 @@ const styles = StyleSheet.create({
     height: 62,
     borderRadius: 31,
     overflow: "hidden",
-    backgroundColor: "rgba(150, 165, 215, 0.10)",
+    backgroundColor: "rgba(32, 36, 52, 0.45)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.28)",
+    borderColor: "rgba(255, 255, 255, 0.22)",
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 6,
-    ...glassWeb,
-    ...createShadow({ color: "#000", offset: { width: 0, height: 10 }, opacity: 0.4, radius: 28, elevation: 12 }),
+    ...createShadow({ color: "#000", offset: { width: 0, height: 8 }, opacity: 0.45, radius: 20, elevation: 12 }),
+    ...(Platform.OS === "web"
+      ? ({
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+        } as any)
+      : {}),
   },
   slidingActivePill: {
     position: "absolute",
     top: 7,
     bottom: 7,
     borderRadius: 24,
-    ...glassPill,
-    backgroundColor: "rgba(255, 255, 255, 0.18)",
+    backgroundColor: "rgba(255, 255, 255, 0.16)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.38)",
+    borderColor: "rgba(255, 255, 255, 0.28)",
     zIndex: 1,
     ...(Platform.OS === "web"
-      ? ({ boxShadow: "0 2px 10px rgba(120, 140, 255, 0.25), inset 0 1px 0 rgba(255,255,255,0.35)" } as any)
+      ? ({
+          backdropFilter: "blur(20px) saturate(180%)",
+          WebkitBackdropFilter: "blur(20px) saturate(180%)",
+        } as any)
       : {}),
   },
   tabButton: {
@@ -300,13 +307,18 @@ const styles = StyleSheet.create({
     height: 62,
     borderRadius: 31,
     overflow: "hidden",
-    backgroundColor: "rgba(150, 165, 215, 0.10)",
+    backgroundColor: "rgba(32, 36, 52, 0.45)",
     borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.30)",
+    borderColor: "rgba(255, 255, 255, 0.24)",
     alignItems: "center",
     justifyContent: "center",
-    ...glassWeb,
-    ...createShadow({ color: "#000", offset: { width: 0, height: 10 }, opacity: 0.4, radius: 28, elevation: 12 }),
+    ...createShadow({ color: "#000", offset: { width: 0, height: 8 }, opacity: 0.45, radius: 20, elevation: 12 }),
+    ...(Platform.OS === "web"
+      ? ({
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+        } as any)
+      : {}),
   },
   standaloneProfileCircleActive: {
     borderColor: "#E2E8F0",
