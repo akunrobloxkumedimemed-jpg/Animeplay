@@ -32,6 +32,7 @@ import { getEquippedBorderId, getEquippedBorderStorageKey } from "@/lib/avatar-b
 import { useAnirakuAuth } from "@/providers/auth-provider";
 import { supabase } from "@/lib/supabase";
 import { hapticLight, hapticSuccess } from "@/lib/haptics";
+import { isLiteMode } from "@/lib/performance-mode";
 import { isSpecialRole } from "@/lib/admin-service";
 import {
   getTopProfileLikesLeaderboard,
@@ -314,71 +315,197 @@ const LeaderboardAmbientBackground = React.memo(function LeaderboardAmbientBackg
   );
 });
 
-// ── Banner podium: gradasi emas-biru-ungu + garis aksen + kilau menyapu ──────
-const PodiumBanner = React.memo(function PodiumBanner({ children }: { children: React.ReactNode }) {
+// ── Banner podium: warna mengikuti tab + aurora bergerak + bintang berkilau ──
+type BannerMenu = "xp" | "likes" | "charisma";
+
+const BANNER_THEMES: Record<BannerMenu, { a: string; b: string; line: string }> = {
+  xp: { a: "#38BDF8", b: "#A855F7", line: "#7DD3FC" },
+  likes: { a: "#EF4444", b: "#F472B6", line: "#FCA5A5" },
+  charisma: { a: "#F59E0B", b: "#FB7185", line: "#FCD34D" },
+};
+
+function withAlpha(hex: string, alpha: number): string {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+
+// posisi bintang (persen) + fase kedip
+const BANNER_SPARKS = [
+  { x: "8%", y: "16%", s: 3, alt: false },
+  { x: "22%", y: "64%", s: 2, alt: true },
+  { x: "36%", y: "10%", s: 2.5, alt: true },
+  { x: "52%", y: "42%", s: 2, alt: false },
+  { x: "66%", y: "12%", s: 3, alt: false },
+  { x: "80%", y: "58%", s: 2.5, alt: true },
+  { x: "92%", y: "22%", s: 2, alt: false },
+  { x: "14%", y: "86%", s: 2, alt: false },
+  { x: "74%", y: "86%", s: 2, alt: true },
+];
+
+const PodiumBanner = React.memo(function PodiumBanner({
+  children,
+  menu = "xp",
+}: {
+  children: React.ReactNode;
+  menu?: BannerMenu;
+}) {
+  const theme = BANNER_THEMES[menu];
+  const lite = isLiteMode();
   const sweep = useRef(new Animated.Value(0)).current;
+  const drift = useRef(new Animated.Value(0)).current;
+  const pulse = useRef(new Animated.Value(0)).current;
+  const twinkle = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    const loop = Animated.loop(
+    if (lite) return;
+    const native = Platform.OS !== "web";
+    const pingPong = (value: Animated.Value, duration: number) =>
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(value, { toValue: 1, duration, easing: Easing.inOut(Easing.sin), useNativeDriver: native }),
+          Animated.timing(value, { toValue: 0, duration, easing: Easing.inOut(Easing.sin), useNativeDriver: native }),
+        ])
+      );
+    const sweepLoop = Animated.loop(
       Animated.sequence([
         Animated.delay(1800),
-        Animated.timing(sweep, {
-          toValue: 1,
-          duration: 1800,
-          easing: Easing.inOut(Easing.quad),
-          useNativeDriver: Platform.OS !== "web",
-        }),
-        Animated.timing(sweep, { toValue: 0, duration: 0, useNativeDriver: Platform.OS !== "web" }),
+        Animated.timing(sweep, { toValue: 1, duration: 1800, easing: Easing.inOut(Easing.quad), useNativeDriver: native }),
+        Animated.timing(sweep, { toValue: 0, duration: 0, useNativeDriver: native }),
       ])
     );
-    loop.start();
-    return () => loop.stop();
-  }, [sweep]);
+    const loops = [sweepLoop, pingPong(drift, 6500), pingPong(pulse, 1600), pingPong(twinkle, 1400)];
+    loops.forEach((l) => l.start());
+    return () => loops.forEach((l) => l.stop());
+  }, [lite, sweep, drift, pulse, twinkle]);
 
   return (
     <View style={styles.podiumRow}>
-      {/* Gradasi isi banner */}
+      {/* Dasar warna banner (mengikuti tab aktif) */}
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <LinearGradient
-          colors={["rgba(245,158,11,0.20)", "rgba(56,189,248,0.07)", "rgba(168,85,247,0.12)"]}
+          colors={[withAlpha(theme.a, 0.26), withAlpha(theme.b, 0.1), withAlpha(theme.b, 0.2)]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={StyleSheet.absoluteFill}
         />
       </View>
 
-      {/* Garis aksen emas di tepi atas */}
-      <View pointerEvents="none" style={styles.podiumAccentLine}>
+      {/* Aurora: dua pita warna yang bergeser berlawanan arah */}
+      {!lite && (
+        <>
+          <Animated.View
+            pointerEvents="none"
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: "-30%",
+              width: "160%",
+              opacity: 0.9,
+              transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-50, 50] }) }],
+            }}
+          >
+            <LinearGradient
+              colors={[withAlpha(theme.a, 0), withAlpha(theme.a, 0.28), withAlpha(theme.b, 0.12), withAlpha(theme.b, 0)]}
+              start={{ x: 0, y: 0.2 }}
+              end={{ x: 1, y: 0.8 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </Animated.View>
+          <Animated.View
+            pointerEvents="none"
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: "-30%",
+              width: "160%",
+              opacity: 0.8,
+              transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [50, -50] }) }],
+            }}
+          >
+            <LinearGradient
+              colors={[withAlpha(theme.b, 0), withAlpha(theme.b, 0.22), withAlpha(theme.a, 0.1), withAlpha(theme.a, 0)]}
+              start={{ x: 1, y: 0.1 }}
+              end={{ x: 0, y: 0.9 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </Animated.View>
+        </>
+      )}
+
+      {/* Garis aksen atas (berdenyut) */}
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          styles.podiumAccentLine,
+          lite ? null : { opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.55, 1] }) },
+        ]}
+      >
         <LinearGradient
-          colors={["transparent", "rgba(251,191,36,0.9)", "transparent"]}
+          colors={["transparent", withAlpha(theme.line, 0.95), "transparent"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
+
+      {/* Garis aksen bawah, redup */}
+      <View pointerEvents="none" style={[styles.podiumAccentLine, { top: undefined, bottom: 0, height: 1 }]}>
+        <LinearGradient
+          colors={["transparent", withAlpha(theme.b, 0.5), "transparent"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={StyleSheet.absoluteFill}
         />
       </View>
 
+      {/* Bintang kecil berkedip */}
+      {!lite &&
+        BANNER_SPARKS.map((sp, i) => (
+          <Animated.View
+            key={`spark-${i}`}
+            pointerEvents="none"
+            style={{
+              position: "absolute",
+              left: sp.x as any,
+              top: sp.y as any,
+              width: sp.s,
+              height: sp.s,
+              borderRadius: sp.s,
+              backgroundColor: "#FFFFFF",
+              opacity: twinkle.interpolate({
+                inputRange: [0, 1],
+                outputRange: sp.alt ? [0.85, 0.1] : [0.1, 0.85],
+              }),
+            }}
+          />
+        ))}
+
       {/* Kilau cahaya yang menyapu pelan */}
-      <Animated.View
-        pointerEvents="none"
-        style={{
-          position: "absolute",
-          top: -20,
-          bottom: -20,
-          width: 90,
-          opacity: sweep.interpolate({ inputRange: [0, 0.15, 0.85, 1], outputRange: [0, 1, 1, 0] }),
-          transform: [
-            { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-140, 460] }) },
-            { rotate: "18deg" },
-          ],
-        }}
-      >
-        <LinearGradient
-          colors={["transparent", "rgba(255,255,255,0.12)", "transparent"]}
-          start={{ x: 0, y: 0.5 }}
-          end={{ x: 1, y: 0.5 }}
-          style={StyleSheet.absoluteFill}
-        />
-      </Animated.View>
+      {!lite && (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: -20,
+            bottom: -20,
+            width: 90,
+            opacity: sweep.interpolate({ inputRange: [0, 0.15, 0.85, 1], outputRange: [0, 1, 1, 0] }),
+            transform: [
+              { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-140, 460] }) },
+              { rotate: "18deg" },
+            ],
+          }}
+        >
+          <LinearGradient
+            colors={["transparent", "rgba(255,255,255,0.14)", "transparent"]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </Animated.View>
+      )}
 
       {children}
     </View>
@@ -488,6 +615,19 @@ const PodiumCard = React.memo(function PodiumCard({
         },
       ]}
     >
+      {/* Sorot warna medali di belakang kartu */}
+      <Animated.View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.55, 1] }) }]}
+      >
+        <LinearGradient
+          colors={[withAlpha(clr, isFirst ? 0.3 : 0.2), withAlpha(clr, 0.06), withAlpha(clr, 0)]}
+          locations={[0, 0.55, 1]}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Lihat profil ${entry.displayName}`}
@@ -1389,7 +1529,7 @@ export default function LeaderboardScreen() {
             <>
               {/* Podium Top-3 */}
               {podiumOrder.length > 0 && (
-                <PodiumBanner>
+                <PodiumBanner menu={activeMenu}>
                   {podiumOrder.map((entry, idx) =>
                     entry ? (
                       <PodiumCard

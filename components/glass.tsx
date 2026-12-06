@@ -1,5 +1,6 @@
 import { Platform, StyleSheet, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import "@/lib/performance-mode";
 
 /** Kilau tepi tipis (rim light) atas/kiri saja; warna & bentuk kaca tidak diubah. */
 const WEB_RIM = [

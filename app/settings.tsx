@@ -40,6 +40,7 @@ import {
   hapticSuccess,
   hapticWarning,
 } from "@/lib/haptics";
+import { isLiteMode, setLiteMode, subscribeLiteMode } from "@/lib/performance-mode";
 import {
   loadSubtitlePreferences,
   saveSubtitlePreferences,
@@ -97,6 +98,8 @@ export default function SettingsScreen() {
   // ─── Notification & System ───
   const [notifTopic, setNotifTopic] = useState(true);
   const [hapticsOn, setHapticsOn] = useState(isHapticsEnabled());
+  const [liteOn, setLiteOn] = useState(isLiteMode());
+  useEffect(() => subscribeLiteMode(setLiteOn), []);
 
   // ─── Downloads ───
   const [wifiOnly, setWifiOnly] = useState(true);
@@ -221,6 +224,12 @@ export default function SettingsScreen() {
     setHapticsOn(value);
     setHapticsEnabled(value);
     if (value) hapticLight();
+  };
+
+  const toggleLite = (value: boolean) => {
+    hapticLight();
+    setLiteOn(value);
+    setLiteMode(value);
   };
 
   const toggleNotifTopic = async (value: boolean) => {
@@ -851,6 +860,20 @@ export default function SettingsScreen() {
               <Switch
                 value={hapticsOn}
                 onValueChange={toggleHaptics}
+                trackColor={{ false: "#27272A", true: "#2563EB" }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+
+            {/* Mode Hemat Performa */}
+            <View style={styles.rowItem}>
+              <View style={styles.rowTextCol}>
+                <Text style={styles.rowLabel}>Mode Hemat Performa</Text>
+                <Text style={styles.rowSubLabel}>Matikan blur kaca & animasi berat agar tidak lag</Text>
+              </View>
+              <Switch
+                value={liteOn}
+                onValueChange={toggleLite}
                 trackColor={{ false: "#27272A", true: "#2563EB" }}
                 thumbColor="#FFFFFF"
               />
