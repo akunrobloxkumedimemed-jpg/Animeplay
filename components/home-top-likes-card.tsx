@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     ...glassSurface,
     borderWidth: 1.5,
-    borderColor: "rgba(239, 68, 68, 0.65)", // Aksen merah khas fitur Like
+    borderColor: "rgba(239, 68, 68, 0.9)", // Aksen merah khas fitur Like
     padding: 14,
     gap: 8,
     minHeight: 245,

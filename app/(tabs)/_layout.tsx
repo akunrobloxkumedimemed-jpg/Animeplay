@@ -214,6 +214,9 @@ export default function TabLayout() {
       tabBar={(props) => <CustomLiquidGlassTabBar {...props} />}
       screenOptions={{
         headerShown: false,
+        lazy: true,
+        // Bekukan layar tab yang tidak aktif supaya pindah tab tidak berat
+        freezeOnBlur: true,
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Beranda" }} />

@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
     ...glassSurface,
     borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: "rgba(56, 189, 248, 0.65)", // Cyan Sky khas Leaderboard
+    borderColor: "rgba(56, 189, 248, 0.9)", // Cyan Sky khas Leaderboard
     padding: 14,
     gap: 8,
     minHeight: 245,

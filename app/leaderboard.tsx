@@ -33,6 +33,7 @@ import { useAnirakuAuth } from "@/providers/auth-provider";
 import { supabase } from "@/lib/supabase";
 import { hapticLight, hapticSuccess } from "@/lib/haptics";
 import { isLiteMode } from "@/lib/performance-mode";
+import { useScreenActive } from "@/lib/use-screen-active";
 import { isSpecialRole } from "@/lib/admin-service";
 import {
   getTopProfileLikesLeaderboard,
@@ -69,6 +70,9 @@ function rankColor(rank: number): string {
   if (rank === 3) return BRONZE;
   return "#64748B";
 }
+
+// Warna baris peringkat 4 ke bawah (berputar)
+const ROW_PALETTE = ["#38BDF8", "#A855F7", "#EC4899", "#14B8A6", "#F59E0B", "#6366F1", "#F43F5E", "#22C55E"];
 
 function crownIcon(rank: number): string | null {
   if (rank === 1) return "👑";
@@ -350,7 +354,8 @@ const PodiumBanner = React.memo(function PodiumBanner({
   menu?: BannerMenu;
 }) {
   const theme = BANNER_THEMES[menu];
-  const lite = isLiteMode();
+  const screenActive = useScreenActive();
+  const lite = isLiteMode() || !screenActive;
   const sweep = useRef(new Animated.Value(0)).current;
   const drift = useRef(new Animated.Value(0)).current;
   const pulse = useRef(new Animated.Value(0)).current;
@@ -383,7 +388,7 @@ const PodiumBanner = React.memo(function PodiumBanner({
       {/* Dasar warna banner (mengikuti tab aktif) */}
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <LinearGradient
-          colors={[withAlpha(theme.a, 0.26), withAlpha(theme.b, 0.1), withAlpha(theme.b, 0.2)]}
+          colors={[withAlpha(theme.a, 0.5), withAlpha(theme.b, 0.2), withAlpha(theme.b, 0.4)]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -406,7 +411,7 @@ const PodiumBanner = React.memo(function PodiumBanner({
             }}
           >
             <LinearGradient
-              colors={[withAlpha(theme.a, 0), withAlpha(theme.a, 0.28), withAlpha(theme.b, 0.12), withAlpha(theme.b, 0)]}
+              colors={[withAlpha(theme.a, 0), withAlpha(theme.a, 0.5), withAlpha(theme.b, 0.24), withAlpha(theme.b, 0)]}
               start={{ x: 0, y: 0.2 }}
               end={{ x: 1, y: 0.8 }}
               style={StyleSheet.absoluteFill}
@@ -425,7 +430,7 @@ const PodiumBanner = React.memo(function PodiumBanner({
             }}
           >
             <LinearGradient
-              colors={[withAlpha(theme.b, 0), withAlpha(theme.b, 0.22), withAlpha(theme.a, 0.1), withAlpha(theme.a, 0)]}
+              colors={[withAlpha(theme.b, 0), withAlpha(theme.b, 0.42), withAlpha(theme.a, 0.2), withAlpha(theme.a, 0)]}
               start={{ x: 1, y: 0.1 }}
               end={{ x: 0, y: 0.9 }}
               style={StyleSheet.absoluteFill}
@@ -546,6 +551,7 @@ const PodiumCard = React.memo(function PodiumCard({
   const entrance = useRef(new Animated.Value(0)).current;
   const float = useRef(new Animated.Value(0)).current;
   const glow = useRef(new Animated.Value(0)).current;
+  const screenActive = useScreenActive();
 
   useEffect(() => {
     const native = Platform.OS !== "web";
@@ -576,6 +582,7 @@ const PodiumCard = React.memo(function PodiumCard({
           }),
         ])
       );
+    if (!screenActive || isLiteMode()) return;
     const floatLoop = makeLoop(float, isFirst ? 1100 : 1500, delay + 500);
     const glowLoop = makeLoop(glow, isFirst ? 1300 : 1900, delay + 300);
     floatLoop.start();
@@ -584,7 +591,7 @@ const PodiumCard = React.memo(function PodiumCard({
       floatLoop.stop();
       glowLoop.stop();
     };
-  }, [entrance, float, glow, isFirst, entry.rank]);
+  }, [entrance, float, glow, isFirst, entry.rank, screenActive]);
 
   const glowSize = avatarSize + (isFirst ? 18 : 12);
 
@@ -608,6 +615,11 @@ const PodiumCard = React.memo(function PodiumCard({
         isFirst ? styles.podiumCardFirst : styles.podiumCardOther,
         {
           opacity: entrance,
+          borderRadius: 18,
+          borderWidth: 1.5,
+          borderColor: withAlpha(clr, 0.85),
+          marginHorizontal: 3,
+          ...createShadow({ color: clr, opacity: isFirst ? 0.55 : 0.35, radius: isFirst ? 18 : 12, elevation: isFirst ? 10 : 6 }),
           transform: [
             { translateY: entrance.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) },
             { scale: entrance.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
@@ -621,11 +633,23 @@ const PodiumCard = React.memo(function PodiumCard({
         style={[StyleSheet.absoluteFill, { opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.55, 1] }) }]}
       >
         <LinearGradient
-          colors={[withAlpha(clr, isFirst ? 0.3 : 0.2), withAlpha(clr, 0.06), withAlpha(clr, 0)]}
-          locations={[0, 0.55, 1]}
+          colors={[withAlpha(clr, isFirst ? 0.62 : 0.5), withAlpha(clr, 0.22), withAlpha(clr, 0.1)]}
+          locations={[0, 0.6, 1]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={StyleSheet.absoluteFill}
+        />
+        {/* kilau diagonal di permukaan kartu */}
+        <LinearGradient
+          colors={["rgba(255,255,255,0.22)", "rgba(255,255,255,0)", "rgba(255,255,255,0.06)"]}
+          locations={[0, 0.45, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
+        {/* alas podium berwarna medali */}
+        <View
+          style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 5, backgroundColor: clr }}
         />
       </Animated.View>
       <Pressable
@@ -824,7 +848,7 @@ const LeaderRow = React.memo(function LeaderRow({
   isLikesMode,
   isCharismaMode,
 }: LeaderRowProps) {
-  const clr = rankColor(entry.rank);
+  const clr = entry.rank <= 3 ? rankColor(entry.rank) : ROW_PALETTE[(entry.rank - 4) % ROW_PALETTE.length];
   const { currentTier, isInfinity } = getTierForLevel(entry.level, entry.role);
   const nameColor = useMemo(() => getUsernameColor(entry.displayName), [entry.displayName]);
   const tierPillColors = useMemo(
@@ -844,7 +868,30 @@ const LeaderRow = React.memo(function LeaderRow({
       : null;
 
   return (
-    <View style={styles.leaderRow}>
+    <View
+      style={[
+        styles.leaderRow,
+        {
+          marginHorizontal: 12,
+          marginVertical: 4,
+          borderRadius: 18,
+          borderWidth: 1.5,
+          borderColor: withAlpha(clr, 0.6),
+          overflow: "hidden",
+        },
+      ]}
+    >
+      <LinearGradient
+        pointerEvents="none"
+        colors={[withAlpha(clr, 0.5), withAlpha(clr, 0.2), withAlpha(clr, 0.05)]}
+        start={{ x: 0, y: 0.5 }}
+        end={{ x: 1, y: 0.5 }}
+        style={StyleSheet.absoluteFill}
+      />
+      <View
+        pointerEvents="none"
+        style={{ position: "absolute", left: 0, top: 10, bottom: 10, width: 4, borderRadius: 2, backgroundColor: clr }}
+      />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Lihat profil ${entry.displayName}`}
@@ -975,10 +1022,6 @@ const LeaderRow = React.memo(function LeaderRow({
       </Pressable>
     </View>
   );
-});
-
-const ListSeparator = React.memo(function ListSeparator() {
-  return <View style={styles.separator} />;
 });
 
 // ── Main Leaderboard Screen ─────────────────────────────────────────────────
@@ -1558,7 +1601,6 @@ export default function LeaderboardScreen() {
             </>
           }
           renderItem={renderLeaderRow}
-          ItemSeparatorComponent={ListSeparator}
           contentContainerStyle={{ paddingBottom: 40 }}
         />
       )}

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Animated, Easing, Platform, StyleSheet, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { isLiteMode } from "@/lib/performance-mode";
+import { useScreenActive } from "@/lib/use-screen-active";
 
 function withAlpha(hex: string, alpha: number): string {
   const n = parseInt(hex.replace("#", ""), 16);
@@ -32,7 +33,8 @@ export const CardColorFx = React.memo(function CardColorFx({
   radius?: number;
 }) {
   const second = color2 ?? color;
-  const lite = isLiteMode();
+  const screenActive = useScreenActive();
+  const lite = isLiteMode() || !screenActive;
   const t = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export const CardColorFx = React.memo(function CardColorFx({
     >
       {/* tint warna tema */}
       <LinearGradient
-        colors={[withAlpha(color, 0.2), withAlpha(color, 0.08), withAlpha(second, 0.12)]}
+        colors={[withAlpha(color, 0.38), withAlpha(color, 0.16), withAlpha(second, 0.26)]}
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
         style={StyleSheet.absoluteFill}
@@ -73,7 +75,7 @@ export const CardColorFx = React.memo(function CardColorFx({
           }}
         >
           <LinearGradient
-            colors={[withAlpha(color, 0), withAlpha(color, 0.22), withAlpha(second, 0.1), withAlpha(second, 0)]}
+            colors={[withAlpha(color, 0), withAlpha(color, 0.4), withAlpha(second, 0.2), withAlpha(second, 0)]}
             start={{ x: 0, y: 0.2 }}
             end={{ x: 1, y: 0.8 }}
             style={StyleSheet.absoluteFill}

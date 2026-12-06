@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     ...glassSurface,
     borderWidth: 1.5,
-    borderColor: "rgba(245, 158, 11, 0.65)", // Amber Gold khas Charisma
+    borderColor: "rgba(245, 158, 11, 0.9)", // Amber Gold khas Charisma
     padding: 14,
     gap: 8,
     minHeight: 245,
