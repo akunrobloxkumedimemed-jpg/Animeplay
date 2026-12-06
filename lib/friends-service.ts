@@ -166,21 +166,22 @@ export async function getFriendshipStatus(
   if (!currentUserId || !targetUserId || currentUserId === targetUserId) return "none";
 
   try {
+    // Bisa ada 2 baris (A→B dan B→A), jadi ambil semuanya lalu tentukan prioritasnya.
     const { data, error } = await supabase
       .from("friendships")
       .select("id, user_id, friend_id, status")
       .or(
         `and(user_id.eq.${currentUserId},friend_id.eq.${targetUserId}),and(user_id.eq.${targetUserId},friend_id.eq.${currentUserId})`
-      )
-      .maybeSingle();
+      );
 
-    if (error || !data) return "none";
+    if (error || !data || data.length === 0) return "none";
 
-    if (data.status === "accepted") return "accepted";
-    if (data.status === "blocked") return "blocked";
-    if (data.status === "pending") {
-      return data.user_id === currentUserId ? "pending_sent" : "pending_received";
-    }
+    if (data.some((r) => r.status === "accepted")) return "accepted";
+    if (data.some((r) => r.status === "blocked")) return "blocked";
+
+    const pending = data.filter((r) => r.status === "pending");
+    if (pending.some((r) => r.user_id === targetUserId)) return "pending_received";
+    if (pending.some((r) => r.user_id === currentUserId)) return "pending_sent";
 
     return "none";
   } catch {
@@ -200,16 +201,39 @@ export async function sendFriendRequest(
   if (fromUserId === toUserId) return { success: false, error: "Tidak dapat menambahkan diri sendiri." };
 
   try {
+    // 0. Cek hubungan yang sudah ada di kedua arah supaya tidak menimpa data lama
+    const { data: existing, error: exErr } = await supabase
+      .from("friendships")
+      .select("id, user_id, friend_id, status")
+      .or(
+        `and(user_id.eq.${fromUserId},friend_id.eq.${toUserId}),and(user_id.eq.${toUserId},friend_id.eq.${fromUserId})`
+      );
+
+    if (exErr) return { success: false, error: exErr.message };
+
+    const rows = existing ?? [];
+    if (rows.some((r) => r.status === "accepted")) {
+      return { success: false, error: "Kalian sudah berteman." };
+    }
+    if (rows.some((r) => r.status === "blocked")) {
+      return { success: false, error: "Permintaan pertemanan tidak dapat dikirim." };
+    }
+    if (rows.some((r) => r.status === "pending" && r.user_id === fromUserId)) {
+      // Sudah pernah dikirim: anggap berhasil, jangan kirim notifikasi dobel
+      return { success: true };
+    }
+    if (rows.some((r) => r.status === "pending" && r.user_id === toUserId)) {
+      // Dia sudah lebih dulu mengirim permintaan ke kita: langsung jadikan teman
+      return acceptFriendRequest(fromUserId, toUserId, fromUserName);
+    }
+
     // 1. Simpan baris pertemanan (pending)
-    const { error: insErr } = await supabase.from("friendships").upsert(
-      {
-        user_id: fromUserId,
-        friend_id: toUserId,
-        status: "pending",
-        created_at: new Date().toISOString(),
-      },
-      { onConflict: "user_id,friend_id" }
-    );
+    const { error: insErr } = await supabase.from("friendships").insert({
+      user_id: fromUserId,
+      friend_id: toUserId,
+      status: "pending",
+      created_at: new Date().toISOString(),
+    });
 
     if (insErr) {
       return { success: false, error: insErr.message };
@@ -255,14 +279,19 @@ export async function acceptFriendRequest(
 
   try {
     // 1. Update status pertemanan menjadi accepted
-    const { error: updErr } = await supabase
+    const { data: updated, error: updErr } = await supabase
       .from("friendships")
       .update({ status: "accepted" })
       .eq("user_id", requesterUserId)
-      .eq("friend_id", currentUserId);
+      .eq("friend_id", currentUserId)
+      .eq("status", "pending")
+      .select("id");
 
     if (updErr) {
       return { success: false, error: updErr.message };
+    }
+    if (!updated || updated.length === 0) {
+      return { success: false, error: "Permintaan tidak ditemukan atau sudah dibatalkan." };
     }
 
     // 2. Kirim notifikasi konfirmasi ke pengirim awal
@@ -302,13 +331,19 @@ export async function rejectOrCancelFriendRequest(
   userName?: string | null
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { error } = await supabase
+    // userA = yang menekan tombol. Kalau barisnya dikirim oleh userA, berarti DIBATALKAN;
+    // kalau dikirim oleh userB, berarti DITOLAK.
+    const { data: removed, error } = await supabase
       .from("friendships")
       .delete()
       .or(`and(user_id.eq.${userA},friend_id.eq.${userB}),and(user_id.eq.${userB},friend_id.eq.${userA})`)
-      .eq("status", "pending");
+      .eq("status", "pending")
+      .select("id, user_id");
 
     if (error) return { success: false, error: error.message };
+
+    const wasRejection = (removed ?? []).some((r) => r.user_id === userB);
+    if (!wasRejection) return { success: true };
 
     // Kirim notifikasi ke pihak yang ditolak
     try {
@@ -369,7 +404,8 @@ export async function searchUsers(
   if (!q) return [];
 
   try {
-    const cleanQ = q.replace(/^#/, "").trim();
+    // Koma, kurung, %, * merusak sintaks filter .or() PostgREST -> hasil kosong diam-diam
+    const cleanQ = q.replace(/^#/, "").replace(/[,()%*\\]/g, " ").replace(/\s+/g, " ").trim();
     const numOnly = cleanQ.replace(/[^0-9]/g, "");
     const parsedNum = numOnly ? parseInt(numOnly, 10) : NaN;
 

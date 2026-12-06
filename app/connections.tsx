@@ -304,12 +304,16 @@ export default function ConnectionsScreen() {
   const handleAccept = async (requesterId: string) => {
     if (!currentUserId) return;
     hapticSuccess();
-    setRequests((prev) => prev.filter((r) => r.id !== requesterId));
-    await acceptFriendRequest(
+    const res = await acceptFriendRequest(
       currentUserId,
       requesterId,
       auth.profile?.display_name || auth.profile?.username
     );
+    if (res.success) {
+      setRequests((prev) => prev.filter((r) => r.id !== requesterId));
+    } else {
+      Alert.alert("Gagal menerima", res.error || "Coba lagi sebentar.");
+    }
     loadData();
   };
 
@@ -317,12 +321,17 @@ export default function ConnectionsScreen() {
   const handleReject = async (requesterId: string) => {
     if (!currentUserId) return;
     hapticLight();
-    setRequests((prev) => prev.filter((r) => r.id !== requesterId));
-    await rejectOrCancelFriendRequest(
+    const res = await rejectOrCancelFriendRequest(
       currentUserId,
       requesterId,
       auth.profile?.display_name || auth.profile?.username
     );
+    if (res.success) {
+      setRequests((prev) => prev.filter((r) => r.id !== requesterId));
+    } else {
+      Alert.alert("Gagal menolak", res.error || "Coba lagi sebentar.");
+      loadData();
+    }
   };
 
   // Auto-search realtime as user types (300ms debounce)
@@ -371,12 +380,17 @@ export default function ConnectionsScreen() {
   const handleSendRequest = async (targetId: string) => {
     if (!currentUserId) return;
     hapticLight();
-    setRequestSentIds((prev) => new Set(prev).add(targetId));
-    await sendFriendRequest(
+    const res = await sendFriendRequest(
       currentUserId,
       targetId,
       auth.profile?.display_name || auth.profile?.username
     );
+    if (res.success) {
+      setRequestSentIds((prev) => new Set(prev).add(targetId));
+      loadData(); // kalau dia sudah lebih dulu mengirim, langsung jadi teman
+    } else {
+      Alert.alert("Gagal mengirim", res.error || "Coba lagi sebentar.");
+    }
   };
 
   return (
