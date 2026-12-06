@@ -184,9 +184,10 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 520,
     backgroundColor: GLASS_BG, ...glassWeb,
-    borderRadius: 14,
+    borderRadius: 18,
+    overflow: "hidden",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
+    borderColor: "rgba(255, 255, 255, 0.26)",
     paddingVertical: 7,
     paddingHorizontal: 8,
     flexDirection: "row",
@@ -197,9 +198,7 @@ const styles = StyleSheet.create({
           ...createShadow({ color: "#000", offset: { width: 0, height: 6 }, opacity: 0.45, radius: 16, elevation: 12 }),
         }
       : ({
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.55)",
+          boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255,255,255,0.08)",
         } as any)),
   },
   restoreArea: {
