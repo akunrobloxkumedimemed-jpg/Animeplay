@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { glassWeb } from "@/components/glass";
 import { useState, useEffect } from "react";
 import {
   Alert,
