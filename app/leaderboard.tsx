@@ -1,8 +1,10 @@
-import React, { useState, useCallback, useEffect, useMemo } from "react";
+import React, { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
   ActivityIndicator,
   Alert,
+  Animated,
+  Easing,
   FlatList,
   Platform,
   Pressable,
@@ -197,6 +199,52 @@ const PodiumCard = React.memo(function PodiumCard({
     [currentTier?.name]
   );
 
+  // ── Animasi podium: masuk bertahap + mahkota melayang + glow berdenyut ──
+  const entrance = useRef(new Animated.Value(0)).current;
+  const float = useRef(new Animated.Value(0)).current;
+  const glow = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const native = Platform.OS !== "web";
+    const delay = isFirst ? 280 : entry.rank === 2 ? 60 : 170;
+    Animated.timing(entrance, {
+      toValue: 1,
+      duration: 560,
+      delay,
+      easing: Easing.out(Easing.back(1.15)),
+      useNativeDriver: native,
+    }).start();
+
+    const makeLoop = (value: Animated.Value, duration: number, startDelay: number) =>
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(value, {
+            toValue: 1,
+            duration,
+            delay: startDelay,
+            easing: Easing.inOut(Easing.sin),
+            useNativeDriver: native,
+          }),
+          Animated.timing(value, {
+            toValue: 0,
+            duration,
+            easing: Easing.inOut(Easing.sin),
+            useNativeDriver: native,
+          }),
+        ])
+      );
+    const floatLoop = makeLoop(float, isFirst ? 1100 : 1500, delay + 500);
+    const glowLoop = makeLoop(glow, isFirst ? 1300 : 1900, delay + 300);
+    floatLoop.start();
+    glowLoop.start();
+    return () => {
+      floatLoop.stop();
+      glowLoop.stop();
+    };
+  }, [entrance, float, glow, isFirst, entry.rank]);
+
+  const glowSize = avatarSize + (isFirst ? 18 : 12);
+
   // Periksa apakah ini akun user yang sedang aktif
   const isMe =
     (Boolean(currentUserId) && currentUserId === entry.userId) ||
@@ -211,10 +259,17 @@ const PodiumCard = React.memo(function PodiumCard({
       : null;
 
   return (
-    <View
+    <Animated.View
       style={[
         styles.podiumCard,
         isFirst ? styles.podiumCardFirst : styles.podiumCardOther,
+        {
+          opacity: entrance,
+          transform: [
+            { translateY: entrance.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) },
+            { scale: entrance.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+          ],
+        },
       ]}
     >
       <Pressable
@@ -229,19 +284,55 @@ const PodiumCard = React.memo(function PodiumCard({
         {/* ── Avatar Wrapper with Crown & Close Rank Badge ── */}
         <View style={styles.podiumAvatarWrapper}>
           {/* Crown on top */}
-          <View style={styles.crownContainer}>
+          <Animated.View
+            style={[
+              styles.crownContainer,
+              {
+                transform: [
+                  {
+                    translateY: float.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: isFirst ? [2, -5] : [1, -2],
+                    }),
+                  },
+                  {
+                    rotate: float.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: isFirst ? ["-6deg", "6deg"] : ["-3deg", "3deg"],
+                    }),
+                  },
+                ],
+              },
+            ]}
+          >
             <Text style={[styles.podiumCrown, isFirst && styles.podiumCrownFirst]}>
               {crownIcon(entry.rank)}
             </Text>
-          </View>
+          </Animated.View>
 
-          {/* Sync Avatar + Equipped Border */}
-          <BorderAvatar
-            avatarUrl={entry.avatarUrl}
-            borderId={activeBorder}
-            fallbackText={entry.displayName}
-            avatarSize={avatarSize}
-          />
+          {/* Sync Avatar + Equipped Border (dengan glow berdenyut sesuai warna peringkat) */}
+          <View style={{ width: avatarSize, height: avatarSize, alignItems: "center", justifyContent: "center" }}>
+            <Animated.View
+              pointerEvents="none"
+              style={{
+                position: "absolute",
+                width: glowSize,
+                height: glowSize,
+                borderRadius: glowSize / 2,
+                backgroundColor: clr,
+                opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.1, 0.4] }),
+                transform: [
+                  { scale: glow.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.2] }) },
+                ],
+              }}
+            />
+            <BorderAvatar
+              avatarUrl={entry.avatarUrl}
+              borderId={activeBorder}
+              fallbackText={entry.displayName}
+              avatarSize={avatarSize}
+            />
+          </View>
 
           {/* Rank Badge (1, 2, 3) DI DEKAT AVATAR (kanan bawah avatar) */}
           <View
@@ -353,7 +444,7 @@ const PodiumCard = React.memo(function PodiumCard({
           </View>
         )}
       </Pressable>
-    </View>
+    </Animated.View>
   );
 });
 
@@ -1454,13 +1545,13 @@ const styles = StyleSheet.create({
   },
   podiumCardFirst: {
     paddingTop: 6,
-    minHeight: 250,
+    minHeight: 176,
     justifyContent: "flex-end",
     zIndex: 2,
   },
   podiumCardOther: {
     paddingTop: 14,
-    minHeight: 232,
+    minHeight: 156,
     justifyContent: "flex-end",
   },
 
