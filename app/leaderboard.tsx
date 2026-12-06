@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1614,15 +1614,14 @@ const styles = StyleSheet.create({
 
   // Menu Switcher: Peringkat XP vs Top Like Profil
   menuSwitcherContainer: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     marginHorizontal: 16,
     marginTop: 4,
     marginBottom: 8,
-    backgroundColor: "rgba(18, 24, 38, 0.7)",
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     padding: 3,
     gap: 4,
   },
@@ -1730,6 +1729,7 @@ const styles = StyleSheet.create({
 
   // Podium
   podiumRow: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "flex-end",
     justifyContent: "space-between",
@@ -1737,11 +1737,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingBottom: 14,
     paddingTop: 10,
-    backgroundColor: "rgba(14, 20, 34, 0.55)",
     marginHorizontal: 8,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: "rgba(251,191,36,0.28)",
     marginBottom: 16,
     overflow: "hidden",
   },

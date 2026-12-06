@@ -1,4 +1,4 @@
-import { AmbientGlow } from "@/components/glass";
+import { AmbientGlow, glassSurface } from "@/components/glass";
 import { memo, useCallback, useEffect, useState } from "react";
 import { createShadow, createTextShadow } from "@/lib/shadow-style";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -679,14 +679,13 @@ const styles = StyleSheet.create({
 
   // ─── TOP ACCOUNT CARD ───
   accountCard: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     gap: 14,
     padding: 14,
-    borderRadius: 14,
-    backgroundColor: "rgba(18, 23, 34, 0.82)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.15)",
     ...(Platform.OS === "web"
       ? ({
           backdropFilter: "blur(20px)",
@@ -1236,12 +1235,11 @@ const styles = StyleSheet.create({
 
   // ─── COMING SOON MODAL DIALOG ───
   comingSoonCard: {
+    ...glassSurface,
     width: "100%",
     maxWidth: 360,
-    backgroundColor: "#111625",
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(245, 158, 11, 0.3)",
     padding: 24,
     alignItems: "center",
   },

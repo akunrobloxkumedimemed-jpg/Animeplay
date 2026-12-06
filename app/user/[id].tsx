@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -2384,14 +2384,13 @@ const styles = StyleSheet.create({
 
   // ─── LOCKED STATE (PROFIL PRIVAT) ───
   lockedContainer: {
+    ...glassSurface,
     marginHorizontal: 16,
     marginTop: 24,
     paddingVertical: 36,
     paddingHorizontal: 20,
     borderRadius: 20,
-    backgroundColor: "rgba(22, 27, 38, 0.6)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     alignItems: "center",
     justifyContent: "center",
     gap: 12,

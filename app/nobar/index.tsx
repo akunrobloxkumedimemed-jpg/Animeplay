@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   ActivityIndicator,
@@ -1041,10 +1041,9 @@ const styles = StyleSheet.create({
   },
   // Liquid Glass Card (Persis glassCard di LibraryView)
   glassCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
     padding: 10,
     flexDirection: "row",
     alignItems: "center",

@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1116,13 +1116,12 @@ const styles = StyleSheet.create({
 
   // ─── REQUEST CARD (glassmorphism, matches Teman card) ───
   requestCard: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(30, 41, 59, 0.75)",
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 12,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.09)",
     gap: 10,
     ...createShadow({ color: "#000", opacity: 0.18, radius: 10, elevation: 3 }),
   },

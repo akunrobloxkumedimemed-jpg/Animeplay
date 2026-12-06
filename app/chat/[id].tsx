@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -345,6 +345,7 @@ export default function PrivateChatRoomScreen() {
 
   return (
     <SafeAreaView edges={["top"]} style={styles.container}>
+      <AmbientGlow />
       {/* ─── 1. TOP HEADER (PERSIS SCREENSHOT 1) ─── */}
       <View style={styles.header}>
         <Pressable

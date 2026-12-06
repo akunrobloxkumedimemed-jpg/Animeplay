@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, GlassLayers, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import { memo, useEffect, useMemo, useState } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -162,6 +162,7 @@ const ProfileOverviewSkeleton = memo(function ProfileOverviewSkeleton() {
 
         {/* Papan Informasi Card */}
         <View style={[styles.infoBoardCard, { padding: 16, gap: 10 }]}>
+          <GlassLayers inset={20} />
           <Skeleton style={{ width: 90, height: 18, borderRadius: 4 }} />
           <Skeleton style={{ width: "80%", height: 16, borderRadius: 4 }} />
           <Skeleton style={{ width: "95%", height: 12, borderRadius: 4 }} />
@@ -1115,6 +1116,7 @@ export default function ProfileScreen() {
 
           {/* Kartu Papan Informasi (Disiapkan untuk fitur backend admin) */}
           <View style={styles.infoBoardCard}>
+            <GlassLayers inset={20} />
             <View style={styles.infoBoardHeader}>
               <Text style={styles.infoBoardTagText}>PENGUMUMAN</Text>
             </View>
@@ -2449,10 +2451,10 @@ const styles = StyleSheet.create({
     textAlignVertical: "center",
   },
   socialLevelPill: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 10,
@@ -2492,13 +2494,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   profileQuickCard: {
+    ...glassSurface,
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 14,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     paddingVertical: 12,
     paddingHorizontal: 12,
     gap: 10,
@@ -2516,14 +2517,13 @@ const styles = StyleSheet.create({
     height: 28,
   },
   profileQuickIconCircle: {
+    ...glassPill,
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.2)",
   },
   profileQuickTitle: {
     flex: 1,
@@ -2533,12 +2533,11 @@ const styles = StyleSheet.create({
     letterSpacing: 0.2,
   },
   inventoryInfoBanner: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(30, 41, 59, 0.45)",
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.2)",
     paddingVertical: 10,
     paddingHorizontal: 14,
     marginBottom: 18,
@@ -2571,12 +2570,11 @@ const styles = StyleSheet.create({
     color: "#F8FAFC",
   },
   inventoryBadge: {
+    ...glassPill,
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 6,
-    backgroundColor: "rgba(226, 232, 240, 0.15)",
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.3)",
   },
   inventoryBadgeText: {
     fontFamily: "Nunito-Bold",
@@ -2590,14 +2588,13 @@ const styles = StyleSheet.create({
     color: "#94A3B8",
   },
   inventoryActionBtn: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.2)",
   },
   inventoryActionText: {
     fontFamily: "Nunito-Bold",
@@ -2620,10 +2617,9 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   infoBoardCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 16,
+    ...glassSurface,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
     padding: 16,
     marginBottom: 18,
     ...createShadow({ color: "#000", offset: { width: 0, height: 3 }, opacity: 0.25, radius: 8, elevation: 3 }),
@@ -2664,10 +2660,9 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   featureCard: {
-    backgroundColor: "rgba(18, 22, 31, 0.75)",
-    borderRadius: 16,
+    ...glassSurface,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.22)",
     padding: 16,
     position: "relative",
     overflow: "hidden",
@@ -2690,12 +2685,11 @@ const styles = StyleSheet.create({
     height: 48,
   },
   featureCardBadge: {
+    ...glassPill,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
-    backgroundColor: "rgba(226, 232, 240, 0.12)",
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.3)",
   },
   featureCardBadgeText: {
     fontFamily: "Nunito-Bold",
@@ -2727,12 +2721,11 @@ const styles = StyleSheet.create({
     color: "#E2E8F0",
   },
   socialNoticeCard: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.03)",
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     padding: 12,
     gap: 12,
   },
@@ -2908,12 +2901,11 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   iconActionBtn: {
+    ...glassPill,
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: "rgba(11, 14, 20, 0.65)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     alignItems: "center",
     justifyContent: "center",
     ...(Platform.OS === "web"
@@ -3097,15 +3089,14 @@ const styles = StyleSheet.create({
     color: "#38BDF8",
   },
   friendsPill: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 14,
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
   },
   friendsPillText: {
     fontFamily: "Nunito-Bold",
@@ -3183,12 +3174,11 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   featureCardBtn: {
+    ...glassPill,
     flex: 1,
     height: 46,
     borderRadius: 16,
-    backgroundColor: "rgba(255, 255, 255, 0.075)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.16)",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -3389,12 +3379,11 @@ const styles = StyleSheet.create({
     rowGap: 14,
   },
   bookmarkCard: {
+    ...glassSurface,
     width: "48.2%",
     borderRadius: 14,
     overflow: "hidden",
-    backgroundColor: "rgba(255, 255, 255, 0.035)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.07)",
     ...createShadow({ color: "#000000", offset: { width: 0, height: 4 }, opacity: 0.35, radius: 8, elevation: 4 }),
   },
   bookmarkImageWrap: {
@@ -4099,14 +4088,13 @@ const styles = StyleSheet.create({
     backgroundColor: "#334155",
   },
   nobarAnimeBanner: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 12,
+    borderRadius: 18,
     padding: 13,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
   },
   nobarIconCircle: {
     width: 42,
@@ -4179,10 +4167,9 @@ const styles = StyleSheet.create({
     color: "#E2E8F0",
   },
   guestBannerCard: {
-    backgroundColor: "rgba(30, 41, 59, 0.7)",
-    borderRadius: 16,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(56, 189, 248, 0.25)",
     padding: 22,
     alignItems: "center",
     marginBottom: 20,

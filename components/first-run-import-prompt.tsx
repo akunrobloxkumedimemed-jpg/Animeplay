@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { glassSurface } from "@/components/glass";
 import { useFirstRunImport } from "@/hooks/use-first-run-import";
 import { PROVIDER_LABELS } from "@/components/provider-mark";
 import { nothing } from "@/components/nothing-ui";
@@ -39,14 +40,13 @@ export function FirstRunImportPrompt() {
 
 const styles = StyleSheet.create({
   card: {
+    ...glassSurface,
     marginHorizontal: 16,
     marginVertical: 8,
     padding: 14,
     gap: 12,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
-    borderRadius: 16,
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
+    borderRadius: 18,
   },
   copy: { gap: 4 },
   title: { color: "#FFFFFF", fontSize: 14, fontFamily: "Nunito-Black" },

@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { GLASS_BG, GlassLayers, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import {
   ActivityIndicator,
@@ -217,6 +217,7 @@ const HistoryCardItem = React.memo(function HistoryCardItem({
 }) {
   return (
     <View style={styles.glassCard}>
+      <GlassLayers inset={18} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Lanjutkan ${item.anime_title || "Anime"} episode ${item.episode_number}`}
@@ -291,6 +292,7 @@ const BookmarkListItem = React.memo(function BookmarkListItem({
       onLongPress={onOpenStatus}
       style={({ pressed }) => [styles.glassCard, pressed && styles.btnPressed]}
     >
+      <GlassLayers inset={18} />
       <Image
         source={{ uri: item.image || item.anime_image || "" }}
         style={styles.cardPoster}
@@ -377,6 +379,7 @@ const BookmarkGridItem = React.memo(function BookmarkGridItem({
         pressed && styles.btnPressed,
       ]}
     >
+      <GlassLayers inset={18} />
       <View style={styles.gridImageWrapper}>
         {uri ? (
           <Image
@@ -438,6 +441,7 @@ const AlertCardItem = React.memo(function AlertCardItem({
       onPress={onPress}
       style={({ pressed }) => [styles.glassCard, styles.alertCard, pressed && styles.btnPressed]}
     >
+      <GlassLayers inset={18} />
       <View style={styles.alertIndicatorCol}>
         <View style={[styles.alertDot, !item.read && styles.alertDotUnread]} />
       </View>
@@ -1184,7 +1188,7 @@ export function LibraryView({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0B0E17",
+    backgroundColor: "transparent",
   },
   btnPressed: {
     opacity: 0.82,
@@ -1243,16 +1247,16 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   tabPill: {
+    ...glassPill,
     flex: 1,
     paddingVertical: 8,
     borderRadius: 6,
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     alignItems: "center",
     justifyContent: "center",
   },
   tabPillActive: {
+    ...glassPill,
     backgroundColor: "rgba(255, 255, 255, 0.12)",
     borderColor: "rgba(226, 232, 240, 0.35)",
   },
@@ -1310,9 +1314,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   countBadge: {
-    backgroundColor: "rgba(255, 255, 255, 0.07)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.14)",
     borderRadius: 5,
     paddingHorizontal: 10,
     paddingVertical: 4,
@@ -1332,6 +1335,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   searchGlassBar: {
+    ...glassPill,
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
@@ -1340,8 +1344,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     ...(Platform.OS === "web"
       ? ({
           backdropFilter: "blur(14px)",
@@ -1356,6 +1358,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   offlineBtn: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
@@ -1363,8 +1366,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.14)",
-    backgroundColor: "rgba(255, 255, 255, 0.07)",
   },
   offlineBtnText: {
     fontFamily: "Nunito-Black",
@@ -1386,12 +1387,11 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   chip: {
+    ...glassPill,
     paddingHorizontal: 11,
     paddingVertical: 5,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
-    backgroundColor: "rgba(255, 255, 255, 0.04)",
   },
   iconChip: {
     paddingHorizontal: 8,
@@ -1400,6 +1400,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   chipActive: {
+    ...glassPill,
     borderColor: "rgba(226, 232, 240, 0.35)",
     backgroundColor: "rgba(255, 255, 255, 0.1)",
   },
@@ -1423,14 +1424,14 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   statusChip: {
+    ...glassPill,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
-    backgroundColor: "rgba(255, 255, 255, 0.04)",
   },
   statusChipActive: {
+    ...glassPill,
     borderColor: "rgba(226, 232, 240, 0.4)",
     backgroundColor: "rgba(255, 255, 255, 0.12)",
   },
@@ -1474,16 +1475,16 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   alertActionPill: {
+    ...glassPill,
     flex: 1,
     paddingVertical: 7,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
   },
   alertActionPillActive: {
+    ...glassPill,
     borderColor: "#E2E8F0",
     backgroundColor: "rgba(255, 255, 255, 0.16)",
   },
@@ -1547,10 +1548,9 @@ const styles = StyleSheet.create({
 
   // Liquid Glass Row Card
   glassCard: {
-    backgroundColor: "#131824",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     padding: 10,
     flexDirection: "row",
     alignItems: "center",
@@ -1576,9 +1576,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   epBadge: {
-    backgroundColor: "rgba(255, 255, 255, 0.1)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.3)",
     borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -1594,9 +1593,8 @@ const styles = StyleSheet.create({
     color: "#94A3B8",
   },
   typeBadge: {
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.15)",
     borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -1651,23 +1649,21 @@ const styles = StyleSheet.create({
     ...(Platform.OS === "web" ? ({ cursor: "pointer" } as any) : {}),
   },
   actionCircleBtn: {
+    ...glassPill,
     width: 32,
     height: 32,
     borderRadius: 6,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     ...(Platform.OS === "web" ? ({ cursor: "pointer" } as any) : {}),
   },
 
   // Grid Card
   gridCard: {
-    backgroundColor: "#131824",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     padding: 8,
     gap: 6,
     flexGrow: 0,

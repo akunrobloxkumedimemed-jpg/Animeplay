@@ -34,7 +34,7 @@ import { useExp } from "@/providers/exp-toast-provider";
 import { EXP_RULES } from "@/lib/user-level";
 import { HomeLeaderboardSlider } from "@/components/home-leaderboard-slider";
 import { HomeProfileHeader } from "@/components/home-profile-header";
-import { AmbientGlow, GlassLayers, glassPill, glassSurface, GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, GlassLayers, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import { LinearGradient } from "expo-linear-gradient";
 import { HomePublicDiscussionBar } from "@/components/home-public-discussion-bar";
 
@@ -1291,12 +1291,11 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   genreBtn: {
+    ...glassPill,
     paddingVertical: 10,
     paddingHorizontal: 4,
     borderRadius: 6,
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     borderWidth: 1,
-    borderColor: "rgba(192, 192, 192, 0.22)",
     alignItems: "center",
     justifyContent: "center",
     ...(Platform.OS === "web"

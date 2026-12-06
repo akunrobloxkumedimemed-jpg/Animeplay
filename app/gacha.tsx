@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createShadow, createTextShadow } from "@/lib/shadow-style";
 import {
@@ -619,6 +619,7 @@ export default function GachaScreen() {
     return (
       <View style={styles.container}>
         <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
+      <AmbientGlow />
           {/* Header Bar */}
           <View style={styles.headerBar}>
             <Pressable
@@ -670,6 +671,7 @@ export default function GachaScreen() {
       )}
 
       <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
+      <AmbientGlow />
         {/* ─── 1. TOP HEADER (SESUAI SCREENSHOT: BACK + ANIMEPLAY GACHA) ─── */}
         <View style={styles.headerBar}>
           <Pressable
@@ -1450,15 +1452,14 @@ const styles = StyleSheet.create({
 
   // ─── BANNER ILUSTRASI ───
   bannerContainer: {
+    ...glassSurface,
     width: "100%",
     height: 180,
-    borderRadius: 16,
+    borderRadius: 18,
     overflow: "hidden",
     borderWidth: 1,
-    borderColor: "#1E293B",
     marginTop: 6,
     marginBottom: 16,
-    backgroundColor: "#111827",
   },
   bannerImage: {
     width: "100%",
@@ -1481,8 +1482,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   summonBtn1x: {
-    backgroundColor: "#162338",
-    borderColor: "#2B4365",
+    ...glassPill,
+
   },
   summonBtn10x: {
     backgroundColor: "#2B2412",
@@ -1582,16 +1583,15 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   expPillRow: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#0F131D",
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: "#1B2233",
   },
   expPillGridRow: {
     flexDirection: "row",
@@ -1639,12 +1639,11 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   toggleLockedBtn: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "#161D2A",
     borderWidth: 1,
-    borderColor: "#222D42",
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
@@ -1760,9 +1759,8 @@ const styles = StyleSheet.create({
     right: 7,
   },
   pakaiBtn: {
-    backgroundColor: "#1E2C42",
+    ...glassPill,
     borderWidth: 1,
-    borderColor: "#334A6E",
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
@@ -1873,13 +1871,12 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   resultCardBox: {
+    ...glassSurface,
     width: "100%",
     maxWidth: 480,
     maxHeight: "88%",
-    backgroundColor: "#111622",
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "#222D42",
     padding: 18,
     alignItems: "center",
   },
@@ -2334,15 +2331,14 @@ const styles = StyleSheet.create({
   },
 
   activeWallpaperBonusBanner: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "#0B0F17",
     paddingHorizontal: 10,
     paddingVertical: 7,
-    borderRadius: 8,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "#1E2738",
     marginBottom: 12,
   },
   activeWallpaperBonusText: {

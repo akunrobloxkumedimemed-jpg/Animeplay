@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassWeb } from "@/components/glass";
 import { useEffect, useMemo, useState, useCallback, memo } from "react";
 import { useWindowDimensions } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
@@ -139,6 +139,7 @@ function getReleasedDisplay(startDate?: any, endDate?: any): string {
 const AnimeDetailSkeleton = memo(function AnimeDetailSkeleton() {
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* Top Nav Placeholder */}
       <View style={styles.topNav}>
         <View style={styles.iconBtn}>
@@ -741,6 +742,7 @@ export default function AnimeDetailScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* Top Floating App Bar */}
       <View style={styles.topNav}>
         <Pressable

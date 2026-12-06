@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { glassPill } from "@/components/glass";
 import {
   FlatList,
   Pressable,
@@ -194,12 +195,11 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   tabPill: {
+    ...glassPill,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 14,
-    backgroundColor: "#18202F",
     borderWidth: 1,
-    borderColor: "#222D40",
   },
   tabPillActive: {
     backgroundColor: "rgba(2, 132, 199, 0.2)",

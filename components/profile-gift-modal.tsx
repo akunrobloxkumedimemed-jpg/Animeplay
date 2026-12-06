@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { glassSurface } from "@/components/glass";
 import { createShadow } from "@/lib/shadow-style";
 import {
   ActivityIndicator,
@@ -917,11 +918,10 @@ const styles = StyleSheet.create({
     rowGap: 8,
   },
   giftCard: {
+    ...glassSurface,
     width: "23.5%", // 4 kolom proporsional di mobile layar apapun
-    backgroundColor: "rgba(18, 30, 49, 0.85)",
-    borderRadius: 10,
+    borderRadius: 18,
     borderWidth: 1.2,
-    borderColor: "rgba(56, 189, 248, 0.22)",
     paddingVertical: 8,
     paddingHorizontal: 2,
     alignItems: "center",
@@ -935,8 +935,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(10, 16, 26, 0.5)",
   },
   giftCardOwned: {
-    borderColor: "rgba(56, 189, 248, 0.4)",
-    backgroundColor: "rgba(18, 30, 49, 0.95)",
+    ...glassSurface,
+
   },
   giftCardEquipped: {
     borderColor: "#10B981",
@@ -1165,12 +1165,11 @@ const styles = StyleSheet.create({
     marginVertical: 6,
   },
   stepperRow: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(18, 30, 49, 0.9)",
-    borderRadius: 12,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(56, 189, 248, 0.3)",
     overflow: "hidden",
   },
   stepperBtn: {

@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   ActivityIndicator,
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   cardContainer: {
-    backgroundColor: GLASS_BG, ...glassWeb,
+    ...glassSurface,
     width: "100%",
     borderRadius: 20,
     borderWidth: 1.5,
@@ -642,7 +642,7 @@ const styles = StyleSheet.create({
   dropdownSheet: {
     width: "100%",
     maxWidth: 340,
-    backgroundColor: GLASS_BG, ...glassWeb,
+    ...glassSurface,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.12)",

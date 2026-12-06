@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -3509,10 +3509,9 @@ const styles = StyleSheet.create({
 
   /* ── HERO BANNER CARD ── */
   heroCard: {
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     overflow: "hidden",
     marginBottom: 16,
   },
@@ -3659,12 +3658,11 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   compactAuctionCard: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
-    borderRadius: 10,
+    borderRadius: 18,
     padding: 10,
     gap: 12,
   },
@@ -3735,10 +3733,9 @@ const styles = StyleSheet.create({
 
   /* ── AUCTION CARDS (TAB LELANG) ── */
   auctionCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
     padding: 12,
     marginBottom: 10,
   },
@@ -3866,11 +3863,10 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   catalogCard: {
+    ...glassSurface,
     width: (Dimensions.get("window").width - 42) / 2,
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
-    borderRadius: 10,
+    borderRadius: 18,
     padding: 10,
     alignItems: "center",
     gap: 8,
@@ -3902,10 +3898,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   koleksiIntroCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
     padding: 14,
   },
   koleksiIntroDesc: {
@@ -3915,12 +3910,11 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   ownedCard: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
-    borderRadius: 10,
+    borderRadius: 18,
     padding: 12,
     gap: 12,
   },
@@ -3978,13 +3972,12 @@ const styles = StyleSheet.create({
     color: "#10B981",
   },
   emptyStateCard: {
+    ...glassSurface,
     alignItems: "center",
     justifyContent: "center",
     padding: 32,
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     gap: 10,
   },
   emptyStateTitle: {
@@ -4014,10 +4007,9 @@ const styles = StyleSheet.create({
 
   /* ── TAB 4: EVENT SPESIAL & MISI ── */
   eventSpecialCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
     padding: 16,
     gap: 8,
   },
@@ -4123,12 +4115,11 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   missionCard: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.11)",
-    borderRadius: 10,
+    borderRadius: 18,
     padding: 12,
     gap: 12,
     marginBottom: 8,
@@ -4697,10 +4688,9 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   specCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 12,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     paddingHorizontal: 14,
     paddingVertical: 6,
     marginBottom: 14,
@@ -4756,10 +4746,9 @@ const styles = StyleSheet.create({
     color: "#EF4444",
   },
   timerCardEnded: {
-    backgroundColor: "rgba(30, 41, 59, 0.55)",
-    borderRadius: 12,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     paddingVertical: 12,
     alignItems: "center",
     justifyContent: "center",
@@ -4777,10 +4766,9 @@ const styles = StyleSheet.create({
     color: "#94A3B8",
   },
   highestBidCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 12,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     padding: 14,
     marginBottom: 16,
   },
@@ -4878,13 +4866,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   ctaBtnDisabledBox: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    backgroundColor: "rgba(30, 41, 59, 0.8)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     borderRadius: 10,
     paddingVertical: 13,
   },
@@ -5058,13 +5045,12 @@ const styles = StyleSheet.create({
     color: "#60A5FA",
   },
   emptyBidHistoryCard: {
+    ...glassSurface,
     paddingVertical: 24,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.4)",
-    borderRadius: 8,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.06)",
     gap: 8,
   },
   emptyBidHistoryText: {
@@ -5074,13 +5060,12 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   bidHistoryRow: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
-    borderRadius: 8,
+    borderRadius: 18,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
@@ -5196,10 +5181,9 @@ const styles = StyleSheet.create({
     color: "#60A5FA",
   },
   modalInputBlockCard: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     padding: 12,
     marginBottom: 10,
   },
@@ -5305,10 +5289,9 @@ const styles = StyleSheet.create({
     lineHeight: 14,
   },
   reservationBox: {
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
-    borderRadius: 10,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     padding: 12,
     marginBottom: 12,
   },
@@ -5496,11 +5479,10 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   riwayatFilterSegment: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#0B0E17",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
     borderRadius: 12,
     padding: 4,
     marginBottom: 16,

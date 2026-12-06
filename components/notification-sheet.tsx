@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
+import { glassPill } from "@/components/glass";
 import {
   ActivityIndicator,
   Alert,
@@ -478,6 +479,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   filterBtn: {
+    ...glassPill,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,

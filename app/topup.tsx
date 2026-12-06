@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -1642,11 +1642,10 @@ const styles = StyleSheet.create({
 
   // ─── NOTICE BANNER TAHAP 1 ───
   heroNoticeCard: {
+    ...glassSurface,
     padding: 16,
-    borderRadius: 14,
-    backgroundColor: "rgba(18, 23, 34, 0.85)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     gap: 6,
     ...(Platform.OS === "web"
       ? ({
@@ -1709,14 +1708,13 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   packageCard: {
+    ...glassSurface,
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 18,
     paddingHorizontal: 12,
-    borderRadius: 14,
-    backgroundColor: "rgba(18, 23, 34, 0.85)",
+    borderRadius: 18,
     borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     gap: 6,
     position: "relative",
     ...(Platform.OS === "web"
@@ -1793,14 +1791,13 @@ const styles = StyleSheet.create({
   },
 
   footerInfoBox: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
     padding: 12,
-    borderRadius: 10,
-    backgroundColor: "rgba(18, 23, 34, 0.6)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.06)",
   },
   footerInfoText: {
     flex: 1,
@@ -1891,11 +1888,10 @@ const styles = StyleSheet.create({
 
   // ─── TAHAP 2: RINGKASAN PESANAN ───
   summaryCard: {
+    ...glassSurface,
     padding: 16,
-    borderRadius: 14,
-    backgroundColor: "rgba(18, 23, 34, 0.9)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(56, 189, 248, 0.25)",
     gap: 10,
   },
   summaryHeaderRow: {
@@ -1997,12 +1993,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   methodCard: {
+    ...glassSurface,
     width: "48%",
     padding: 12,
-    borderRadius: 12,
-    backgroundColor: "rgba(18, 23, 34, 0.85)",
+    borderRadius: 18,
     borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.1)",
     gap: 6,
   },
   methodCardSelected: {
@@ -2060,11 +2055,10 @@ const styles = StyleSheet.create({
 
   // ─── TAHAP 2: DETAIL METODE PEMBAYARAN ───
   paymentDetailCard: {
+    ...glassSurface,
     padding: 16,
-    borderRadius: 14,
-    backgroundColor: "rgba(18, 23, 34, 0.9)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     gap: 14,
   },
   detailHeaderRow: {
@@ -2257,11 +2251,10 @@ const styles = StyleSheet.create({
 
   // ─── TAHAP 3: STATUS TRANSAKSI ───
   statusMainCard: {
+    ...glassSurface,
     padding: 18,
-    borderRadius: 14,
-    backgroundColor: "rgba(18, 23, 34, 0.9)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     gap: 10,
   },
   statusBadgeWrap: {

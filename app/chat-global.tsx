@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useCallback, useMemo, useImperativeHandle } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1445,15 +1445,14 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   roomPill: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 20,
-    backgroundColor: "#161B24",
     borderWidth: 1,
-    borderColor: "#222D3D",
   },
   roomPillActive: {
     borderColor: "#0284C7",
@@ -1538,10 +1537,9 @@ const styles = StyleSheet.create({
     maxWidth: "88%", // Lebar proporsional (88%) agar muat plakat klan & kota tanpa berdesakan
   },
   messageCard: {
-    backgroundColor: "#171B24",
+    ...glassSurface,
     borderWidth: 1,
-    borderColor: "#222A38",
-    borderRadius: 12,
+    borderRadius: 18,
     paddingHorizontal: 11,
     paddingVertical: 7,
     width: "100%", // Panjang / lebar akhir rata dan seragam untuk semua pesan
@@ -1779,14 +1777,13 @@ const styles = StyleSheet.create({
     maxHeight: 90,
   },
   stickerToggleBtn: {
+    ...glassPill,
     width: 38,
     height: 38,
     borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#161B24",
     borderWidth: 1,
-    borderColor: "#222D3D",
   },
   stickerToggleBtnActive: {
     backgroundColor: "rgba(2, 132, 199, 0.18)",

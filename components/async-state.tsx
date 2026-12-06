@@ -1,4 +1,5 @@
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { glassSurface } from "@/components/glass";
 import { Image } from "expo-image";
 import { AppIcon } from "@/components/app-icon";
 import { ChibiLoading } from "@/components/chibi-loading";
@@ -133,12 +134,11 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   iconCard: {
+    ...glassSurface,
     width: 64,
     height: 64,
-    borderRadius: 10,
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 4,

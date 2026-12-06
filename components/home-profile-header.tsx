@@ -1,4 +1,5 @@
 import { memo, useEffect, useState } from "react";
+import { glassPill } from "@/components/glass";
 import { router, useNavigation } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
@@ -198,6 +199,7 @@ const styles = StyleSheet.create({
   tag: { fontFamily: "Nunito-Bold", fontSize: 12, color: "#8E9099" },
   pillRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   levelPill: {
+    ...glassPill,
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
@@ -211,6 +213,7 @@ const styles = StyleSheet.create({
   stoneIcon: { fontSize: 10 },
   levelText: { fontFamily: "Nunito-Bold", fontSize: 11, color: "#94A3B8" },
   rolePill: {
+    ...glassPill,
     height: 22,
     flexShrink: 1,
     minWidth: 0,
@@ -229,6 +232,7 @@ const styles = StyleSheet.create({
   },
   roleText: { fontFamily: "Nunito-Black", fontSize: 11, color: "#FFFFFF", letterSpacing: 0.4 },
   bellBtn: {
+    ...glassPill,
     width: 44,
     height: 44,
     borderRadius: 22,

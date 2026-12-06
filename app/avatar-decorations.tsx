@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1258,9 +1258,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   tabButtonActive: {
-    backgroundColor: "#1F2942",
+    ...glassPill,
+    backgroundColor: "rgba(255, 255, 255, 0.16)",
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.12)",
+    borderColor: "rgba(255, 255, 255, 0.28)",
   },
   tabText: {
     fontFamily: "Nunito-SemiBold",
@@ -1343,8 +1344,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   borderCardEquipped: {
-    borderColor: "rgba(16, 185, 129, 0.6)",
-    backgroundColor: "#142338",
+    ...glassSurface,
+
   },
   previewContainer: {
     width: "100%",
@@ -1920,16 +1921,15 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   successBalanceRow: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     width: "100%",
-    backgroundColor: "#0A0D15",
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 12,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
   },
   successBalanceLabel: {
     fontFamily: "Nunito-Regular",

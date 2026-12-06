@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
   ActivityIndicator,
@@ -888,6 +888,7 @@ export default function NobarWatchPartyScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ── TOP NAV BAR (PORTRAIT ONLY - SILVER GLASS THEME) ── */}
       {!isFullscreen && (
         <View style={styles.topBar}>
@@ -1927,14 +1928,13 @@ const styles = StyleSheet.create({
   },
   // Episode List (Persis UI Image yang Dikirim User)
   episodeListCard: {
+    ...glassSurface,
     marginHorizontal: 14,
     marginTop: 8,
     marginBottom: 6,
-    backgroundColor: "rgba(17, 24, 39, 0.7)",
-    borderRadius: 12,
+    borderRadius: 18,
     padding: 10,
     borderWidth: 1,
-    borderColor: "rgba(226, 232, 240, 0.12)",
   },
   episodeListHeader: {
     flexDirection: "row",
@@ -2161,13 +2161,12 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   participantRow: {
+    ...glassSurface,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(22, 27, 38, 0.72)",
     padding: 9,
-    borderRadius: 8,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
   },
   participantAvatar: {
     width: 30,

@@ -1,4 +1,4 @@
-import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
+import { AmbientGlow, GLASS_BG, glassPill, glassSurface, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -2021,8 +2021,9 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   segmentedTabSelected: {
-    backgroundColor: "#1D2433",
-    borderColor: "rgba(255, 255, 255, 0.14)",
+    ...glassPill,
+    backgroundColor: "rgba(255, 255, 255, 0.16)",
+    borderColor: "rgba(255, 255, 255, 0.28)",
   },
   segmentedIcon: {
     width: 20,
@@ -2268,8 +2269,9 @@ const styles = StyleSheet.create({
     backgroundColor: GLASS_BG, ...glassWeb,
   },
   gridFilterTabActive: {
+    ...glassPill,
     borderColor: "rgba(255, 255, 255, 0.28)",
-    backgroundColor: "#1D2433",
+    backgroundColor: "rgba(255, 255, 255, 0.16)",
   },
   gridFilterIcon: {
     width: 18,
@@ -2545,10 +2547,9 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   sheetSummaryCard: {
-    borderRadius: 16,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.07)",
-    backgroundColor: "#0D1018",
     padding: 14,
     gap: 10,
   },
@@ -2747,10 +2748,9 @@ const styles = StyleSheet.create({
   },
   // Privacy Sheet
   privacyOptionContainer: {
-    borderRadius: 16,
+    ...glassSurface,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.07)",
-    backgroundColor: "#0D1018",
     overflow: "hidden",
   },
   privacyRowItem: {
