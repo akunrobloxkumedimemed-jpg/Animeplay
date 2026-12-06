@@ -10,7 +10,7 @@ import { isSpecialRole } from "@/lib/admin-service";
 import { avatarUrl, isDefaultAvatar } from "@/lib/aniraku-avatars";
 import { getEquippedBorderId, subscribeEquippedBorder } from "@/lib/avatar-borders";
 import { hapticLight } from "@/lib/haptics";
-import { createShadow, createTextShadow } from "@/lib/shadow-style";
+import { createShadow } from "@/lib/shadow-style";
 import { getLevelProgressInfo } from "@/lib/user-level";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 
@@ -112,7 +112,7 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
               avatarUrl={avatar}
               fallbackText={initialLetter}
               borderId={borderId}
-              avatarSize={60}
+              avatarSize={52}
             />
           </Pressable>
 
@@ -122,7 +122,7 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
                 {displayName}
               </Text>
               {userTag ? <Text style={styles.tag}>{userTag}</Text> : null}
-              <UserVerificationBadge role={auth.profile?.role} isVip={auth.profile?.is_vip} size={20} />
+              <UserVerificationBadge role={auth.profile?.role} isVip={auth.profile?.is_vip} size={16} />
             </Pressable>
 
             <View style={styles.pillRow}>
@@ -133,7 +133,7 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
                   end={{ x: 1, y: 0 }}
                   style={styles.admPill}
                 >
-                  <AppIcon name="shield-crown" size={11} color="#3B2A06" />
+                  <AppIcon name="shield-crown" size={10} color="#3B2A06" />
                   <Text style={styles.admText}>ADM</Text>
                 </LinearGradient>
               ) : null}
@@ -147,7 +147,7 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
                 }}
                 style={({ pressed }) => [styles.levelPill, pressed && styles.pressed]}
               >
-                <AppIcon name="crown" size={14} color="#F5B82E" />
+                <AppIcon name="crown" size={12} color="#F5B82E" />
                 <Text style={styles.levelText}>{isSpecial ? "Lvl. ?" : `Lvl. ${level}`}</Text>
               </Pressable>
 
@@ -168,7 +168,7 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
             }}
             style={({ pressed }) => [styles.bellBtn, pressed && styles.pressed]}
           >
-            <AppIcon name="bell-outline" size={26} color="#FFFFFF" />
+            <AppIcon name="bell-outline" size={22} color="#FFFFFF" />
             {unreadCount > 0 ? <View style={styles.bellDot} /> : null}
           </Pressable>
         </View>
@@ -203,109 +203,102 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 30,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 15,
-    gap: 15,
+    borderRadius: 22,
+    paddingHorizontal: 14,
+    paddingTop: 12,
+    paddingBottom: 11,
+    gap: 9,
     overflow: "hidden",
     backgroundColor: "rgba(32,34,44,0.55)",
     borderWidth: StyleSheet.hairlineWidth * 2,
-    borderColor: "rgba(255,255,255,0.28)",
+    borderColor: "rgba(255,255,255,0.22)",
     ...(Platform.OS === "web"
-      ? ({ backdropFilter: "blur(28px) saturate(170%)", WebkitBackdropFilter: "blur(28px) saturate(170%)" } as any)
+      ? ({ backdropFilter: "blur(24px) saturate(160%)", WebkitBackdropFilter: "blur(24px) saturate(160%)" } as any)
       : {}),
-    ...createShadow({ color: "#000000", opacity: 0.45, radius: 24, offset: { width: 0, height: 10 }, elevation: 10 }),
   },
-  specular: { position: "absolute", top: 0, left: 24, right: 24, height: 1.5 },
+  specular: { position: "absolute", top: 0, left: 20, right: 20, height: 1 },
   pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
-  topRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  meta: { flex: 1, gap: 8, minWidth: 0 },
-  nameRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  meta: { flex: 1, gap: 6, minWidth: 0 },
+  nameRow: { flexDirection: "row", alignItems: "center", gap: 5 },
   name: {
     flexShrink: 1,
     fontFamily: "Nunito-Black",
-    fontSize: 24,
+    fontSize: 17,
     color: "#8F98FF",
-    ...createTextShadow({ color: "rgba(124,134,255,0.55)", radius: 12, offset: { width: 0, height: 0 } }),
-    letterSpacing: 0.2,
   },
-  tag: { fontFamily: "Nunito-Bold", fontSize: 16, color: "#8E9099" },
-  pillRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  tag: { fontFamily: "Nunito-Bold", fontSize: 12, color: "#8E9099" },
+  pillRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   admPill: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 3,
-    height: 26,
-    paddingHorizontal: 9,
-    borderRadius: 8,
+    gap: 2,
+    height: 20,
+    paddingHorizontal: 6,
+    borderRadius: 6,
   },
-  admText: { fontFamily: "Nunito-Black", fontSize: 11, color: "#3B2A06", letterSpacing: 0.4 },
+  admText: { fontFamily: "Nunito-Black", fontSize: 10, color: "#3B2A06", letterSpacing: 0.3 },
   levelPill: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    height: 30,
-    paddingHorizontal: 12,
-    borderRadius: 15,
-    borderWidth: 1.5,
+    gap: 4,
+    height: 22,
+    paddingHorizontal: 8,
+    borderRadius: 11,
+    borderWidth: 1.2,
     borderColor: "rgba(255,255,255,0.95)",
-    backgroundColor: "rgba(255,255,255,0.10)",
+    backgroundColor: "rgba(255,255,255,0.08)",
   },
-  levelText: { fontFamily: "Nunito-Black", fontSize: 15, color: "#FFFFFF" },
+  levelText: { fontFamily: "Nunito-Black", fontSize: 11, color: "#FFFFFF" },
   rolePill: {
-    height: 30,
-    paddingHorizontal: 14,
-    borderRadius: 15,
+    height: 22,
+    flexShrink: 1,
+    minWidth: 0,
+    paddingHorizontal: 9,
+    borderRadius: 11,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1.5,
-    borderColor: "rgba(255,255,255,0.28)",
-    backgroundColor: "rgba(255,255,255,0.10)",
+    borderWidth: 1.2,
+    borderColor: "rgba(255,255,255,0.25)",
+    backgroundColor: "rgba(255,255,255,0.08)",
   },
   rolePillGlow: {
     borderColor: "#5EC8FF",
     backgroundColor: "rgba(60,100,255,0.45)",
-    ...createShadow({ color: "#38BDF8", opacity: 0.7, radius: 10, offset: { width: 0, height: 0 }, elevation: 6 }),
+    ...createShadow({ color: "#38BDF8", opacity: 0.6, radius: 6, offset: { width: 0, height: 0 }, elevation: 4 }),
   },
-  roleText: { fontFamily: "Nunito-Black", fontSize: 14, color: "#FFFFFF", letterSpacing: 0.6 },
+  roleText: { fontFamily: "Nunito-Black", fontSize: 11, color: "#FFFFFF", letterSpacing: 0.4 },
   bellBtn: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.12)",
+    backgroundColor: "rgba(255,255,255,0.10)",
     borderWidth: StyleSheet.hairlineWidth * 2,
-    borderColor: "rgba(255,255,255,0.3)",
-    ...(Platform.OS === "web" ? ({ cursor: "pointer", backdropFilter: "blur(16px)" } as any) : {}),
+    borderColor: "rgba(255,255,255,0.25)",
+    ...(Platform.OS === "web" ? ({ cursor: "pointer" } as any) : {}),
   },
   bellDot: {
     position: "absolute",
-    top: 17,
-    right: 18,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+    top: 11,
+    right: 12,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
     backgroundColor: "#EF4444",
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: "#2A2C36",
   },
-  expRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  expLabel: { fontFamily: "Nunito-Black", fontSize: 15, color: "#8E9099", letterSpacing: 0.5 },
+  expRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  expLabel: { fontFamily: "Nunito-Black", fontSize: 12, color: "#8E9099", letterSpacing: 0.4 },
   expTrack: {
     flex: 1,
-    height: 12,
-    borderRadius: 6,
+    height: 7,
+    borderRadius: 4,
     overflow: "hidden",
     backgroundColor: "rgba(0,0,0,0.35)",
-    borderWidth: StyleSheet.hairlineWidth * 2,
-    borderColor: "rgba(255,255,255,0.18)",
   },
-  expFill: {
-    height: "100%",
-    borderRadius: 6,
-    ...createShadow({ color: "#E4F08A", opacity: 0.6, radius: 8, offset: { width: 0, height: 0 } }),
-  },
-  expValue: { fontFamily: "Nunito-Black", fontSize: 15, color: "#E5E7EB" },
+  expFill: { height: "100%", borderRadius: 4 },
+  expValue: { fontFamily: "Nunito-Black", fontSize: 12, color: "#E5E7EB" },
 });

@@ -487,67 +487,41 @@ export default function HomeScreen() {
         {/* ══════════════════════════════════════════════════════════════
             1. TOP APP BAR (ANIMEPLAY BRAND & ACTIONS)
             ══════════════════════════════════════════════════════════════ */}
-        <View style={styles.topHeaderBar}>
-          {/* Official Animeplay Logo Emblem */}
-          <View style={styles.brandLogoContainer}>
-            <Image
-              source={require("@/assets/images/animeplay-logo.png")}
-              style={styles.brandLogoImg}
-              contentFit="contain"
-            />
-          </View>
-
-          {/* Right Action Icons: Chat Global, Search, Notifications/Hadiah & DylanCrystal */}
-          <View style={styles.topHeaderActions}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Chat Global"
-              onPress={() => {
-                hapticLight();
-                router.push("/chat-global" as never);
-              }}
-              style={({ pressed }) => [styles.headerIconBtn, pressed && styles.btnPressed]}
-              hitSlop={10}
-            >
-              <AppIcon name="chat" size={21} color="#FFFFFF" />
-            </Pressable>
-
-            <Pressable
-              onPress={() => {
-                hapticLight();
-                router.push("/search" as never);
-              }}
-              style={({ pressed }) => [styles.headerIconBtn, pressed && styles.btnPressed]}
-              accessibilityLabel="Pencarian"
-              hitSlop={10}
-            >
-              <AppIcon name="magnify" size={22} color="#FFFFFF" />
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Top Up Crystal"
-              onPress={() => {
-                hapticLight();
-                router.push("/topup" as never);
-              }}
-              style={({ pressed }) => [styles.headerCrystalBtn, pressed && styles.btnPressed]}
-              hitSlop={14}
-            >
-              <Image
-                source={require("@/assets/images/topup/topup-crystal.png")}
-                style={styles.headerCrystalImg}
-                contentFit="contain"
-              />
-            </Pressable>
-          </View>
-        </View>
-
         {/* Kartu profil: avatar, nama, level, role, EXP, lonceng notifikasi */}
         <HomeProfileHeader
           unreadCount={unreadNotifCount}
           onPressBell={() => setNotifSheetVisible(true)}
         />
+
+        <View style={styles.homeSearchRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Pencarian"
+            onPress={() => {
+              hapticLight();
+              router.push("/search" as never);
+            }}
+            style={({ pressed }) => [styles.homeSearchBar, pressed && styles.btnPressed]}
+          >
+            <AppIcon name="magnify" size={18} color="#8E9099" />
+            <Text style={styles.homeSearchText}>Cari anime di sini</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Top Up Crystal"
+            onPress={() => {
+              hapticLight();
+              router.push("/topup" as never);
+            }}
+            style={({ pressed }) => [styles.homeCrystalBtn, pressed && styles.btnPressed]}
+          >
+            <Image
+              source={require("@/assets/images/topup/topup-crystal.png")}
+              style={styles.headerCrystalImg}
+              contentFit="contain"
+            />
+          </Pressable>
+        </View>
 
         {/* ══════════════════════════════════════════════════════════════
             2. FEATURED CAROUSEL BANNER (LIQUID GLASS)
@@ -788,6 +762,31 @@ const styles = StyleSheet.create({
     backgroundColor: "#EF4444",
     borderWidth: 1.5,
     borderColor: "#0B0E17",
+  },
+
+  homeSearchRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  homeSearchBar: {
+    flex: 1,
+    height: 44,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 14,
+    borderRadius: 22,
+    backgroundColor: "rgba(255,255,255,0.07)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.14)",
+  },
+  homeSearchText: { fontFamily: "Nunito-SemiBold", fontSize: 14, color: "#8E9099" },
+  homeCrystalBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(255,255,255,0.07)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.14)",
   },
 
   // ─── NUEGAME BAR ───
