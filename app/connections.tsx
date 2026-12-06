@@ -692,6 +692,7 @@ export default function ConnectionsScreen() {
       {/* ─── 6. MODAL / SCREEN: CARI TEMAN (MATCHES SCREENSHOT 3) ─── */}
       <Modal visible={showAddFriendModal} transparent animationType="slide" onRequestClose={() => setShowAddFriendModal(false)}>
         <SafeAreaView edges={["top", "bottom"]} style={styles.searchModalContainer}>
+          <AmbientGlow />
           {/* Header Cari Teman */}
           <View style={styles.searchModalHeader}>
             <Pressable

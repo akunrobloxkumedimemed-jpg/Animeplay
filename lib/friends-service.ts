@@ -52,6 +52,7 @@ export async function getFriends(userId: string): Promise<FriendUser[]> {
       .or(`user_id.eq.${userId},friend_id.eq.${userId}`)
       .eq("status", "accepted");
 
+    if (fError) console.warn("[friends-service] getFriends friendships error:", fError.message);
     if (fError || !rows || rows.length === 0) return [];
 
     // 2. Kumpulkan ID teman (lawan bicara)
@@ -67,14 +68,28 @@ export async function getFriends(userId: string): Promise<FriendUser[]> {
     if (otherIds.length === 0) return [];
 
     // 3. Ambil data profil teman
-    const { data: profiles, error: pError } = await supabase
+    let { data: profiles, error: pError } = (await supabase
       .from("profiles")
       .select("id, username, display_name, avatar_url, banner_url, equipped_border, level, exp, member_number, role, is_vip, bio, is_private")
-      .in("id", otherIds);
+      .in("id", otherIds)) as { data: any[] | null; error: any };
 
-    if (pError || !profiles) return [];
+    // Kolom is_private belum tentu ada di database → ulangi tanpa kolom itu
+    if (pError) {
+      console.warn("[friends-service] getFriends profiles error, retry tanpa is_private:", pError.message);
+      const retry = (await supabase
+        .from("profiles")
+        .select("id, username, display_name, avatar_url, banner_url, equipped_border, level, exp, member_number, role, is_vip, bio")
+        .in("id", otherIds)) as { data: any[] | null; error: any };
+      profiles = retry.data;
+      pError = retry.error;
+    }
 
-    return profiles.map((p) => {
+    if (pError || !profiles) {
+      console.warn("[friends-service] getFriends profiles error:", pError?.message);
+      return [];
+    }
+
+    return profiles.map((p: any) => {
       const meta = otherUserMap.get(p.id);
       return {
         id: p.id,
