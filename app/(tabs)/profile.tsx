@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import { memo, useEffect, useMemo, useState } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -101,6 +102,7 @@ type ProfileTab = "komentar" | "favorit" | "histori";
 const ProfileOverviewSkeleton = memo(function ProfileOverviewSkeleton() {
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.socialContainer}>
+      <AmbientGlow />
       {/* 1. Header Skeleton */}
       <View style={styles.socialHeader}>
         <View style={styles.socialUserRow}>
@@ -173,6 +175,7 @@ const ProfileOverviewSkeleton = memo(function ProfileOverviewSkeleton() {
 const ProfileGuestView = memo(function ProfileGuestView() {
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.socialContainer}>
+      <AmbientGlow />
       {/* 1. Header Tamu */}
       <View style={styles.socialHeader}>
         <View style={styles.socialUserRow}>
@@ -802,6 +805,7 @@ export default function ProfileScreen() {
   if (!showDetailProfile) {
     return (
       <SafeAreaView edges={["top", "left", "right"]} style={styles.socialContainer}>
+        <AmbientGlow />
         {/* Floating Toast Notification */}
         {toastMessage ? (
           <View style={[styles.toastContainer, { pointerEvents: "none" }]}>
@@ -1153,6 +1157,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ─── TOAST NOTIFICATION ─── */}
       {toastMessage ? (
         <View style={[styles.toastContainer, { pointerEvents: "none" }]}>
@@ -3325,7 +3330,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 48,
     borderRadius: 6,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -3396,7 +3401,7 @@ const styles = StyleSheet.create({
     width: "100%",
     aspectRatio: 0.72,
     position: "relative",
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   bookmarkImage: {
     width: "100%",
@@ -3405,7 +3410,7 @@ const styles = StyleSheet.create({
   bookmarkImageFallback: {
     width: "100%",
     height: "100%",
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -3487,7 +3492,7 @@ const styles = StyleSheet.create({
     width: 70,
     height: 48,
     borderRadius: 8,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -3573,7 +3578,7 @@ const styles = StyleSheet.create({
     maxWidth: 340,
     padding: 22,
     borderRadius: 22,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
     gap: 12,

@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import { useEffect, useMemo, useState, useCallback, memo } from "react";
 import { useWindowDimensions } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
@@ -1489,7 +1490,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.15)",
-    backgroundColor: "#141923",
+    backgroundColor: GLASS_BG, ...glassWeb,
     elevation: 8,
     ...(Platform.OS === "web"
       ? ({
@@ -1862,7 +1863,7 @@ const styles = StyleSheet.create({
     height: 168,
     borderRadius: 12,
     overflow: "hidden",
-    backgroundColor: "#141923",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
   },
@@ -1908,7 +1909,7 @@ const styles = StyleSheet.create({
     height: 168,
     borderRadius: 12,
     overflow: "hidden",
-    backgroundColor: "#141923",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
   },
@@ -2059,7 +2060,7 @@ const styles = StyleSheet.create({
     height: 64,
     borderRadius: 10,
     overflow: "hidden",
-    backgroundColor: "#141923",
+    backgroundColor: GLASS_BG, ...glassWeb,
     position: "relative",
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",

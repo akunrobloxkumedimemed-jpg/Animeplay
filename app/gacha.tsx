@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createShadow, createTextShadow } from "@/lib/shadow-style";
 import {
@@ -77,7 +78,7 @@ const GachaOptimizedImage = React.memo(function GachaOptimizedImage({
   const [failed, setFailed] = React.useState(false);
   const activeUri = failed ? fallbackUri : uri;
   if (!activeUri) {
-    return <View style={[style, { backgroundColor: "#161D2B" }]} />;
+    return <View style={[style, { backgroundColor: GLASS_BG, ...glassWeb }]} />;
   }
   return (
     <Image
@@ -1526,7 +1527,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "#1E2738",
@@ -1562,7 +1563,7 @@ const styles = StyleSheet.create({
 
   // ─── BONUS EXP WALLPAPER CARD ───
   expBonusCard: {
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "#1E2738",
@@ -1658,7 +1659,7 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "#1E2738",
@@ -1683,7 +1684,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 10,
     borderWidth: 1,
     paddingHorizontal: 12,
@@ -1728,7 +1729,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderWidth: 1,
     borderColor: "#1E2738",
-    backgroundColor: "#161D2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   wallpaperCardLocked: {
     opacity: 0.55,
@@ -1824,7 +1825,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "#161D2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "#2A364F",
     paddingHorizontal: 14,
@@ -2146,7 +2147,7 @@ const styles = StyleSheet.create({
   previewCardBox: {
     width: "100%",
     maxWidth: 440,
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "#1E2738",

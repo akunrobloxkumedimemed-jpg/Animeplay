@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -805,6 +806,7 @@ export default function LelangScreen() {
   if (isInitialLoading) {
     return (
       <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+        <AmbientGlow />
         <View style={styles.headerBar}>
           <View style={styles.headerLeft}>
             <Pressable
@@ -838,6 +840,7 @@ export default function LelangScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ══════════════════════════════════════════════════════════════
           1. HASIL RESMI SERVER (PERSIS GAMBAR 3 SCREENSHOT USER)
           ══════════════════════════════════════════════════════════════ */}
@@ -3482,7 +3485,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.15)",
     paddingHorizontal: 16,
@@ -4313,7 +4316,7 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   profileHeaderCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -4459,7 +4462,7 @@ const styles = StyleSheet.create({
   profileQuickBtn: {
     flex: 1,
     height: 76,
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
     borderRadius: 14,
@@ -4518,7 +4521,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
     borderRadius: 14,
@@ -4562,7 +4565,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     height: 44,
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
     borderRadius: 12,
@@ -5527,7 +5530,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   riwayatCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -5663,7 +5666,7 @@ const styles = StyleSheet.create({
     paddingBottom: 36,
   },
   klaimItemCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -5707,7 +5710,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   klaimSpecCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -5749,7 +5752,7 @@ const styles = StyleSheet.create({
     color: "#10B981",
   },
   klaimBalanceCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -5871,7 +5874,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -5888,7 +5891,7 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   hasilWinnerCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -6030,7 +6033,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   hasilLeaderboardCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -6099,7 +6102,7 @@ const styles = StyleSheet.create({
   },
   hasilLihatDetailBtn: {
     height: 44,
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
     borderRadius: 12,
@@ -6114,7 +6117,7 @@ const styles = StyleSheet.create({
 
   /* ── HALAMAN INFORMASI & PANDUAN LELANG ── */
   infoHeroCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -6141,7 +6144,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   infoSectionCard: {
-    backgroundColor: "#0D1322",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",

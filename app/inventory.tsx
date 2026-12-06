@@ -1,3 +1,4 @@
+import { AmbientGlow } from "@/components/glass";
 import { memo, useCallback, useEffect, useState } from "react";
 import { createShadow, createTextShadow } from "@/lib/shadow-style";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -104,6 +105,7 @@ const InventorySkeleton = memo(function InventorySkeleton() {
       />
 
       <SafeAreaView edges={["top", "left", "right"]} style={styles.safeContainer}>
+        <AmbientGlow />
         {/* Header Bar */}
         <View style={styles.headerBar}>
           <Pressable onPress={() => router.back()} style={styles.backBtn}>
@@ -407,6 +409,7 @@ export default function InventoryScreen() {
       )}
 
       <SafeAreaView edges={["top", "left", "right"]} style={styles.safeContainer}>
+        <AmbientGlow />
         {/* ─── 1. TOP APP BAR: BACK ARROW + "Animeplay Inventory BETA" ─── */}
         <View style={styles.headerBar}>
           <Pressable

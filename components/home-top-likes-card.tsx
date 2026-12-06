@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useRef } from "react";
 import {
   ActivityIndicator,
@@ -302,7 +303,7 @@ const styles = StyleSheet.create({
   cardContainer: {
     width: "100%",
     borderRadius: 20,
-    backgroundColor: "#131A29",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1.5,
     borderColor: "rgba(239, 68, 68, 0.35)", // Aksen merah khas fitur Like
     padding: 14,

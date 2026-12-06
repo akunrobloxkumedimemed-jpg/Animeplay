@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery } from "@tanstack/react-query";
@@ -304,6 +305,7 @@ export default function ScheduleScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* 1. Header Bar: Jadwal Tayang */}
       <View style={styles.headerBar}>
         <Text style={styles.headerTitle}>Jadwal Tayang</Text>
@@ -619,7 +621,7 @@ const styles = StyleSheet.create({
     width: 70,
     height: 98,
     borderRadius: 12,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
   },
@@ -692,7 +694,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: 84,
     right: 18,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.22)",
     borderRadius: 22,

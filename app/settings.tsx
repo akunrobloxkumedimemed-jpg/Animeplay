@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -445,6 +446,7 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ─── TOP APP BAR (HEADER PENGATURAN) ─── */}
       <View style={styles.headerBar}>
         <Pressable
@@ -1329,7 +1331,7 @@ const styles = StyleSheet.create({
     gap: 14,
     padding: 16,
     borderRadius: 18,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.06)",
   },
@@ -1381,7 +1383,7 @@ const styles = StyleSheet.create({
   xpCard: {
     padding: 16,
     borderRadius: 18,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.06)",
     gap: 12,
@@ -1490,7 +1492,7 @@ const styles = StyleSheet.create({
   },
   cardGroup: {
     borderRadius: 18,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.06)",
     overflow: "hidden",
@@ -1571,7 +1573,7 @@ const styles = StyleSheet.create({
   // ─── LOGOUT CARD ───
   logoutCard: {
     borderRadius: 18,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.06)",
     overflow: "hidden",
@@ -1604,7 +1606,7 @@ const styles = StyleSheet.create({
     maxWidth: 320,
     padding: 22,
     borderRadius: 22,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
     gap: 12,

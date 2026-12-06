@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
   ActivityIndicator,
@@ -2061,7 +2062,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   chatAvatarPlaceholder: {
     width: 26,

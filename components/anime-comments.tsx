@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import { router } from "expo-router";
@@ -1338,7 +1339,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    backgroundColor: "#1E2636",
+    backgroundColor: GLASS_BG, ...glassWeb,
     paddingHorizontal: 5,
     paddingVertical: 1.5,
     borderRadius: 5,

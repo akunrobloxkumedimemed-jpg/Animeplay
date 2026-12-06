@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useEffect, useRef, useCallback, useMemo, useImperativeHandle } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1080,6 +1081,7 @@ export default function ChatGlobalScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ─── A. TOP HEADER ─── */}
       <View style={styles.header}>
         <Pressable
@@ -1623,7 +1625,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    backgroundColor: "#1E2636",
+    backgroundColor: GLASS_BG, ...glassWeb,
     paddingHorizontal: 5,
     paddingVertical: 1.5,
     borderRadius: 5,
@@ -1864,7 +1866,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: "#161D2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1.5,
     borderColor: "rgba(56, 189, 248, 0.45)",
     alignItems: "center",

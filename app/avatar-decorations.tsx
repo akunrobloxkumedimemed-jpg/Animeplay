@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -438,6 +439,7 @@ export default function AvatarDecorationsScreen() {
 
     return (
       <SafeAreaView edges={["top", "left", "right"]} style={styles.safeContainer}>
+        <AmbientGlow />
         {/* HEADER CHECKOUT */}
         <View style={styles.headerBar}>
           <Pressable
@@ -723,6 +725,7 @@ export default function AvatarDecorationsScreen() {
   if (isInitialLoading) {
     return (
       <SafeAreaView edges={["top", "left", "right"]} style={styles.safeContainer}>
+        <AmbientGlow />
         {/* Header Bar */}
         <View style={styles.headerBar}>
           <Pressable
@@ -1058,6 +1061,7 @@ export default function AvatarDecorationsScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.safeContainer}>
+      <AmbientGlow />
       {/* ─── 1. HEADER UTAMA ─── */}
       <View style={styles.headerBar}>
         <Pressable
@@ -1152,7 +1156,7 @@ const styles = StyleSheet.create({
     gap: 14,
     padding: 16,
     borderRadius: 20,
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
   },
@@ -1238,7 +1242,7 @@ const styles = StyleSheet.create({
   // ─── 3. TABS ───
   tabsCard: {
     flexDirection: "row",
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 16,
     padding: 4,
     borderWidth: 1,
@@ -1279,7 +1283,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     height: 46,
     borderRadius: 14,
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
   },
@@ -1308,7 +1312,7 @@ const styles = StyleSheet.create({
     borderColor: "#38BDF8",
   },
   chipBtnInactive: {
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderColor: "rgba(255, 255, 255, 0.08)",
   },
   chipText: {
@@ -1330,7 +1334,7 @@ const styles = StyleSheet.create({
   },
   borderCard: {
     borderRadius: 18,
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
     overflow: "hidden",
@@ -1629,7 +1633,7 @@ const styles = StyleSheet.create({
   },
   coItemCard: {
     flexDirection: "row",
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 20,
     padding: 14,
     borderWidth: 1,
@@ -1709,7 +1713,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   coSectionCard: {
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
@@ -1864,7 +1868,7 @@ const styles = StyleSheet.create({
 
   // Success view styles
   successCard: {
-    backgroundColor: "#13192B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 24,
     padding: 24,
     borderWidth: 1,

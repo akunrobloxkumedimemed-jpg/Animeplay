@@ -4,7 +4,8 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { AppIcon } from "@/components/app-icon";
 import { BorderAvatar } from "@/components/border-avatar";
-import { LevelProgressModal } from "@/components/level-progress-modal";
+import { Image } from "expo-image";
+import { LevelProgressModal, getTierForLevel } from "@/components/level-progress-modal";
 import { UserVerificationBadge } from "@/components/user-verification-badge";
 import { isSpecialRole } from "@/lib/admin-service";
 import { avatarUrl, isDefaultAvatar } from "@/lib/aniraku-avatars";
@@ -78,6 +79,9 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
   const info = getLevelProgressInfo(exp);
   const level = auth.profile?.level ?? info.level;
 
+  const tierInfo = getTierForLevel(level, role);
+  const activeTier = tierInfo.currentTier;
+
   const openProfile = () => {
     hapticLight();
     router.push((auth.user ? "/(tabs)/profile" : "/auth") as never);
@@ -111,18 +115,6 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
             </Pressable>
 
             <View style={styles.pillRow}>
-              {isSpecial ? (
-                <LinearGradient
-                  colors={["#F6D365", "#D99A1E"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.admPill}
-                >
-                  <AppIcon name="shield-crown" size={10} color="#3B2A06" />
-                  <Text style={styles.admText}>ADM</Text>
-                </LinearGradient>
-              ) : null}
-
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={`Lihat progres level (Lvl ${level})`}
@@ -132,8 +124,25 @@ export const HomeProfileHeader = memo(function HomeProfileHeader({
                 }}
                 style={({ pressed }) => [styles.levelPill, pressed && styles.pressed]}
               >
-                <AppIcon name="crown" size={12} color="#F5B82E" />
-                <Text style={styles.levelText}>{isSpecial ? "Lvl. ?" : `Lvl. ${level}`}</Text>
+                {activeTier?.imageUrl ? (
+                  <Image
+                    source={{ uri: activeTier.imageUrl }}
+                    style={styles.tierIcon}
+                    contentFit="contain"
+                    transition={150}
+                    cachePolicy="memory-disk"
+                  />
+                ) : (
+                  <Text style={styles.stoneIcon}>🪨</Text>
+                )}
+                <Text
+                  style={[
+                    styles.levelText,
+                    tierInfo.isInfinity && { color: "#EF4444", fontSize: 12, fontFamily: "Nunito-Black" },
+                  ]}
+                >
+                  {isSpecial ? "Admin ∞" : tierInfo.isInfinity ? "∞" : `Lvl. ${level}`}
+                </Text>
               </Pressable>
 
               <View style={[styles.rolePill, isSpecial && styles.rolePillGlow]}>
@@ -188,27 +197,19 @@ const styles = StyleSheet.create({
   },
   tag: { fontFamily: "Nunito-Bold", fontSize: 12, color: "#8E9099" },
   pillRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  admPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 2,
-    height: 20,
-    paddingHorizontal: 6,
-    borderRadius: 6,
-  },
-  admText: { fontFamily: "Nunito-Black", fontSize: 10, color: "#3B2A06", letterSpacing: 0.3 },
   levelPill: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    height: 22,
+    backgroundColor: "rgba(255, 255, 255, 0.08)",
     paddingHorizontal: 8,
-    borderRadius: 11,
-    borderWidth: 1.2,
-    borderColor: "rgba(255,255,255,0.95)",
-    backgroundColor: "rgba(255,255,255,0.08)",
+    paddingVertical: 2,
+    borderRadius: 10,
+    alignSelf: "flex-start",
   },
-  levelText: { fontFamily: "Nunito-Black", fontSize: 11, color: "#FFFFFF" },
+  tierIcon: { width: 15, height: 15 },
+  stoneIcon: { fontSize: 10 },
+  levelText: { fontFamily: "Nunito-Bold", fontSize: 11, color: "#94A3B8" },
   rolePill: {
     height: 22,
     flexShrink: 1,

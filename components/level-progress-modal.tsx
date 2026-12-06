@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import { memo, useState } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -537,7 +538,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 340,
     maxHeight: "78%",
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",

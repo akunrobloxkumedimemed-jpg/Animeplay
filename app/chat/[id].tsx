@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -629,7 +630,7 @@ const styles = StyleSheet.create({
     borderColor: "rgba(56, 189, 248, 0.25)",
   },
   bubbleOther: {
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderBottomLeftRadius: 4,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -660,7 +661,7 @@ const styles = StyleSheet.create({
   },
   inputWrap: {
     flex: 1,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 24,
     paddingHorizontal: 16,
     paddingVertical: Platform.OS === "ios" ? 10 : 6,
@@ -686,7 +687,7 @@ const styles = StyleSheet.create({
     ...createShadow({ color: "#38BDF8", opacity: 0.35, radius: 8, elevation: 4 }),
   },
   sendBtnInactive: {
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
   },

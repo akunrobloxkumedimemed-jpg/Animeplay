@@ -34,7 +34,7 @@ import { useExp } from "@/providers/exp-toast-provider";
 import { EXP_RULES } from "@/lib/user-level";
 import { HomeLeaderboardSlider } from "@/components/home-leaderboard-slider";
 import { HomeProfileHeader } from "@/components/home-profile-header";
-import { GlassLayers, glassSurface } from "@/components/glass";
+import { GlassLayers, glassSurface, GLASS_BG, glassWeb } from "@/components/glass";
 import { LinearGradient } from "expo-linear-gradient";
 import { HomePublicDiscussionBar } from "@/components/home-public-discussion-bar";
 
@@ -503,20 +503,14 @@ export default function HomeScreen() {
           onPressBell={() => setNotifSheetVisible(true)}
         />
 
-        <View style={styles.homeSearchRow}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Pencarian"
-            onPress={() => {
-              hapticLight();
-              router.push("/search" as never);
-            }}
-            style={({ pressed }) => [styles.homeSearchBar, pressed && styles.btnPressed]}
-          >
-            <GlassLayers inset={14} />
-            <AppIcon name="magnify" size={18} color="#8E9099" />
-            <Text style={styles.homeSearchText}>Cari anime di sini</Text>
-          </Pressable>
+        {/* ══════════════════════════════════════════════════════════════
+            5. TOP LEADERBOARD & TOP AFINITAS SLIDER (REALTIME ROW)
+            ══════════════════════════════════════════════════════════════ */}
+        <HomeLeaderboardSlider />
+
+        {/* Public Diskusi (Chat Global) di bawah banner, tombol crystal di sampingnya */}
+        <View style={styles.discussionRow}>
+          <HomePublicDiscussionBar compact />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Top Up Crystal"
@@ -534,16 +528,6 @@ export default function HomeScreen() {
             />
           </Pressable>
         </View>
-
-        {/* ══════════════════════════════════════════════════════════════
-            4.5 PUBLIC DISKUSI (AKSES LANGSUNG KE CHAT GLOBAL)
-            ══════════════════════════════════════════════════════════════ */}
-        <HomePublicDiscussionBar />
-
-        {/* ══════════════════════════════════════════════════════════════
-            5. TOP LEADERBOARD & TOP AFINITAS SLIDER (REALTIME ROW)
-            ══════════════════════════════════════════════════════════════ */}
-        <HomeLeaderboardSlider />
 
         {/* ══════════════════════════════════════════════════════════════
             5.5. ANIME TERBARU (REKOMENDASI ANIME TERBARU)
@@ -772,6 +756,7 @@ const styles = StyleSheet.create({
   },
 
   ambientGlow: { position: "absolute", top: 0, left: 0, right: 0, height: 420 },
+  discussionRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   homeSearchRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   homeSearchBar: {
     flex: 1,
@@ -838,7 +823,7 @@ const styles = StyleSheet.create({
     height: 220,
     borderRadius: 24,
     overflow: "hidden",
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.12)",
     ...(Platform.OS !== "web"

@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useRef } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -182,7 +183,7 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     maxWidth: 520,
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.12)",

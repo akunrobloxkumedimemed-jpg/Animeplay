@@ -13,7 +13,11 @@ import {
 
 const HOME_DISCUSSION_CACHE_KEY = "@animeplay_latest_discussion_msg";
 
-export const HomePublicDiscussionBar = React.memo(function HomePublicDiscussionBar() {
+export const HomePublicDiscussionBar = React.memo(function HomePublicDiscussionBar({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const [latestSnippet, setLatestSnippet] = useState<{
     senderName: string;
     message: string;
@@ -74,7 +78,7 @@ export const HomePublicDiscussionBar = React.memo(function HomePublicDiscussionB
   const text = latestSnippet?.message || "Belum ada pesan. Mulai obrolan sekarang!";
 
   return (
-    <View style={styles.outerWrapper}>
+    <View style={[styles.outerWrapper, compact && styles.outerWrapperCompact]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Public Diskusi Chat Global ANIMEPLAY"
@@ -118,6 +122,12 @@ export const HomePublicDiscussionBar = React.memo(function HomePublicDiscussionB
 });
 
 const styles = StyleSheet.create({
+  outerWrapperCompact: {
+    flex: 1,
+    paddingHorizontal: 0,
+    marginTop: 0,
+    marginBottom: 0,
+  },
   outerWrapper: {
     paddingHorizontal: 16,
     marginTop: 10,

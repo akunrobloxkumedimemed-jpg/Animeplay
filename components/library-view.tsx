@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import {
   ActivityIndicator,
@@ -1560,7 +1561,7 @@ const styles = StyleSheet.create({
     width: 68,
     height: 96,
     borderRadius: 6,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
   },
@@ -1677,7 +1678,7 @@ const styles = StyleSheet.create({
     aspectRatio: 2 / 3,
     borderRadius: 6,
     overflow: "hidden",
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
     alignItems: "center",

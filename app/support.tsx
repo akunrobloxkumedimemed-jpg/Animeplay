@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import { useState, useEffect } from "react";
 import {
   Alert,
@@ -270,7 +271,7 @@ const styles = StyleSheet.create({
   gifHeroFallback: {
     width: "100%",
     height: "100%",
-    backgroundColor: "#161922",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   gifOverlay: {
     ...StyleSheet.absoluteFillObject,

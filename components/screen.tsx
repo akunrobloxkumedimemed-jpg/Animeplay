@@ -1,3 +1,4 @@
+import { AmbientGlow } from "@/components/glass";
 import type { PropsWithChildren, ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -20,6 +21,7 @@ export function NativeScreen({ children, scroll = true, style }: PropsWithChildr
   );
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={[styles.safe, bg]}>
+      <AmbientGlow />
       {content}
     </SafeAreaView>
   );

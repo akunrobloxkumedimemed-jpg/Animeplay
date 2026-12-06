@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
@@ -883,7 +884,7 @@ const styles = StyleSheet.create({
     height: 156,
     borderRadius: 12,
     overflow: "hidden",
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     position: "relative",
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",

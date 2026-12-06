@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1282,6 +1283,7 @@ export default function AffinityScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.rootContainer}>
+      <AmbientGlow />
       {/* ─── TOP BAR (Identik D:\affinity\src\components\TopBar.tsx) ─── */}
       <View style={styles.topBar}>
         <View style={styles.topBarLeft}>
@@ -1795,7 +1797,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.09)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   privacyBtnText: {
     fontSize: 12,
@@ -1821,7 +1823,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.07)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     padding: 16,
   },
   constellationHeader: {
@@ -1880,7 +1882,7 @@ const styles = StyleSheet.create({
     borderRadius: TIER_CREST_RADIUS,
     borderWidth: 1.5,
     borderColor: "rgba(255, 255, 255, 0.28)",
-    backgroundColor: "#181E2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
     transform: [{ translateX: -TIER_CREST_RADIUS }, { translateY: -TIER_CREST_RADIUS }],
@@ -1953,7 +1955,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: "rgba(255, 255, 255, 0.25)",
     borderStyle: "dashed",
-    backgroundColor: "#181E2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -2001,7 +2003,7 @@ const styles = StyleSheet.create({
   },
   segmentedDock: {
     flexDirection: "row",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.07)",
     borderRadius: 16,
@@ -2051,7 +2053,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.07)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     overflow: "hidden",
   },
   activeTierHeader: {
@@ -2263,7 +2265,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   gridFilterTabActive: {
     borderColor: "rgba(255, 255, 255, 0.28)",
@@ -2286,7 +2288,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     padding: 24,
     alignItems: "center",
     justifyContent: "center",
@@ -2309,7 +2311,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     padding: 18,
     marginBottom: 14,
   },
@@ -2411,7 +2413,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     overflow: "hidden",
     marginBottom: 20,
   },
@@ -2484,7 +2486,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   sheetContent: {
-    backgroundColor: "#11151E",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     borderWidth: 1,
@@ -2611,7 +2613,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
-    backgroundColor: "#181E2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -2637,7 +2639,7 @@ const styles = StyleSheet.create({
   searchBarWrap: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#181E2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.08)",
@@ -2786,7 +2788,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.07)",
-    backgroundColor: "#181E2B",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   historyCatTabActive: {
     backgroundColor: "#FFFFFF",

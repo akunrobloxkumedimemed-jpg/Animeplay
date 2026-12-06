@@ -39,3 +39,24 @@ export function GlassLayers({ inset = 16 }: { inset?: number }) {
     </>
   );
 }
+
+/** Blur latar khusus web (di native diabaikan). Dipakai bersama warna GLASS_BG. */
+export const glassWeb: any =
+  Platform.OS === "web"
+    ? { backdropFilter: "blur(18px) saturate(150%)", WebkitBackdropFilter: "blur(18px) saturate(150%)" }
+    : {};
+
+export const GLASS_BG = "rgba(34,38,54,0.55)";
+
+/** Cahaya ambient lembut di belakang konten supaya kaca punya sesuatu untuk dibiaskan. */
+export function AmbientGlow({ height = 420 }: { height?: number }) {
+  return (
+    <LinearGradient
+      pointerEvents="none"
+      colors={["rgba(99,102,241,0.26)", "rgba(56,189,248,0.09)", "rgba(11,14,23,0)"]}
+      start={{ x: 0.2, y: 0 }}
+      end={{ x: 0.8, y: 1 }}
+      style={{ position: "absolute", top: 0, left: 0, right: 0, height }}
+    />
+  );
+}

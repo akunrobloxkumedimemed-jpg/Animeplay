@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -542,6 +543,7 @@ export default function TopUpScreen() {
       />
 
       <SafeAreaView edges={["top", "left", "right"]} style={styles.safeContainer}>
+        <AmbientGlow />
         {/* ─── TOP APP BAR: TOMBOL KEMBALI & SALDO ─── */}
         <View style={styles.headerBar}>
           <Pressable
@@ -2489,7 +2491,7 @@ const styles = StyleSheet.create({
     maxWidth: 480,
     maxHeight: "80%",
     borderRadius: 16,
-    backgroundColor: "#121722",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.12)",
     padding: 16,

@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -1167,6 +1168,7 @@ export default function LeaderboardScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
+      <AmbientGlow />
       <StatusBar barStyle="light-content" backgroundColor="#0B0E14" />
 
       {/* Background animasi (di belakang semua konten) */}
@@ -1872,7 +1874,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 2.5,
-    backgroundColor: "#1E2636",
+    backgroundColor: GLASS_BG, ...glassWeb,
     paddingHorizontal: 4,
     height: 18,
     borderRadius: 4,
@@ -2057,7 +2059,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    backgroundColor: "#1E2636",
+    backgroundColor: GLASS_BG, ...glassWeb,
     paddingHorizontal: 5,
     paddingVertical: 1.5,
     borderRadius: 5,

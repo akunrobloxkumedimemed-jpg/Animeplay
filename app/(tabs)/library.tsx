@@ -1,3 +1,4 @@
+import { AmbientGlow } from "@/components/glass";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LibraryView } from "@/components/library-view";
@@ -5,6 +6,7 @@ import { LibraryView } from "@/components/library-view";
 export default function LibraryTab() {
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       <LibraryView
         variant="tab"
         initialTab="bookmarks"

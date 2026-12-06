@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -511,6 +512,7 @@ export default function PublicUserProfileScreen() {
   if (loading) {
     return (
       <SafeAreaView edges={["top"]} style={styles.container}>
+        <AmbientGlow />
         <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color="#38BDF8" />
           <Text style={styles.loadingText}>Memuat data profil pengguna...</Text>
@@ -522,6 +524,7 @@ export default function PublicUserProfileScreen() {
   if (!targetUser) {
     return (
       <SafeAreaView edges={["top"]} style={styles.container}>
+        <AmbientGlow />
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.headerBackBtn}>
             <AppIcon name="arrow-left" size={22} color="#FFFFFF" />
@@ -552,6 +555,7 @@ export default function PublicUserProfileScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ─── TOAST NOTIFICATION ─── */}
       {toastMessage && (
         <View style={styles.toastContainer}>
@@ -1442,7 +1446,7 @@ const styles = StyleSheet.create({
     maxWidth: 280,
   },
   backBtn: {
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 8,
     paddingHorizontal: 20,
     paddingVertical: 10,
@@ -1990,7 +1994,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 48,
     borderRadius: 6,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -2306,7 +2310,7 @@ const styles = StyleSheet.create({
   bookmarkImageWrap: {
     width: "100%",
     aspectRatio: 0.72,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   bookmarkImage: {
     width: "100%",
@@ -2337,7 +2341,7 @@ const styles = StyleSheet.create({
     width: 68,
     height: 44,
     borderRadius: 6,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
   },
   historyMeta: {
     flex: 1,

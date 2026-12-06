@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb } from "@/components/glass";
 import React, { useEffect, useMemo, useRef } from "react";
 import {
   ActivityIndicator,
@@ -297,7 +298,7 @@ export const HomeTopLeaderboard = React.memo(function HomeTopLeaderboard() {
 const styles = StyleSheet.create({
   cardContainer: {
     width: "100%",
-    backgroundColor: "#131A29",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 20,
     borderWidth: 1.5,
     borderColor: "rgba(255, 255, 255, 0.08)",

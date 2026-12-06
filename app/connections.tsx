@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { createShadow } from "@/lib/shadow-style";
 import {
@@ -380,6 +381,7 @@ export default function ConnectionsScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ─── 1. TOP HEADER ─── */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
@@ -948,7 +950,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -1085,7 +1087,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    backgroundColor: "#1E2636",
+    backgroundColor: GLASS_BG, ...glassWeb,
     paddingHorizontal: 5,
     paddingVertical: 1.5,
     borderRadius: 5,
@@ -1212,7 +1214,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(56, 189, 248, 0.4)",
     alignItems: "center",
@@ -1282,7 +1284,7 @@ const styles = StyleSheet.create({
   },
   searchModalInputWrap: {
     flex: 1,
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 24,
     paddingHorizontal: 16,
     paddingVertical: 10,

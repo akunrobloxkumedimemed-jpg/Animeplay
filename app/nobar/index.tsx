@@ -1,3 +1,4 @@
+import { GLASS_BG, glassWeb, AmbientGlow } from "@/components/glass";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   ActivityIndicator,
@@ -291,6 +292,7 @@ export default function NobarLobbyScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
+      <AmbientGlow />
       {/* ── 1. TOP HEADER BAR (SAMAKAN DENGAN RIWAYAT / LIBRARYVIEW) ── */}
       <View style={styles.topHeaderBar}>
         <View style={styles.headerLeftCol}>
@@ -1055,7 +1057,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     overflow: "hidden",
     position: "relative",
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.1)",
   },
@@ -1351,7 +1353,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   animeResultsList: {
-    backgroundColor: "#161B26",
+    backgroundColor: GLASS_BG, ...glassWeb,
     borderRadius: 6,
     marginTop: 6,
     maxHeight: 180,
