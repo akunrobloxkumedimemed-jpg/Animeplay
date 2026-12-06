@@ -360,9 +360,58 @@ export async function sendGlobalMessage({
   }
 }
 
+function removeMessageFromMemoryCache(room: GlobalRoom, messageId: string) {
+  const mem = memGlobalChatCache.get(room);
+  if (mem) {
+    memGlobalChatCache.set(room, mem.filter((m) => m.id !== messageId));
+  }
+}
+
+/**
+ * Menghapus pesan milik sendiri dari chat global (server + cache lokal).
+ * RLS hanya mengizinkan pengirim menghapus pesannya, jadi 0 baris terhapus
+ * berarti pesan bukan milik user ini atau sudah tidak ada.
+ */
+export async function deleteGlobalMessage(
+  room: GlobalRoom,
+  messageId: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!messageId) return { success: false, error: "ID pesan tidak valid." };
+  try {
+    const { data, error } = await supabase
+      .from("global_messages")
+      .delete()
+      .eq("id", messageId)
+      .select("id");
+
+    if (error) return { success: false, error: error.message || "Gagal menghapus pesan." };
+    if (!data || data.length === 0) {
+      return { success: false, error: "Pesan tidak ditemukan atau bukan milikmu." };
+    }
+
+    removeMessageFromMemoryCache(room, messageId);
+    const cacheKey = `${GLOBAL_CHAT_CACHE_PREFIX}${room}`;
+    try {
+      const raw = await AsyncStorage.getItem(cacheKey);
+      if (raw) {
+        const list = JSON.parse(raw);
+        if (Array.isArray(list)) {
+          await AsyncStorage.setItem(cacheKey, JSON.stringify(list.filter((m: any) => m?.id !== messageId)));
+        }
+      }
+    } catch {}
+
+    return { success: true };
+  } catch (err: any) {
+    console.warn("[global-chat] deleteGlobalMessage error:", err);
+    return { success: false, error: err?.message || "Gagal menghapus pesan." };
+  }
+}
+
 type RoomChannelState = {
   channel: ReturnType<typeof supabase.channel>;
   listeners: Set<(msg: GlobalChatMessage) => void>;
+  deleteListeners: Set<(messageId: string) => void>;
   status: string;
 };
 
@@ -374,7 +423,8 @@ const activeRoomChannels = new Map<GlobalRoom, RoomChannelState>();
  */
 export function subscribeGlobalMessages(
   room: GlobalRoom,
-  onNewMessage: (msg: GlobalChatMessage) => void
+  onNewMessage: (msg: GlobalChatMessage) => void,
+  onDeleteMessage?: (messageId: string) => void
 ) {
   let state = activeRoomChannels.get(room);
 
@@ -382,6 +432,8 @@ export function subscribeGlobalMessages(
     const channelName = `realtime-global-chat:${room}`;
     const listeners = new Set<(msg: GlobalChatMessage) => void>();
     listeners.add(onNewMessage);
+    const deleteListeners = new Set<(messageId: string) => void>();
+    if (onDeleteMessage) deleteListeners.add(onDeleteMessage);
 
     const channel = supabase
       .channel(channelName)
@@ -456,9 +508,27 @@ export function subscribeGlobalMessages(
             });
           }
         }
+      )
+      .on(
+        "postgres_changes",
+        // Event DELETE tidak mendukung filter kolom, jadi kita saring lewat ID pesan.
+        { event: "DELETE", schema: "public", table: "global_messages" },
+        (payload) => {
+          const deletedId = (payload.old as any)?.id as string | undefined;
+          if (!deletedId) return;
+          removeMessageFromMemoryCache(room, deletedId);
+          const currentDeleteListeners = activeRoomChannels.get(room)?.deleteListeners;
+          currentDeleteListeners?.forEach((listener) => {
+            try {
+              listener(deletedId);
+            } catch (err) {
+              console.warn("[global-chat] delete listener error:", err);
+            }
+          });
+        }
       );
 
-    state = { channel, listeners, status: "CONNECTING" };
+    state = { channel, listeners, deleteListeners, status: "CONNECTING" };
     activeRoomChannels.set(room, state);
 
     channel.subscribe((status, err) => {
@@ -472,12 +542,14 @@ export function subscribeGlobalMessages(
   } else {
     // Channel sudah ada: cukup daftarkan listener baru (mencegah subscription ganda)
     state.listeners.add(onNewMessage);
+    if (onDeleteMessage) state.deleteListeners.add(onDeleteMessage);
   }
 
   return () => {
     const currentState = activeRoomChannels.get(room);
     if (!currentState) return;
     currentState.listeners.delete(onNewMessage);
+    if (onDeleteMessage) currentState.deleteListeners.delete(onDeleteMessage);
 
     // Jika sudah tidak ada listener yang mendengarkan room ini, lepas channel dengan aman
     if (currentState.listeners.size === 0) {

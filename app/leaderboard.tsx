@@ -20,6 +20,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
 import { AppIcon } from "@/components/app-icon";
 import { ChibiLoading } from "@/components/chibi-loading";
@@ -168,6 +169,132 @@ function getTierPillColors(tierName: string) {
       };
   }
 }
+
+// ── Background animasi (aurora orbs + bintang berkelip) ──────────────────────
+const AMBIENT_ORBS = [
+  { color: "#38BDF8", size: 280, top: -60, left: -90, dx: 70, dy: 50, duration: 9000, opacity: 0.16 },
+  { color: "#A855F7", size: 320, top: 260, left: 140, dx: -80, dy: 70, duration: 11000, opacity: 0.14 },
+  { color: "#F59E0B", size: 240, top: 560, left: -70, dx: 90, dy: -60, duration: 10000, opacity: 0.1 },
+];
+
+const AMBIENT_STARS = [
+  { top: 120, left: 40, size: 3, delay: 0 },
+  { top: 210, left: 300, size: 2, delay: 600 },
+  { top: 340, left: 90, size: 2, delay: 1200 },
+  { top: 430, left: 330, size: 3, delay: 300 },
+  { top: 520, left: 200, size: 2, delay: 900 },
+  { top: 640, left: 60, size: 3, delay: 1500 },
+  { top: 700, left: 320, size: 2, delay: 450 },
+  { top: 800, left: 150, size: 2, delay: 1050 },
+];
+
+const AmbientOrb = React.memo(function AmbientOrb({ orb }: { orb: (typeof AMBIENT_ORBS)[number] }) {
+  const t = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(t, {
+          toValue: 1,
+          duration: orb.duration,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: Platform.OS !== "web",
+        }),
+        Animated.timing(t, {
+          toValue: 0,
+          duration: orb.duration,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: Platform.OS !== "web",
+        }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [t, orb.duration]);
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        position: "absolute",
+        top: orb.top,
+        left: orb.left,
+        width: orb.size,
+        height: orb.size,
+        borderRadius: orb.size / 2,
+        backgroundColor: orb.color,
+        opacity: orb.opacity,
+        transform: [
+          { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, orb.dx] }) },
+          { translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, orb.dy] }) },
+          { scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 1.25] }) },
+        ],
+        ...(Platform.OS === "web" ? ({ filter: "blur(60px)" } as any) : {}),
+      }}
+    />
+  );
+});
+
+const AmbientStar = React.memo(function AmbientStar({ star }: { star: (typeof AMBIENT_STARS)[number] }) {
+  const twinkle = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(twinkle, {
+          toValue: 1,
+          duration: 1600,
+          delay: star.delay,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: Platform.OS !== "web",
+        }),
+        Animated.timing(twinkle, {
+          toValue: 0,
+          duration: 1600,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: Platform.OS !== "web",
+        }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [twinkle, star.delay]);
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        position: "absolute",
+        top: star.top,
+        left: star.left,
+        width: star.size,
+        height: star.size,
+        borderRadius: star.size / 2,
+        backgroundColor: "#E0F2FE",
+        opacity: twinkle.interpolate({ inputRange: [0, 1], outputRange: [0.08, 0.85] }),
+        transform: [{ scale: twinkle.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1.4] }) }],
+      }}
+    />
+  );
+});
+
+/** Lapisan background animasi di belakang seluruh isi leaderboard. */
+const LeaderboardAmbientBackground = React.memo(function LeaderboardAmbientBackground() {
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <LinearGradient
+        colors={["#0B0E14", "#0D1424", "#0B0E14"]}
+        start={{ x: 0.1, y: 0 }}
+        end={{ x: 0.9, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+      {AMBIENT_ORBS.map((orb, i) => (
+        <AmbientOrb key={`orb-${i}`} orb={orb} />
+      ))}
+      {AMBIENT_STARS.map((star, i) => (
+        <AmbientStar key={`star-${i}`} star={star} />
+      ))}
+    </View>
+  );
+});
 
 // ── Podium Top-3 Card ────────────────────────────────────────────────────────
 interface PodiumCardProps {
@@ -953,6 +1080,9 @@ export default function LeaderboardScreen() {
   return (
     <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       <StatusBar barStyle="light-content" backgroundColor="#0B0E14" />
+
+      {/* Background animasi (di belakang semua konten) */}
+      <LeaderboardAmbientBackground />
 
       {/* Header */}
       <View style={styles.header}>

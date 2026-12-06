@@ -24,6 +24,7 @@ import { BorderAvatar } from "@/components/border-avatar";
 import { UserVerificationBadge } from "@/components/user-verification-badge";
 import { getTierForLevel } from "@/components/level-progress-modal";
 import { ChatStickerPicker } from "@/components/chat-sticker-picker";
+import { showChoiceSheet } from "@/components/choice-sheet";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 import { getEquippedBorderId } from "@/lib/avatar-borders";
 import { hapticLight, hapticSuccess, hapticWarning } from "@/lib/haptics";
@@ -35,6 +36,7 @@ import {
   MAX_GLOBAL_CHAT_MESSAGES,
   getGlobalMessages,
   sendGlobalMessage,
+  deleteGlobalMessage,
   subscribeGlobalMessages,
   purgeGlobalChatMockCache,
   getCachedGlobalMessagesSync,
@@ -158,6 +160,8 @@ interface ChatMessageItemProps {
   item: GlobalChatMessage;
   isHighlighted: boolean;
   onReply: (msg: GlobalChatMessage) => void;
+  onDelete: (msg: GlobalChatMessage) => void;
+  isOwn: boolean;
   onQuotePress: (replyInfo?: GlobalChatReplyInfo | null) => void;
 }
 
@@ -166,6 +170,8 @@ const ChatMessageItem = React.memo(
     item,
     isHighlighted,
     onReply,
+    onDelete,
+    isOwn,
     onQuotePress,
   }: ChatMessageItemProps) {
     const tierInfo = useMemo(
@@ -187,8 +193,21 @@ const ChatMessageItem = React.memo(
     }, [item.senderId]);
 
     const handleLongPressCard = useCallback(() => {
-      onReply(item);
-    }, [onReply, item]);
+      if (!isOwn) {
+        onReply(item);
+        return;
+      }
+      // Pesan milik sendiri: pilih Balas atau Hapus
+      hapticLight();
+      showChoiceSheet({
+        kicker: "PESAN",
+        title: "Pesan Kamu",
+        options: [
+          { key: "reply", label: "Balas", onPress: () => onReply(item) },
+          { key: "delete", label: "Hapus Pesan", variant: "destructive", onPress: () => onDelete(item) },
+        ],
+      });
+    }, [isOwn, onReply, onDelete, item]);
 
     const handleQuotePress = useCallback(() => {
       onQuotePress(item.replyTo);
@@ -366,6 +385,8 @@ const ChatMessageItem = React.memo(
       prev.item.senderRole === next.item.senderRole &&
       prev.item.senderIsVip === next.item.senderIsVip &&
       prev.onReply === next.onReply &&
+      prev.onDelete === next.onDelete &&
+      prev.isOwn === next.isOwn &&
       prev.onQuotePress === next.onQuotePress
     );
   }
@@ -789,6 +810,10 @@ export default function ChatGlobalScreen() {
         setShowScrollBottomBtn(true);
         setUnreadCountWhileScrolled((prev) => prev + 1);
       }
+    }, (deletedId) => {
+      // Pesan dihapus (oleh pengirimnya) -> hilangkan dari daftar secara realtime
+      setMessages((prev) => (prev.some((m) => m.id === deletedId) ? prev.filter((m) => m.id !== deletedId) : prev));
+      setReplyingTo((prev) => (prev?.id === deletedId ? null : prev));
     });
 
     return () => {
@@ -1001,6 +1026,32 @@ export default function ChatGlobalScreen() {
     inputRef.current?.focus();
   }, []);
 
+  // ─── 4b. DELETE MESSAGE (hanya pesan milik sendiri) ───
+  const handleDeleteMessage = useCallback(
+    async (msg: GlobalChatMessage) => {
+      if (!currentUserId || msg.senderId !== currentUserId) return;
+      // Optimistic: hilangkan dulu dari layar
+      setMessages((prev) => prev.filter((m) => m.id !== msg.id));
+      setReplyingTo((prev) => (prev?.id === msg.id ? null : prev));
+
+      const res = await deleteGlobalMessage(activeRoom, msg.id);
+      if (res.success) {
+        hapticSuccess();
+        return;
+      }
+      // Gagal: kembalikan pesan ke posisi semula berdasarkan waktu kirim
+      hapticWarning();
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === msg.id)) return prev;
+        return [...prev, msg].sort(
+          (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+        );
+      });
+      Alert.alert("Gagal Menghapus", res.error || "Pesan tidak dapat dihapus saat ini.");
+    },
+    [activeRoom, currentUserId]
+  );
+
   // ─── 5. BOTTOM NAVIGATION HANDLER ───
   const handleBottomTabPress = (tab: "global" | "teman") => {
     hapticLight();
@@ -1019,10 +1070,12 @@ export default function ChatGlobalScreen() {
         item={item}
         isHighlighted={highlightedMessageId === item.id}
         onReply={handleReplyMessage}
+        onDelete={handleDeleteMessage}
+        isOwn={Boolean(currentUserId) && item.senderId === currentUserId}
         onQuotePress={handleScrollToRepliedMessage}
       />
     ),
-    [highlightedMessageId, handleReplyMessage, handleScrollToRepliedMessage]
+    [highlightedMessageId, handleReplyMessage, handleDeleteMessage, handleScrollToRepliedMessage, currentUserId]
   );
 
   return (
