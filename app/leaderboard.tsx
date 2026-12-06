@@ -211,6 +211,9 @@ const AmbientOrb = React.memo(function AmbientOrb({ orb }: { orb: (typeof AMBIEN
     return () => loop.stop();
   }, [t, orb.duration]);
 
+  // Tanpa filter blur (mahal di browser): kesan glow lembut dibuat dengan
+  // radial-gradient di web, dan lingkaran bertumpuk di native.
+  const isWeb = Platform.OS === "web";
   return (
     <Animated.View
       pointerEvents="none"
@@ -221,16 +224,30 @@ const AmbientOrb = React.memo(function AmbientOrb({ orb }: { orb: (typeof AMBIEN
         width: orb.size,
         height: orb.size,
         borderRadius: orb.size / 2,
-        backgroundColor: orb.color,
-        opacity: orb.opacity,
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: orb.opacity * (isWeb ? 2.4 : 1),
         transform: [
           { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, orb.dx] }) },
           { translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, orb.dy] }) },
-          { scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 1.25] }) },
+          { scale: t.interpolate({ inputRange: [0, 1], outputRange: [1, 1.2] }) },
         ],
-        ...(Platform.OS === "web" ? ({ filter: "blur(60px)" } as any) : {}),
+        ...(isWeb
+          ? ({
+              backgroundImage: `radial-gradient(circle, ${orb.color} 0%, transparent 68%)`,
+              willChange: "transform, opacity",
+            } as any)
+          : {}),
       }}
-    />
+    >
+      {!isWeb ? (
+        <>
+          <View style={{ position: "absolute", width: orb.size, height: orb.size, borderRadius: orb.size / 2, backgroundColor: orb.color, opacity: 0.35 }} />
+          <View style={{ position: "absolute", width: orb.size * 0.7, height: orb.size * 0.7, borderRadius: orb.size * 0.35, backgroundColor: orb.color, opacity: 0.5 }} />
+          <View style={{ position: "absolute", width: orb.size * 0.4, height: orb.size * 0.4, borderRadius: orb.size * 0.2, backgroundColor: orb.color, opacity: 0.7 }} />
+        </>
+      ) : null}
+    </Animated.View>
   );
 });
 
@@ -289,9 +306,9 @@ const LeaderboardAmbientBackground = React.memo(function LeaderboardAmbientBackg
       {AMBIENT_ORBS.map((orb, i) => (
         <AmbientOrb key={`orb-${i}`} orb={orb} />
       ))}
-      {AMBIENT_STARS.map((star, i) => (
-        <AmbientStar key={`star-${i}`} star={star} />
-      ))}
+      {Platform.OS !== "web"
+        ? AMBIENT_STARS.map((star, i) => <AmbientStar key={`star-${i}`} star={star} />)
+        : null}
     </View>
   );
 });
@@ -333,10 +350,10 @@ const PodiumCard = React.memo(function PodiumCard({
 
   useEffect(() => {
     const native = Platform.OS !== "web";
-    const delay = isFirst ? 280 : entry.rank === 2 ? 60 : 170;
+    const delay = isFirst ? 120 : entry.rank === 2 ? 0 : 60;
     Animated.timing(entrance, {
       toValue: 1,
-      duration: 560,
+      duration: 380,
       delay,
       easing: Easing.out(Easing.back(1.15)),
       useNativeDriver: native,
