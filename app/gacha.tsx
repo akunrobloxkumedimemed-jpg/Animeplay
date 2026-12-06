@@ -21,6 +21,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { AppIcon } from "@/components/app-icon";
 import { ChibiLoading } from "@/components/chibi-loading";
+import UniversalVideo from "@/components/universal-video";
 import { useAnirakuAuth } from "@/providers/auth-provider";
 import { hapticLight, hapticSuccess, hapticWarning } from "@/lib/haptics";
 import {
@@ -95,6 +96,50 @@ const GachaOptimizedImage = React.memo(function GachaOptimizedImage({
   );
 });
 
+
+// ─── MEDIA WALLPAPER: poster gambar + video animasi (kalau item punya video) ───
+const GachaMedia = React.memo(function GachaMedia({
+  item,
+  style,
+  priority = "high",
+}: {
+  item: WallpaperItem;
+  style?: any;
+  priority?: "low" | "normal" | "high";
+}) {
+  const [ready, setReady] = React.useState(false);
+  const [loopKey, setLoopKey] = React.useState(0);
+  const [videoFailed, setVideoFailed] = React.useState(false);
+  const showVideo = !!item.video && !videoFailed;
+  return (
+    <View style={[style, { overflow: "hidden" }]}>
+      <GachaOptimizedImage
+        uri={item.image}
+        style={StyleSheet.absoluteFillObject}
+        contentFit="cover"
+        priority={priority}
+      />
+      {showVideo && (
+        <View style={[StyleSheet.absoluteFillObject, { opacity: ready ? 1 : 0 }]} pointerEvents="none">
+          <UniversalVideo
+            key={loopKey}
+            source={{ uri: item.video }}
+            style={StyleSheet.absoluteFillObject}
+            resizeMode="cover"
+            muted
+            repeat
+            paused={false}
+            onReadyForDisplay={() => setReady(true)}
+            onLoad={() => setReady(true)}
+            onEnd={() => setLoopKey((k) => k + 1)}
+            onError={() => setVideoFailed(true)}
+          />
+        </View>
+      )}
+    </View>
+  );
+});
+
 interface WallpaperGridCardProps {
   item: WallpaperItem;
   cardWidth: number;
@@ -134,6 +179,13 @@ const WallpaperGridCard = React.memo(
           colors={["rgba(0,0,0,0.8)", "rgba(0,0,0,0.2)", "transparent"]}
           style={styles.wallpaperTopGradient}
         />
+
+        {item.video ? (
+          <View style={{ position: "absolute", top: 8, right: 8, flexDirection: "row", alignItems: "center", gap: 3, backgroundColor: "rgba(236,72,153,0.9)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 }}>
+            <AppIcon name="play" size={9} color="#FFFFFF" />
+            <Text style={{ color: "#FFFFFF", fontSize: 9, fontWeight: "800" }}>LIVE</Text>
+          </View>
+        ) : null}
 
         {/* Title on image top left */}
         <Text style={styles.wallpaperCardTitle} numberOfLines={1}>
@@ -1016,12 +1068,7 @@ export default function GachaScreen() {
                   return (
                     <View style={styles.singleResultCard}>
                       <View style={[styles.singleImageWrapper, { borderColor: cfg.borderColor }]}>
-                        <GachaOptimizedImage
-                          uri={item.image}
-                          style={styles.singleResultImage}
-                          contentFit="cover"
-                          priority="high"
-                        />
+                        <GachaMedia item={item} style={styles.singleResultImage} />
                         <View style={[styles.singleRarityBadge, { backgroundColor: cfg.color }]}>
                           <Text style={styles.singleRarityBadgeText}>{item.rarity}</Text>
                         </View>
@@ -1195,12 +1242,7 @@ export default function GachaScreen() {
               <>
                 {/* 16:9 Banner Preview */}
                 <View style={styles.previewBannerFrame}>
-                  <GachaOptimizedImage
-                    uri={previewItem.image}
-                    style={styles.previewBannerImage}
-                    contentFit="cover"
-                    priority="high"
-                  />
+                  <GachaMedia item={previewItem} style={styles.previewBannerImage} />
                   <LinearGradient
                     colors={["transparent", "rgba(0,0,0,0.7)"]}
                     style={StyleSheet.absoluteFillObject}

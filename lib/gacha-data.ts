@@ -18,7 +18,8 @@ export interface WallpaperItem {
   rarity: WallpaperRarity;
   category: WallpaperCategory;
   expBonus: number; // in percent, e.g. 20 for +20%
-  image: string; // URL for high-res banner
+  image: string; // URL for high-res banner (juga dipakai sebagai poster video)
+  video?: string; // Opsional: URL .mp4 untuk wallpaper animasi
   color: string; // Accent color for borders / badges
   isActive?: boolean;
   createdAt?: string;

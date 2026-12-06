@@ -243,6 +243,7 @@ export async function getAllGachaBanners(forceRefresh: boolean = false): Promise
         category: (row.category as any) || RARITY_CONFIG[row.rarity as WallpaperRarity]?.category || "Standard",
         expBonus: typeof row.exp_bonus === "number" ? row.exp_bonus : (RARITY_CONFIG[row.rarity as WallpaperRarity]?.expBonus || 5),
         image: row.image,
+        video: typeof row.video_url === "string" && row.video_url.trim() ? row.video_url.trim() : undefined,
         color: row.color || RARITY_CONFIG[row.rarity as WallpaperRarity]?.color || "#94A3B8",
         isActive: row.is_active !== false,
         createdAt: row.created_at,
